@@ -1,0 +1,7 @@
+#Elden Ring Core - General Gameplay & Testing Configuration
+[weapons]
+	#Temporarily hide weapons from external mods (Epic Fight, Cataclysm, Mowzie's Mobs,
+	#Born in Chaos, The Graveyard, Bosses of Mass Destruction) from Creative tabs, JEI,
+	#crafting recipes, and mob drops so only Elden Ring Core & vanilla weapons appear.
+	#Set to false to restore external mod weapons.
+	hideExternalModWeapons = true

@@ -89,6 +89,9 @@ dependencies {
     // Epic Fight (required): Souls-like stamina, roll, guard and animations
     implementation fg.deobf("maven.modrinth:epic-fight:${epicfight_version}")
 
+    // JEI (optional compile-only integration to hide external mod weapons when enabled in config)
+    compileOnly fg.deobf("maven.modrinth:u6dRKJwZ:9jqubC9n")
+
     // Modpack mods (Terralith, structure and boss mods, Open Loader...) for runClient/runServer.
     // Pinned in modpack/mods.json, fetched from Modrinth maven. Off by default so a plain
     // build stays fast; turn on with: .\gradlew.bat runClient -Pmodpack

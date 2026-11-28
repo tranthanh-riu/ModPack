@@ -4,7 +4,9 @@
   "package": "com.eldenringcore.mixin",
   "compatibilityLevel": "JAVA_17",
   "refmap": "eldenring_core.refmap.json",
-  "mixins": [],
+  "mixins": [
+    "RecipeManagerMixin"
+  ],
   "client": [],
   "injectors": {
     "defaultRequire": 1

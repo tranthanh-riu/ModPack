@@ -1,7 +1,9 @@
 package com.eldenringcore;
 
 import com.eldenringcore.boss.*;
+import com.eldenringcore.combat.ExternalWeaponFilter;
 import com.eldenringcore.combat.StatusBuildupManager;
+import com.eldenringcore.config.EldenRingConfig;
 import com.eldenringcore.mechanic.EldenStoryCommand;
 import com.eldenringcore.mechanic.RegionDifficultyManager;
 import com.eldenringcore.registry.ModBlockEntities;
@@ -12,8 +14,11 @@ import com.eldenringcore.registry.ModItems;
 import com.eldenringcore.registry.ModWorldgen;
 import com.mojang.logging.LogUtils;
 import net.minecraftforge.common.MinecraftForge;
+import net.minecraftforge.event.BuildCreativeModeTabContentsEvent;
 import net.minecraftforge.event.RegisterCommandsEvent;
 import net.minecraftforge.event.entity.EntityAttributeCreationEvent;
+import net.minecraftforge.event.entity.living.LivingDropsEvent;
+import net.minecraftforge.eventbus.api.EventPriority;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
@@ -28,6 +33,7 @@ public class EldenRingCore {
     public EldenRingCore() {
         IEventBus modEventBus = FMLJavaModLoadingContext.get().getModEventBus();
 
+        EldenRingConfig.register();
         GeckoLib.initialize();
 
         ModBlocks.BLOCKS.register(modEventBus);
@@ -38,10 +44,12 @@ public class EldenRingCore {
         ModWorldgen.BIOME_SOURCES.register(modEventBus);
 
         modEventBus.addListener(this::registerAttributes);
+        modEventBus.addListener(EventPriority.LOWEST, ExternalWeaponFilter::onBuildCreativeTabContents);
 
         MinecraftForge.EVENT_BUS.register(new StatusBuildupManager());
         MinecraftForge.EVENT_BUS.register(new RegionDifficultyManager());
         MinecraftForge.EVENT_BUS.addListener((RegisterCommandsEvent event) -> EldenStoryCommand.register(event.getDispatcher()));
+        MinecraftForge.EVENT_BUS.addListener((LivingDropsEvent event) -> ExternalWeaponFilter.onLivingDrops(event));
 
         LOGGER.info("Elden Ring Core initialized with 13 Elden Ring Bosses (Waves 1-4).");
     }
