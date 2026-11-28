@@ -9,6 +9,7 @@ import com.eldenringcore.mechanic.CrimsonFlaskItem;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Rarity;
+import net.minecraft.world.item.ShieldItem;
 import net.minecraft.world.item.Tiers;
 import net.minecraftforge.common.ForgeSpawnEggItem;
 import net.minecraftforge.registries.DeferredRegister;
@@ -19,11 +20,39 @@ public class ModItems {
     public static final DeferredRegister<Item> ITEMS =
             DeferredRegister.create(ForgeRegistries.ITEMS, EldenRingCore.MOD_ID);
 
-    // Starter 2D Minecraft-Style Elden Ring Weapon (uses Epic Fight Katana moveset via capability JSON!)
+    // Starter & Multi-Style 2D Minecraft Weapons (wired to Epic Fight movesets via capability JSON!)
     public static final RegistryObject<Item> UCHIGATANA = ITEMS.register("uchigatana",
             () -> new EldenWeaponItem(Tiers.IRON, 4, -2.0f,
                     new Item.Properties().rarity(Rarity.RARE).durability(850),
                     AshOfWarType.TRANSIENT_MOONLIGHT, StatusEffectType.BLEED, 24.0f, 16.0f));
+
+    public static final RegistryObject<Item> CLAYMORE = ITEMS.register("claymore",
+            () -> new EldenWeaponItem(Tiers.IRON, 6, -2.7f,
+                    new Item.Properties().rarity(Rarity.RARE).durability(1050),
+                    AshOfWarType.BLOODHOUNDS_FINESSE, StatusEffectType.NONE, 0.0f, 26.0f));
+
+    public static final RegistryObject<Item> SWORD_OF_NIGHT_AND_FLAME = ITEMS.register("sword_of_night_and_flame",
+            () -> new EldenWeaponItem(Tiers.NETHERITE, 6, -2.3f,
+                    new Item.Properties().rarity(Rarity.EPIC).fireResistant(),
+                    AshOfWarType.TAKERS_FLAMES, StatusEffectType.FROSTBITE, 20.0f, 22.0f));
+
+    public static final RegistryObject<Item> ELEONORAS_POLEBLADE = ITEMS.register("eleonoras_poleblade",
+            () -> new EldenWeaponItem(Tiers.NETHERITE, 5, -1.85f,
+                    new Item.Properties().rarity(Rarity.EPIC).fireResistant(),
+                    AshOfWarType.CORPSE_PILER, StatusEffectType.BLEED, 30.0f, 22.0f));
+
+    public static final RegistryObject<Item> REDUVIA = ITEMS.register("reduvia",
+            () -> new EldenWeaponItem(Tiers.DIAMOND, 3, -1.4f,
+                    new Item.Properties().rarity(Rarity.RARE).fireResistant(),
+                    AshOfWarType.CORPSE_PILER, StatusEffectType.BLEED, 34.0f, 10.0f));
+
+    public static final RegistryObject<Item> WINGED_SCYTHE = ITEMS.register("winged_scythe",
+            () -> new EldenWeaponItem(Tiers.DIAMOND, 7, -2.6f,
+                    new Item.Properties().rarity(Rarity.EPIC).fireResistant(),
+                    AshOfWarType.GOLDEN_VOW, StatusEffectType.BLEED, 26.0f, 24.0f));
+
+    public static final RegistryObject<Item> BUCKLER_SHIELD = ITEMS.register("buckler_shield",
+            () -> new ShieldItem(new Item.Properties().rarity(Rarity.UNCOMMON).durability(480)));
 
     // Wave 1 Elden Ring Weapons (3D Custom Models + Ash of War + FP + Status Build-up)
     public static final RegistryObject<Item> RIVERS_OF_BLOOD = ITEMS.register("rivers_of_blood",

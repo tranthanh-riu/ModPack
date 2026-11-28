@@ -18,6 +18,12 @@ public class ModCreativeTabs {
                     .icon(() -> new ItemStack(ModItems.RIVERS_OF_BLOOD.get()))
                     .displayItems((params, output) -> {
                         output.accept(ModItems.UCHIGATANA.get());
+                        output.accept(ModItems.CLAYMORE.get());
+                        output.accept(ModItems.SWORD_OF_NIGHT_AND_FLAME.get());
+                        output.accept(ModItems.ELEONORAS_POLEBLADE.get());
+                        output.accept(ModItems.REDUVIA.get());
+                        output.accept(ModItems.WINGED_SCYTHE.get());
+                        output.accept(ModItems.BUCKLER_SHIELD.get());
                         output.accept(ModItems.RIVERS_OF_BLOOD.get());
                         output.accept(ModItems.MOONVEIL.get());
                         output.accept(ModItems.DARK_MOON_GREATSWORD.get());

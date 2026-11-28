@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/handheld",
+  "textures": {
+    "layer0": "eldenring_core:item/sword_of_night_and_flame"
+  }
+}
