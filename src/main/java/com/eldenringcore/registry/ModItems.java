@@ -19,6 +19,12 @@ public class ModItems {
     public static final DeferredRegister<Item> ITEMS =
             DeferredRegister.create(ForgeRegistries.ITEMS, EldenRingCore.MOD_ID);
 
+    // Starter 2D Minecraft-Style Elden Ring Weapon (uses Epic Fight Katana moveset via capability JSON!)
+    public static final RegistryObject<Item> UCHIGATANA = ITEMS.register("uchigatana",
+            () -> new EldenWeaponItem(Tiers.IRON, 4, -2.0f,
+                    new Item.Properties().rarity(Rarity.RARE).durability(850),
+                    AshOfWarType.TRANSIENT_MOONLIGHT, StatusEffectType.BLEED, 24.0f, 16.0f));
+
     // Wave 1 Elden Ring Weapons (3D Custom Models + Ash of War + FP + Status Build-up)
     public static final RegistryObject<Item> RIVERS_OF_BLOOD = ITEMS.register("rivers_of_blood",
             () -> new EldenWeaponItem(Tiers.NETHERITE, 5, -2.1f,
