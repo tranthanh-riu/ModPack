@@ -1,0 +1,18 @@
+{
+  "structures": [
+    {
+      "structure": "dungeons_arise:heavenly_conqueror",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "eldenring_core:fixed",
+    "positions": [
+      [
+        1906,
+        -2426
+      ]
+    ],
+    "salt": 78980176
+  }
+}

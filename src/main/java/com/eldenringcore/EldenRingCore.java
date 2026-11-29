@@ -42,6 +42,8 @@ public class EldenRingCore {
         ModEntities.ENTITY_TYPES.register(modEventBus);
         ModCreativeTabs.CREATIVE_MODE_TABS.register(modEventBus);
         ModWorldgen.BIOME_SOURCES.register(modEventBus);
+        ModWorldgen.STRUCTURE_PLACEMENTS.register(modEventBus);
+        ModWorldgen.DENSITY_FUNCTION_TYPES.register(modEventBus);
 
         modEventBus.addListener(this::registerAttributes);
         modEventBus.addListener(EventPriority.LOWEST, ExternalWeaponFilter::onBuildCreativeTabContents);

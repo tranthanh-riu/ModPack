@@ -1,0 +1,14 @@
+{
+  "type": "valhelsia_structures:valhelsia_jigsaw_structure",
+  "biomes": "#valhelsia_structures:has_structure/deep_spawner_room",
+  "max_distance_from_center": 80,
+  "size": 7,
+  "spawn_overrides": {},
+  "start_height": {
+    "absolute": -30
+  },
+  "start_pool": {
+    "default": "valhelsia_structures:deep_spawner_rooms"
+  },
+  "step": "underground_structures"
+}

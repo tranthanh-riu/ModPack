@@ -1,0 +1,9 @@
+{
+  "replace": true,
+  "values": [
+    "terralith:yellowstone",
+    "terralith:birch_taiga",
+    "terralith:haze_mountain",
+    "terralith:cave/underground_jungle"
+  ]
+}

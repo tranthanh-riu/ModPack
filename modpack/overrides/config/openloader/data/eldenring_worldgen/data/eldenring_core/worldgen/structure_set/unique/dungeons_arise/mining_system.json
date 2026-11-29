@@ -1,0 +1,18 @@
+{
+  "structures": [
+    {
+      "structure": "dungeons_arise:mining_system",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "eldenring_core:fixed",
+    "positions": [
+      [
+        -254,
+        590
+      ]
+    ],
+    "salt": 247240688
+  }
+}

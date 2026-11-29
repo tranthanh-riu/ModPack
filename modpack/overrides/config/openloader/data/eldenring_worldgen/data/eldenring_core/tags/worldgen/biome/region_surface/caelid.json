@@ -1,0 +1,8 @@
+{
+  "replace": true,
+  "values": [
+    "terralith:scarlet_mountains",
+    "terralith:ashen_savanna",
+    "terralith:red_oasis"
+  ]
+}

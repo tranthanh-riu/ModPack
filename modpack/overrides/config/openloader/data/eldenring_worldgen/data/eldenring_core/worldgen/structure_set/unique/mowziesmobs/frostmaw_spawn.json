@@ -1,0 +1,18 @@
+{
+  "structures": [
+    {
+      "structure": "mowziesmobs:frostmaw_spawn",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "eldenring_core:fixed",
+    "positions": [
+      [
+        1394,
+        -2170
+      ]
+    ],
+    "salt": 112425077
+  }
+}

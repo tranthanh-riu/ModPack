@@ -1,11 +1,7 @@
 {
-  "replace": false,
+  "replace": true,
   "values": [
-    "terralith:highlands",
-    "terralith:forested_highlands",
-    "terralith:blooming_plateau",
-    "terralith:wintry_lowlands",
-    "terralith:frozen_cliffs",
-    "terralith:ice_marsh"
+    "#eldenring_core:region_surface/limgrave",
+    "#eldenring_core:region_surface/giants"
   ]
 }

@@ -2,7 +2,7 @@
   "type": "eldenring_core:lands_between",
   "generator": {
     "type": "minecraft:noise",
-    "settings": "minecraft:overworld",
+    "settings": "eldenring_core:lands_between",
     "biome_source": {
       "type": "eldenring_core:lands_between",
       "limgrave": {

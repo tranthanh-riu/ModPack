@@ -1,6 +1,6 @@
 {
-  "replace": false,
+  "replace": true,
   "values": [
-    "eldenring_core:mountaintops"
+    "#eldenring_core:region/giants"
   ]
 }

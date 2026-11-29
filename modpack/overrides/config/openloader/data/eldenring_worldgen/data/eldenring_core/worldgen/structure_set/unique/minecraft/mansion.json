@@ -1,0 +1,18 @@
+{
+  "structures": [
+    {
+      "structure": "minecraft:mansion",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "eldenring_core:fixed",
+    "positions": [
+      [
+        360,
+        -2934
+      ]
+    ],
+    "salt": 44586270
+  }
+}

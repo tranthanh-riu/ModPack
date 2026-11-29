@@ -1,0 +1,18 @@
+{
+  "structures": [
+    {
+      "structure": "betterdungeons:small_dungeon",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "eldenring_core:fixed",
+    "positions": [
+      [
+        -1134,
+        1742
+      ]
+    ],
+    "salt": 207111219
+  }
+}

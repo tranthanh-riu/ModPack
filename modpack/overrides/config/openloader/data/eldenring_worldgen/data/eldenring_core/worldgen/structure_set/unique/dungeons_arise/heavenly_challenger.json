@@ -1,0 +1,18 @@
+{
+  "structures": [
+    {
+      "structure": "dungeons_arise:heavenly_challenger",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "eldenring_core:fixed",
+    "positions": [
+      [
+        1042,
+        -2202
+      ]
+    ],
+    "salt": 121009454
+  }
+}

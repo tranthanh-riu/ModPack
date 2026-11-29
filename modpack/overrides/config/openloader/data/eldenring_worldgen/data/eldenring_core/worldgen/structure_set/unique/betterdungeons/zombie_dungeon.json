@@ -1,0 +1,18 @@
+{
+  "structures": [
+    {
+      "structure": "betterdungeons:zombie_dungeon",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "eldenring_core:fixed",
+    "positions": [
+      [
+        408,
+        550
+      ]
+    ],
+    "salt": 176757324
+  }
+}

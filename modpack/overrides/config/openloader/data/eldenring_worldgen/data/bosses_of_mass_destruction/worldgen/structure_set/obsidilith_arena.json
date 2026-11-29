@@ -1,14 +1,7 @@
 {
-  "structures": [
-    {
-      "structure": "bosses_of_mass_destruction:obsidilith_arena",
-      "weight": 1
-    }
-  ],
+  "structures": [],
   "placement": {
-    "type": "minecraft:random_spread",
-    "salt": 499672,
-    "spacing": 36,
-    "separation": 20
+    "type": "eldenring_core:fixed",
+    "positions": []
   }
 }

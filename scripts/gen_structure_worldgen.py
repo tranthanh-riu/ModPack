@@ -1,0 +1,371 @@
+"""Generate the Lands Between structure datapack files from scripts/structure_plan.json.
+
+    python scripts/gen_structure_worldgen.py            # write files, fill missing unique positions
+    python scripts/gen_structure_worldgen.py --check    # only report what would change
+
+Reads the pinned mod jars from the Gradle cache (run `gradlew runServer -Pmodpack` once so they
+are downloaded). Writes into modpack/overrides/config/openloader/data/eldenring_worldgen/data:
+
+* eldenring_core/tags/worldgen/biome/region/<region>.json  - surface + cave biomes of each region
+* unique structures: one structure_set each (eldenring_core:unique/...) with the
+  "eldenring_core:fixed" placement at the planned position; they are removed from the mod's own
+  structure_set (an emptied set gets a fixed placement with no positions, so it never places)
+* minor structures: biome tag limited to the listed regions (replace=true)
+* disabled structures: empty biome set
+A structure whose biome tag is shared with other structures, or whose biomes are written inline,
+gets its own tag (eldenring_core:structure/...) and a copy of its structure JSON pointing to it.
+"""
+import argparse
+import glob
+import hashlib
+import json
+import math
+import os
+import re
+import sys
+import zipfile
+from collections import Counter, defaultdict
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+PLAN = os.path.join(ROOT, "scripts", "structure_plan.json")
+MANIFEST = os.path.join(ROOT, "scripts", "structure_worldgen_manifest.json")
+DATA = os.path.join(ROOT, "modpack", "overrides", "config", "openloader", "data", "eldenring_worldgen", "data")
+MODS = os.path.join(ROOT, "modpack", "mods.json")
+CACHE = os.path.join(os.path.expanduser("~"), ".gradle", "caches", "modules-2", "files-2.1", "maven.modrinth")
+
+# Vanilla structures are not inside any mod jar.
+VANILLA = {
+    "minecraft:mansion": {"biomes": "#minecraft:has_structure/woodland_mansion", "set": "minecraft:woodland_mansions",
+                                   "set_json": {"structures": [{"structure": "minecraft:mansion", "weight": 1}],
+                                                "placement": {"type": "minecraft:random_spread", "salt": 10387319, "spacing": 80, "separation": 20,
+                                                              "spread_type": "triangular"}}},
+    "minecraft:pillager_outpost": {"biomes": "#minecraft:has_structure/pillager_outpost"},
+}
+
+
+# --------------------------------------------------------------------------- biome layout
+# Python port of LandsBetweenBiomeSource#getNoiseBiome (surface part) used to pick positions.
+ELLIPSES = [("limgrave", -500, 1200, 1050, 850), ("caelid", 1150, 950, 950, 800), ("liurnia", -1300, -250, 950, 950),
+            ("altus", 100, -1150, 950, 800), ("gelmir", -1300, -1600, 780, 680), ("giants", 1400, -1750, 950, 820),
+            ("haligtree", 0, -2450, 680, 580)]
+
+
+def wrap_tile(c, size=8192.0):
+    half = size * 0.5
+    s = math.fmod(c + half, size)
+    if s < 0:
+        s += size
+    return s - half
+
+
+def region_at(x, z):
+    """Return (region or None for ocean, score, is_coast)."""
+    bx = wrap_tile(math.floor(x / 4) * 4.0)
+    bz = wrap_tile(math.floor(z / 4) * 4.0)
+    wx = bx + math.sin(bz * 0.0028) * 140.0 + math.cos(bz * 0.0072) * 55.0
+    wz = bz + math.cos(bx * 0.0028) * 140.0 + math.sin(bx * 0.0072) * 55.0
+    best, chosen = 0.0, None
+    for name, cx, cz, rx, rz in ELLIPSES:
+        dx, dz = (wx - cx) / rx, (wz - cz) / rz
+        s = 1.0 - math.sqrt(dx * dx + dz * dz)
+        if s > best:
+            best, chosen = s, name
+    coast = chosen in ("limgrave", "liurnia") and best < 0.065
+    return chosen, best, coast
+
+
+def good_spot(region, x, z, margin=48):
+    for dx in (-margin, 0, margin):
+        for dz in (-margin, 0, margin):
+            r, s, coast = region_at(x + dx, z + dz)
+            if r != region or coast or s < 0.12:
+                return False
+    r, s, _ = region_at(x, z)
+    return 0.18 <= s <= 0.70
+
+
+def pick_positions(plan, log):
+    regions = plan["regions"]
+    taken = defaultdict(list)
+    for u in plan["unique"]:
+        if u.get("pos"):
+            taken[u["region"]].append(tuple(u["pos"]))
+    for u in plan["unique"]:
+        if u.get("pos"):
+            continue
+        if u["region"] == "ocean":
+            u["pos"] = ocean_spot(regions[u["near"]]["center"])
+            log.append(f"  {u['id']}: {u['pos']} (biển ngoài khơi {u['near']})")
+            continue
+        reg = regions[u["region"]]
+        cx, cz = reg["center"]
+        rx, rz = reg["radius"]
+        cands = [(x, z) for x in range(cx - rx, cx + rx + 1, 16) for z in range(cz - rz, cz + rz + 1, 16)
+                 if math.hypot(x - cx, z - cz) >= 220 and good_spot(u["region"], x, z)]
+        seeds = [(cx, cz)] + taken[u["region"]]
+        best, bestd = None, -1.0
+        for c in cands:
+            d = min(math.hypot(c[0] - s[0], c[1] - s[1]) for s in seeds)
+            # farthest-point sampling, but prefer staying near the middle of the region
+            score = min(d, 420) - 0.08 * math.hypot(c[0] - cx, c[1] - cz)
+            if score > bestd:
+                best, bestd = c, score
+        if best is None:
+            raise SystemExit(f"Không tìm được vị trí cho {u['id']} trong {u['region']}")
+        mind = min(math.hypot(best[0] - s[0], best[1] - s[1]) for s in seeds)
+        u["pos"] = [best[0], best[1]]
+        taken[u["region"]].append(best)
+        log.append(f"  {u['id']}: {u['pos']} (cách công trình gần nhất {mind:.0f} block)")
+
+
+def ocean_spot(center):
+    cx, cz = center
+    x = cx
+    while region_at(x, cz)[0] is not None:
+        x -= 16
+    return [x - 260, cz]
+
+
+# --------------------------------------------------------------------------- jar data
+def sj(raw):
+    t = raw.decode("utf-8", "replace")
+    t = re.sub(r"(?m)^\s*//.*$", "", t)
+    t = re.sub(r",(\s*[}\]])", r"\1", t)
+    try:
+        return json.loads(t)
+    except Exception:
+        return None
+
+
+def load_jars():
+    mods = json.load(open(MODS, encoding="utf-8"))["mods"]
+    structures, sets = {}, {}
+    global TERRALITH_NOISE
+    missing = []
+    for m in mods:
+        jars = glob.glob(os.path.join(CACHE, m["project_id"], m["version_id"], "*", "*.jar"))
+        jars = [j for j in jars if not j.endswith("-sources.jar")]
+        if not jars:
+            # Epic Fight / GeckoLib are fetched by slug, client-only mods are skipped on runServer;
+            # none of them add structures.
+            if m["slug"] not in ("epic-fight", "geckolib") and m.get("server") != "unsupported":
+                missing.append(m["slug"])
+            continue
+        z = zipfile.ZipFile(jars[0])
+        for n in z.namelist():
+            if n == "data/minecraft/worldgen/noise_settings/overworld.json":
+                TERRALITH_NOISE = sj(z.read(n))
+            mm = re.match(r"data/([^/]+)/worldgen/(structure|structure_set)/(.+)\.json$", n)
+            if mm:
+                d = sj(z.read(n))
+                if d is not None:
+                    (structures if mm.group(2) == "structure" else sets)[f"{mm.group(1)}:{mm.group(3)}"] = d
+    return structures, sets, missing
+
+
+TERRALITH_NOISE = None
+
+
+def data_path(kind, rid):
+    if ":" not in rid:
+        rid = "minecraft:" + rid
+    ns, path = rid.split(":", 1)
+    return os.path.join(DATA, ns, *kind.split("/"), *path.split("/")) + ".json"
+
+
+# --------------------------------------------------------------------------- main
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--check", action="store_true")
+    args = ap.parse_args()
+
+    plan = json.load(open(PLAN, encoding="utf-8"))
+    structures, sets, missing = load_jars()
+    if missing:
+        print("Thiếu jar trong cache Gradle (chạy gradlew runServer -Pmodpack trước):", ", ".join(missing))
+    for sid, v in VANILLA.items():
+        structures[sid] = {"biomes": v["biomes"], "_vanilla": True}
+        if "set" in v:
+            sets[v["set"]] = v["set_json"]
+    member = defaultdict(list)
+    for set_id, s in sets.items():
+        for e in s.get("structures", []):
+            member[e["structure"]].append(set_id)
+    tag_users = Counter(s.get("biomes") for s in structures.values() if isinstance(s.get("biomes"), str))
+
+    uniques = {u["id"]: u for u in plan["unique"]}
+    minors = plan["minor"]
+    disabled = set(plan["disabled"])
+    surface = set(plan.get("surface", []))
+    managed = set(uniques) | set(minors) | disabled
+    unknown = sorted(i for i in managed if i not in structures)
+    if unknown:
+        raise SystemExit("ID không có trong jar nào: " + ", ".join(unknown))
+
+    log = []
+    pick_positions(plan, log)
+
+    out = {}
+    regions = plan["regions"]
+    for name, reg in regions.items():
+        if name == "ocean":
+            continue
+        # region/<r>: surface + cave biome. Cave biomes are shared between regions (and also
+        # returned for any ground below Y=32, e.g. Liurnia's lakes), so surface structures use
+        # region_surface/<r> to keep them out of the neighbouring region.
+        out[data_path("tags/worldgen/biome", f"eldenring_core:region/{name}")] = {
+            "replace": True, "values": reg["biomes"] + [reg["cave"]]}
+        out[data_path("tags/worldgen/biome", f"eldenring_core:region_surface/{name}")] = {
+            "replace": True, "values": list(reg["biomes"])}
+
+    # Lands Between terrain = Terralith's overworld terrain with flat pads under the surface
+    # landmarks (eldenring_core:terrain_pads); the dimension uses these noise settings.
+    if TERRALITH_NOISE is None:
+        raise SystemExit("Không tìm thấy noise_settings/overworld.json trong jar Terralith")
+    # Surface landmarks get a full-depth pad; underground ones get a shallow pad (depth 24) so the
+    # ground above their entrance is dry land while the caves they need further down stay intact.
+    pads = []
+    for u in plan["unique"]:
+        terrain = u.get("terrain", "surface")
+        if terrain not in ("surface", "underground") or "pad_y" not in regions.get(u["region"], {}):
+            continue
+        pad = {"x": u["pos"][0], "z": u["pos"][1], "y": regions[u["region"]]["pad_y"],
+               "radius": u.get("pad_radius", 48 if terrain == "surface" else 24), "blend": 48}
+        if terrain == "underground":
+            pad["depth"] = 24
+        pads.append(pad)
+    noise = json.loads(json.dumps(TERRALITH_NOISE))
+    router = noise["noise_router"]
+    router["final_density"] = {"type": "eldenring_core:terrain_pads",
+                               "base": TERRALITH_NOISE["noise_router"]["final_density"], "pads": pads}
+    # Aquifers and surface rules read the preliminary surface from initial_density_without_jaggedness
+    # (threshold ~0.39). Pad it too, or the aquifer still sees the old mountain/sea floor and floods
+    # the flattened ground with water. +5 puts the 0.39 crossing at the pad height.
+    router["initial_density_without_jaggedness"] = {
+        "type": "eldenring_core:terrain_pads",
+        "base": TERRALITH_NOISE["noise_router"]["initial_density_without_jaggedness"],
+        "pads": [dict(p, y=p["y"] + 5) for p in pads]}
+    out[data_path("worldgen/noise_settings", "eldenring_core:lands_between")] = noise
+    n_under = sum(1 for p in pads if "depth" in p)
+    log.append(f"  {len(pads) - n_under} nền đất cho công trình trên mặt đất, {n_under} nền nông phía trên công trình ngầm")
+
+    def underground(sid, st):
+        if st.get("step") == "underground_structures" or "underground" in sid or "mineshaft" in sid:
+            return True
+        start = st.get("start_height")
+        return isinstance(start, dict) and "project_start_to_heightmap" not in st
+
+    def target_values(sid):
+        if sid in disabled:
+            return []
+        if sid in uniques:
+            r = uniques[sid]["region"]
+            return list(regions["ocean"]["biomes"]) if r == "ocean" else [f"#eldenring_core:region/{r}"]
+        kind = "region" if underground(sid, structures[sid]) else "region_surface"
+        return [f"#eldenring_core:{kind}/{r}" for r in minors[sid]]
+
+    patches = plan.get("json_patch", {})
+
+    stale_tags = set()
+    for sid in sorted(managed):
+        st = structures[sid]
+        values = target_values(sid)
+        biomes = st.get("biomes")
+        exclusive = isinstance(biomes, str) and biomes.startswith("#") and tag_users[biomes] == 1
+        # A unique structure gets one attempt, so a random spawn_chance must not veto it.
+        force_spawn = sid in uniques and isinstance(st.get("spawn_chance"), (int, float)) and st["spawn_chance"] < 1
+        needs_json = sid in surface or force_spawn or sid in patches
+        if exclusive or st.get("_vanilla"):
+            out[data_path("tags/worldgen/biome", biomes[1:])] = {"replace": True, "values": values}
+        else:
+            own = "eldenring_core:structure/" + sid.replace(":", "/")
+            out[data_path("tags/worldgen/biome", own)] = {"replace": True, "values": values}
+            needs_json = True
+            if isinstance(biomes, str) and biomes.startswith("#"):
+                stale_tags.add(biomes[1:])
+        if needs_json and not st.get("_vanilla"):
+            copy = {k: v for k, v in st.items()}
+            if not exclusive:
+                copy["biomes"] = "#eldenring_core:structure/" + sid.replace(":", "/")
+            if sid in surface:
+                copy["start_height"] = {"absolute": 0}
+                copy["project_start_to_heightmap"] = "WORLD_SURFACE_WG"
+            if force_spawn:
+                copy["spawn_chance"] = 1.0
+            copy.update(patches.get(sid, {}))
+            out[data_path("worldgen/structure", sid)] = copy
+
+    # Structure sets: one fixed set per unique structure; strip uniques from their original sets.
+    touched = set()
+    for sid, u in uniques.items():
+        salt = int(hashlib.md5(sid.encode()).hexdigest()[:7], 16)
+        out[data_path("worldgen/structure_set", "eldenring_core:unique/" + sid.replace(":", "/"))] = {
+            "structures": [{"structure": sid, "weight": 1}],
+            "placement": {"type": "eldenring_core:fixed", "positions": [u["pos"]], "salt": salt}}
+        touched.update(member.get(sid, []))
+    for set_id in sorted(touched):
+        repo_file = data_path("worldgen/structure_set", set_id)
+        base = json.load(open(repo_file, encoding="utf-8")) if os.path.exists(repo_file) and repo_file not in prev_manifest() else sets[set_id]
+        keep = [e for e in base["structures"] if e["structure"] not in uniques]
+        if keep:
+            out[repo_file] = {**base, "structures": keep}
+        else:
+            # No structures left: the game drops a set with an empty list, so /locate never asks it.
+            out[repo_file] = {"structures": [], "placement": {"type": "eldenring_core:fixed", "positions": []}}
+
+    # Old repo overrides of shared tags that every user now bypasses.
+    for tag in stale_tags:
+        users = [s for s, st in structures.items() if st.get("biomes") == "#" + tag]
+        if all(u in managed for u in users):
+            p = data_path("tags/worldgen/biome", tag)
+            if os.path.exists(p) and p not in out:
+                out[p] = None
+
+    # Files written by a previous run that are no longer produced.
+    for p in prev_manifest():
+        if p not in out:
+            out[p] = None
+
+    changes = 0
+    for p, content in sorted(out.items()):
+        rel = os.path.relpath(p, ROOT)
+        if content is None:
+            if os.path.exists(p):
+                changes += 1
+                print("xóa ", rel)
+                if not args.check:
+                    os.remove(p)
+            continue
+        text = json.dumps(content, indent=2, ensure_ascii=False) + "\n"
+        old = open(p, encoding="utf-8").read() if os.path.exists(p) else None
+        if old != text:
+            changes += 1
+            if not args.check:
+                os.makedirs(os.path.dirname(p), exist_ok=True)
+                open(p, "w", encoding="utf-8", newline="\n").write(text)
+    if log:
+        print("Tọa độ mới:")
+        print("\n".join(log))
+    if not args.check:
+        json.dump(plan, open(PLAN, "w", encoding="utf-8"), indent=2, ensure_ascii=False)
+        open(PLAN, "a", encoding="utf-8").write("\n")
+        written = sorted(os.path.relpath(p, ROOT).replace(os.sep, "/") for p, c in out.items() if c is not None)
+        json.dump(written, open(MANIFEST, "w", encoding="utf-8"), indent=1)
+    print(f"{len(uniques)} duy nhất, {len(minors)} phụ, {len(disabled)} tắt; {changes} file thay đổi"
+          + (" (chỉ kiểm tra)" if args.check else ""))
+
+
+_prev = None
+
+
+def prev_manifest():
+    global _prev
+    if _prev is None:
+        _prev = set()
+        if os.path.exists(MANIFEST):
+            _prev = {os.path.join(ROOT, *p.split("/")) for p in json.load(open(MANIFEST, encoding="utf-8"))}
+    return _prev
+
+
+if __name__ == "__main__":
+    sys.exit(main())

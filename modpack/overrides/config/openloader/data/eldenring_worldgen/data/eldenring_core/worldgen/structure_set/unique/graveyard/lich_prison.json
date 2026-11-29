@@ -1,0 +1,18 @@
+{
+  "structures": [
+    {
+      "structure": "graveyard:lich_prison",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "eldenring_core:fixed",
+    "positions": [
+      [
+        -8,
+        -2870
+      ]
+    ],
+    "salt": 115241631
+  }
+}

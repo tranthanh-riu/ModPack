@@ -1,14 +1,7 @@
 {
-  "structures": [
-    {
-      "structure": "cataclysm:burning_arena",
-      "weight": 1
-    }
-  ],
+  "structures": [],
   "placement": {
-    "type": "minecraft:random_spread",
-    "salt": 533522197,
-    "spacing": 34,
-    "separation": 18
+    "type": "eldenring_core:fixed",
+    "positions": []
   }
 }

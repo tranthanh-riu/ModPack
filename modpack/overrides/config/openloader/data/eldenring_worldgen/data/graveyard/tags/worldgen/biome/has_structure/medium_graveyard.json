@@ -1,17 +1,8 @@
 {
-  "replace": false,
+  "replace": true,
   "values": [
-    "terralith:highlands",
-    "terralith:forested_highlands",
-    "terralith:blooming_plateau",
-    "terralith:moonlight_valley",
-    "terralith:orchid_swamp",
-    "terralith:moonlight_grove",
-    "terralith:scarlet_mountains",
-    "terralith:ashen_savanna",
-    "terralith:red_oasis",
-    "terralith:yellowstone",
-    "terralith:birch_taiga",
-    "terralith:haze_mountain"
+    "#eldenring_core:region_surface/limgrave",
+    "#eldenring_core:region_surface/caelid",
+    "#eldenring_core:region_surface/altus"
   ]
 }

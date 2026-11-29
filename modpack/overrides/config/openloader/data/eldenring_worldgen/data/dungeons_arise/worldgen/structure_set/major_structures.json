@@ -13,24 +13,12 @@
       "weight": 1
     },
     {
-      "structure": "dungeons_arise:heavenly_rider",
-      "weight": 1
-    },
-    {
-      "structure": "dungeons_arise:heavenly_conqueror",
-      "weight": 1
-    },
-    {
       "structure": "dungeons_arise:illager_campsite",
       "weight": 3
     },
     {
       "structure": "dungeons_arise:illager_corsair",
       "weight": 2
-    },
-    {
-      "structure": "dungeons_arise:illager_fort",
-      "weight": 1
     },
     {
       "structure": "dungeons_arise:illager_galley",
@@ -45,10 +33,6 @@
       "weight": 3
     },
     {
-      "structure": "dungeons_arise:monastery",
-      "weight": 1
-    },
-    {
       "structure": "dungeons_arise:mushroom_house",
       "weight": 2
     },
@@ -58,10 +42,6 @@
     },
     {
       "structure": "dungeons_arise:mushroom_village",
-      "weight": 1
-    },
-    {
-      "structure": "dungeons_arise:scorched_mines",
       "weight": 1
     },
     {
@@ -79,56 +59,12 @@
     {
       "structure": "dungeons_arise:greenwood_pub",
       "weight": 2
-    },
-    {
-      "structure": "dungeons_arise:aviary",
-      "weight": 1
-    },
-    {
-      "structure": "dungeons_arise:bandit_towers",
-      "weight": 1
-    },
-    {
-      "structure": "dungeons_arise:foundry",
-      "weight": 1
-    },
-    {
-      "structure": "dungeons_arise:heavenly_challenger",
-      "weight": 1
-    },
-    {
-      "structure": "dungeons_arise:thornborn_towers",
-      "weight": 1
-    },
-    {
-      "structure": "dungeons_arise:infested_temple",
-      "weight": 1
-    },
-    {
-      "structure": "dungeons_arise:mining_system",
-      "weight": 1
-    },
-    {
-      "structure": "dungeons_arise:plague_asylum",
-      "weight": 1
-    },
-    {
-      "structure": "dungeons_arise:shiraz_palace",
-      "weight": 1
-    },
-    {
-      "structure": "dungeons_arise:keep_kayra",
-      "weight": 1
-    },
-    {
-      "structure": "dungeons_arise:mechanical_nest",
-      "weight": 1
     }
   ],
   "placement": {
-    "type": "minecraft:random_spread",
     "salt": 88371663,
-    "spacing": 36,
-    "separation": 20
+    "spacing": 60,
+    "separation": 50,
+    "type": "minecraft:random_spread"
   }
 }

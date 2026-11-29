@@ -1,0 +1,18 @@
+{
+  "structures": [
+    {
+      "structure": "dungeons_enhanced:castle",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "eldenring_core:fixed",
+    "positions": [
+      [
+        610,
+        -1946
+      ]
+    ],
+    "salt": 19632980
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "structures": [
+    {
+      "structure": "mowziesmobs:umvuthana_grove",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "eldenring_core:fixed",
+    "positions": [
+      [
+        1208,
+        1366
+      ]
+    ],
+    "salt": 145107052
+  }
+}

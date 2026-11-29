@@ -1,0 +1,114 @@
+package com.eldenringcore.worldgen;
+
+import com.eldenringcore.mixin.ChunkGeneratorStructureStateAccessor;
+import com.eldenringcore.registry.ModWorldgen;
+import com.mojang.serialization.Codec;
+import com.mojang.serialization.codecs.RecordCodecBuilder;
+import net.minecraft.core.SectionPos;
+import net.minecraft.world.level.ChunkPos;
+import net.minecraft.world.level.chunk.ChunkGeneratorStructureState;
+import net.minecraft.world.level.levelgen.structure.placement.RandomSpreadStructurePlacement;
+import net.minecraft.world.level.levelgen.structure.placement.RandomSpreadType;
+import net.minecraft.world.level.levelgen.structure.placement.StructurePlacementType;
+
+import java.util.HashSet;
+import java.util.List;
+import java.util.Set;
+import java.util.concurrent.ConcurrentHashMap;
+
+/**
+ * Places a structure set at fixed block positions instead of a random grid, so a structure
+ * generates exactly once (or never, with an empty list). Only active in the Lands Between
+ * dimension. Extends {@link RandomSpreadStructurePlacement} so that /locate and other
+ * structure searches keep working: every grid cell maps to the nearest fixed chunk.
+ *
+ * <pre>
+ * "placement": { "type": "eldenring_core:fixed", "positions": [[-620, 1480]], "salt": 0 }
+ * </pre>
+ */
+public class FixedStructurePlacement extends RandomSpreadStructurePlacement {
+
+    public static final Codec<FixedStructurePlacement> CODEC = RecordCodecBuilder.create(instance -> instance.group(
+            Codec.INT.listOf().listOf().fieldOf("positions").forGetter(p -> p.positions),
+            Codec.INT.optionalFieldOf("salt", 0).forGetter(FixedStructurePlacement::salt)
+    ).apply(instance, FixedStructurePlacement::new));
+
+    /** Ordinary structures may not start within this many chunks of a unique structure. */
+    public static final int EXCLUSION_RADIUS_CHUNKS = 7;
+
+    private static final Set<Long> UNIQUE_CHUNKS = ConcurrentHashMap.newKeySet();
+    private static volatile Set<Long> nearUnique = Set.of();
+
+    private final List<List<Integer>> positions;
+    private final List<ChunkPos> chunks;
+
+    public FixedStructurePlacement(List<List<Integer>> positions, int salt) {
+        super(1, 0, RandomSpreadType.LINEAR, salt);
+        this.positions = List.copyOf(positions);
+        this.chunks = this.positions.stream()
+                .filter(p -> p.size() >= 2)
+                .map(p -> new ChunkPos(SectionPos.blockToSectionCoord(p.get(0)), SectionPos.blockToSectionCoord(p.get(1))))
+                .toList();
+        if (!this.chunks.isEmpty()) {
+            this.chunks.forEach(c -> UNIQUE_CHUNKS.add(c.toLong()));
+            rebuildExclusion();
+        }
+    }
+
+    private static synchronized void rebuildExclusion() {
+        Set<Long> near = new HashSet<>();
+        int r = EXCLUSION_RADIUS_CHUNKS;
+        for (long packed : UNIQUE_CHUNKS) {
+            int cx = ChunkPos.getX(packed);
+            int cz = ChunkPos.getZ(packed);
+            for (int dx = -r; dx <= r; dx++) {
+                for (int dz = -r; dz <= r; dz++) {
+                    if (dx * dx + dz * dz <= r * r) {
+                        near.add(ChunkPos.asLong(cx + dx, cz + dz));
+                    }
+                }
+            }
+        }
+        nearUnique = near;
+    }
+
+    /** True when an ordinary structure starting in this chunk would crowd a unique structure. */
+    public static boolean isNearUnique(int chunkX, int chunkZ) {
+        return nearUnique.contains(ChunkPos.asLong(chunkX, chunkZ));
+    }
+
+    @Override
+    public ChunkPos getPotentialStructureChunk(long seed, int regionX, int regionZ) {
+        ChunkPos best = null;
+        long bestDist = Long.MAX_VALUE;
+        for (ChunkPos chunk : this.chunks) {
+            long dx = chunk.x - regionX;
+            long dz = chunk.z - regionZ;
+            long dist = dx * dx + dz * dz;
+            if (dist < bestDist) {
+                bestDist = dist;
+                best = chunk;
+            }
+        }
+        // No positions: a far but valid chunk (1,000,000 blocks out) that is never a placement chunk.
+        return best != null ? best : new ChunkPos(62_500, 62_500);
+    }
+
+    @Override
+    protected boolean isPlacementChunk(ChunkGeneratorStructureState state, int chunkX, int chunkZ) {
+        if (!(((ChunkGeneratorStructureStateAccessor) (Object) state).eldenring$getBiomeSource() instanceof LandsBetweenBiomeSource)) {
+            return false;
+        }
+        for (ChunkPos chunk : this.chunks) {
+            if (chunk.x == chunkX && chunk.z == chunkZ) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    @Override
+    public StructurePlacementType<?> type() {
+        return ModWorldgen.FIXED_PLACEMENT.get();
+    }
+}

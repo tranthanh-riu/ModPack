@@ -1,14 +1,7 @@
 {
-  "structures": [
-    {
-      "structure": "cataclysm:cursed_pyramid",
-      "weight": 1
-    }
-  ],
+  "structures": [],
   "placement": {
-    "type": "minecraft:random_spread",
-    "salt": 577299997,
-    "spacing": 34,
-    "separation": 18
+    "type": "eldenring_core:fixed",
+    "positions": []
   }
 }

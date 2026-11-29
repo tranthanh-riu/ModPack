@@ -1,14 +1,8 @@
 {
-  "replace": false,
+  "replace": true,
   "values": [
-    "terralith:highlands",
-    "terralith:forested_highlands",
-    "terralith:blooming_plateau",
-    "terralith:moonlight_valley",
-    "terralith:orchid_swamp",
-    "terralith:moonlight_grove",
-    "terralith:sakura_grove",
-    "terralith:amethyst_rainforest",
-    "terralith:snowy_cherry_grove"
+    "#eldenring_core:region_surface/limgrave",
+    "#eldenring_core:region_surface/liurnia",
+    "#eldenring_core:region_surface/haligtree"
   ]
 }

@@ -1,11 +1,6 @@
 {
-  "replace": false,
+  "replace": true,
   "values": [
-    "terralith:yellowstone",
-    "terralith:birch_taiga",
-    "terralith:haze_mountain",
-    "terralith:sakura_grove",
-    "terralith:amethyst_rainforest",
-    "terralith:snowy_cherry_grove"
+    "#eldenring_core:region/altus"
   ]
 }

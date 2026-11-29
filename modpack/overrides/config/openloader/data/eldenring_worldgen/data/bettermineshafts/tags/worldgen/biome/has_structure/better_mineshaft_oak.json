@@ -1,7 +1,6 @@
 {
-  "replace": false,
+  "replace": true,
   "values": [
-    "eldenring_core:limgrave",
-    "eldenring_core:altus_plateau"
+    "#eldenring_core:region/limgrave"
   ]
 }

@@ -1,14 +1,7 @@
 {
-  "structures": [
-    {
-      "structure": "cataclysm:ancient_factory",
-      "weight": 1
-    }
-  ],
+  "structures": [],
   "placement": {
-    "type": "minecraft:random_spread",
-    "salt": 319514301,
-    "spacing": 36,
-    "separation": 20
+    "type": "eldenring_core:fixed",
+    "positions": []
   }
 }

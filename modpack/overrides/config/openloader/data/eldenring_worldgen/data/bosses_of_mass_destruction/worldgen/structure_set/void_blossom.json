@@ -1,14 +1,7 @@
 {
-  "structures": [
-    {
-      "structure": "bosses_of_mass_destruction:void_blossom",
-      "weight": 1
-    }
-  ],
+  "structures": [],
   "placement": {
-    "type": "minecraft:random_spread",
-    "salt": 574839,
-    "spacing": 34,
-    "separation": 18
+    "type": "eldenring_core:fixed",
+    "positions": []
   }
 }

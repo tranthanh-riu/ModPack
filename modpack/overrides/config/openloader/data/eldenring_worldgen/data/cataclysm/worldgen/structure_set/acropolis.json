@@ -1,14 +1,7 @@
 {
-  "structures": [
-    {
-      "structure": "cataclysm:acropolis",
-      "weight": 1
-    }
-  ],
+  "structures": [],
   "placement": {
-    "type": "minecraft:random_spread",
-    "salt": 913530101,
-    "spacing": 42,
-    "separation": 24
+    "type": "eldenring_core:fixed",
+    "positions": []
   }
 }

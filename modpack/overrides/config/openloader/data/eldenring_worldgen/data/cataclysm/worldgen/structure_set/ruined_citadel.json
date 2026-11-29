@@ -1,18 +1,7 @@
 {
-  "structures": [
-    {
-      "structure": "cataclysm:ruined_citadel",
-      "weight": 1
-    }
-  ],
+  "structures": [],
   "placement": {
-    "type": "minecraft:random_spread",
-    "salt": 367895146,
-    "spacing": 36,
-    "separation": 20
-  },
-  "exclusion_zone": {
-    "chunk_count": 10,
-    "other_set": "minecraft:end_city"
+    "type": "eldenring_core:fixed",
+    "positions": []
   }
 }

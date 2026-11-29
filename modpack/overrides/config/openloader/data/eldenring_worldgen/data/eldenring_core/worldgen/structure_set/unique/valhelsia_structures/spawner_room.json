@@ -1,0 +1,18 @@
+{
+  "structures": [
+    {
+      "structure": "valhelsia_structures:spawner_room",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "eldenring_core:fixed",
+    "positions": [
+      [
+        -1136,
+        -1880
+      ]
+    ],
+    "salt": 127259455
+  }
+}

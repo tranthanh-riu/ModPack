@@ -1,0 +1,9 @@
+{
+  "replace": true,
+  "values": [
+    "terralith:moonlight_valley",
+    "terralith:orchid_swamp",
+    "terralith:moonlight_grove",
+    "terralith:white_cliffs"
+  ]
+}

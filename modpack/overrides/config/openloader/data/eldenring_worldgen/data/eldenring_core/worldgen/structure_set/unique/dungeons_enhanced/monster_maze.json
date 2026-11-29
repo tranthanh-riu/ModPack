@@ -1,0 +1,18 @@
+{
+  "structures": [
+    {
+      "structure": "dungeons_enhanced:monster_maze",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "eldenring_core:fixed",
+    "positions": [
+      [
+        -1274,
+        -720
+      ]
+    ],
+    "salt": 241627186
+  }
+}

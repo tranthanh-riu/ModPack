@@ -1,0 +1,18 @@
+{
+  "structures": [
+    {
+      "structure": "dungeons_enhanced:tower_of_the_undead",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "eldenring_core:fixed",
+    "positions": [
+      [
+        -280,
+        -2134
+      ]
+    ],
+    "salt": 20624763
+  }
+}

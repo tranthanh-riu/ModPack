@@ -1,14 +1,7 @@
 {
-  "structures": [
-    {
-      "structure": "graveyard:lich_prison",
-      "weight": 1
-    }
-  ],
+  "structures": [],
   "placement": {
-    "type": "minecraft:random_spread",
-    "salt": 258195719,
-    "spacing": 36,
-    "separation": 20
+    "type": "eldenring_core:fixed",
+    "positions": []
   }
 }

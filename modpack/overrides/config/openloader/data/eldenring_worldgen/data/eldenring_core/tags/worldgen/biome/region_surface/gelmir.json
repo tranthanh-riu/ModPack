@@ -1,0 +1,8 @@
+{
+  "replace": true,
+  "values": [
+    "terralith:volcanic_crater",
+    "terralith:volcanic_peaks",
+    "terralith:basalt_cliffs"
+  ]
+}

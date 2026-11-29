@@ -1,7 +1,7 @@
 {
-  "replace": false,
+  "replace": true,
   "values": [
-    "eldenring_core:limgrave",
-    "eldenring_core:haligtree"
+    "#eldenring_core:region/liurnia",
+    "#eldenring_core:region/haligtree"
   ]
 }

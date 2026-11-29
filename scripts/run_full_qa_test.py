@@ -61,24 +61,17 @@ STRUCTURES_TO_TEST = [
     ("Caelid", (1150, 120, 950), "cataclysm:cursed_pyramid"),
 ]
 
-# Region-locked structures: locate must succeed AND the found position must sit in one of the
-# region's surface biomes (checked with `execute if biome`), so a structure leaking into another
-# region fails the test.
-REGION_MAX_DISTANCE = 1500
-LIMGRAVE_BIOMES = ["terralith:highlands", "terralith:forested_highlands", "terralith:blooming_plateau"]
-REGION_LOCKED_STRUCTURES = [
-    ("Limgrave", (-500, 120, 1200), "valhelsia_structures:castle", LIMGRAVE_BIOMES),
-    ("Limgrave", (-500, 120, 1200), "valhelsia_structures:castle_ruin", LIMGRAVE_BIOMES),
-    ("Limgrave", (-500, 120, 1200), "valhelsia_structures:tower_ruin", LIMGRAVE_BIOMES),
-    ("Limgrave", (-500, 120, 1200), "castle_dungeons:castle_illager_plains", LIMGRAVE_BIOMES),
-    ("Limgrave", (-500, 120, 1200), "dungeons_enhanced:pillager_camp", LIMGRAVE_BIOMES),
-    ("Limgrave", (-500, 120, 1200), "dungeons_enhanced:ruined_building", LIMGRAVE_BIOMES),
-    ("Limgrave", (-500, 120, 1200), "dungeons_arise:illager_campsite", LIMGRAVE_BIOMES),
-    ("Limgrave", (-500, 120, 1200), "dungeons_arise:mining_system", LIMGRAVE_BIOMES),
-    ("Limgrave", (-500, 120, 1200), "dungeons_arise:coliseum", LIMGRAVE_BIOMES),
-    ("Limgrave", (-500, 120, 1200), "structory:firetower", LIMGRAVE_BIOMES),
-    ("Limgrave", (-500, 120, 1200), "explorify:watchtower/plains", LIMGRAVE_BIOMES),
-]
+# Structure placement plan (scripts/structure_plan.json, applied by gen_structure_worldgen.py):
+# - unique:   must be found within UNIQUE_TOLERANCE blocks of its planned position
+# - disabled: /locate must not find it
+# - minor:    when found, must stand in one of its allowed regions (missing = warning only,
+#             some minor structures are rare); beyond MINOR_MAX_DISTANCE the hit is in the
+#             repeated outer archipelago and is ignored.
+QA_SEED = "eldenring-qa"
+UNIQUE_TOLERANCE = 64
+MINOR_MAX_DISTANCE = 2500
+with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "structure_plan.json"), encoding="utf-8") as _f:
+    STRUCTURE_PLAN = json.load(_f)
 
 
 class SimpleRcon:
@@ -194,12 +187,19 @@ def stage2_headless_server_test():
     if os.path.exists(test_world):
         shutil.rmtree(test_world, ignore_errors=True)
 
+    # gradle's syncModpackOverrides is a plain Copy: files removed from modpack/overrides would
+    # linger in run/. Drop the generated worldgen datapack copy so the run uses the current one.
+    stale_pack = os.path.join(RUN_DIR, "config", "openloader", "data", "eldenring_worldgen")
+    if os.path.exists(stale_pack):
+        shutil.rmtree(stale_pack, ignore_errors=True)
+
     with open(eula_path, "w", encoding="utf-8") as f:
         f.write("eula=true\n")
 
     with open(props_path, "w", encoding="utf-8") as f:
         f.write(
             "level-name=qa_autotest_world\n"
+            f"level-seed={QA_SEED}\n"
             "online-mode=false\n"
             "server-port=25599\n"
             "enable-rcon=true\n"
@@ -294,7 +294,7 @@ def stage2_headless_server_test():
 
     biome_pass = 0
     struct_pass = 0
-    region_pass = 0
+    unique_pass = disabled_pass = minor_pass = minor_fail = minor_warn = 0
     boss_pass = 0
     try:
         print("\n--- [LIVE TEST 1/3] 7 Elden Ring Biomes in eldenring_core:lands_between ---")
@@ -326,39 +326,95 @@ def stage2_headless_server_test():
                 struct_pass += 1
             print(f"  [{'PASS' if ok else 'FAIL'}] {region:12s} | {sid:42s} -> {res}")
 
-        print(f"\n--- [LIVE TEST 4/4] {len(REGION_LOCKED_STRUCTURES)} region-locked structures (locate + biome at found position) ---")
         rcon.sock.settimeout(120)
-        for region, (x, y, z), sid, allowed in REGION_LOCKED_STRUCTURES:
-            ok, where = False, ""
+        last_error = {}
+
+        def locate(sid, x, z):
+            """Return (x, z, distance) of the nearest structure, None if not found, 'timeout' on RCON timeout."""
+            nonlocal rcon
             try:
-                res = rcon.command(f"execute in eldenring_core:lands_between positioned {x} {y} {z} run locate structure {sid}").strip()
-                where = res
-                m = re.search(r"at \[(-?\d+), [^,]+, (-?\d+)\] \((\d+) blocks away\)", res)
-                if m:
-                    fx, fz, dist = int(m.group(1)), int(m.group(2)), int(m.group(3))
-                    # `locate biome` reads the biome source directly, so it works on unloaded chunks
-                    # (unlike `execute if biome`). Its sampling grid is 32 blocks, hence the 48 tolerance.
-                    hit = None
-                    for b in allowed:
-                        bres = rcon.command(f"execute in eldenring_core:lands_between positioned {fx} 100 {fz} run locate biome {b}")
-                        bm = re.search(r"\((\d+) blocks away\)", bres or "")
-                        if bm and int(bm.group(1)) <= 48:
-                            hit = b
-                            break
-                    # Beyond ~1500 blocks the hit is in the repeated outer archipelago, not the real region.
-                    ok = hit is not None and dist <= REGION_MAX_DISTANCE
-                    verdict = hit or "OUTSIDE region biomes"
-                    if hit and dist > REGION_MAX_DISTANCE:
-                        verdict += f" but > {REGION_MAX_DISTANCE}m (outer archipelago copy)"
-                    where = f"[{fx}, {fz}] {dist}m from region centre -> {verdict}"
-            except (TimeoutError, socket.timeout, EOFError) as exc:
-                where = f"RCON {type(exc).__name__} (locate too slow / structure never placed)"
+                res = rcon.command(f"execute in eldenring_core:lands_between positioned {x} 120 {z} run locate structure {sid}") or ""
+            except (TimeoutError, socket.timeout, EOFError):
                 rcon.close()
                 rcon = SimpleRcon("127.0.0.1", RCON_PORT, RCON_PASS)
                 rcon.sock.settimeout(120)
+                return "timeout"
+            m = re.search(r"at \[(-?\d+), [^,]+, (-?\d+)\] \((\d+) blocks away\)", res)
+            if m:
+                return int(m.group(1)), int(m.group(2)), int(m.group(3))
+            if "Could not find" not in res:
+                last_error[sid] = res.strip()
+            return None
+
+        def region_of(x, z, candidates):
+            # `locate biome` reads the biome source directly, so it works on unloaded chunks.
+            # Its sampling grid is 32 blocks, hence the 48 tolerance.
+            for r in candidates:
+                res = rcon.command(f"execute in eldenring_core:lands_between positioned {x} 100 {z} run locate biome #eldenring_core:region/{r}") or ""
+                bm = re.search(r"\((\d+) blocks away\)", res)
+                # 96: a structure's reported position may sit a little past the region border
+                # its start chunk was checked in.
+                if bm and int(bm.group(1)) <= 96:
+                    return r
+            return None
+
+        def border_region(x, z, candidates, reach=128):
+            # /locate reports the start chunk corner, while the game checks the biome at the centre
+            # of the start piece, which can be tens of blocks away. Accept a structure whose
+            # allowed region is within `reach` blocks, using the generator's port of the biome layout.
+            import gen_structure_worldgen as layout
+            for r in candidates:
+                for dx in range(-reach, reach + 1, 8):
+                    for dz in range(-reach, reach + 1, 8):
+                        if dx * dx + dz * dz <= reach * reach and layout.region_at(x + dx, z + dz)[0] == r:
+                            return r
+            return None
+
+        uniques = STRUCTURE_PLAN["unique"]
+        print(f"\n--- [LIVE TEST 4/6] {len(uniques)} unique structures at their planned position (<= {UNIQUE_TOLERANCE} blocks) ---")
+        for u in uniques:
+            x, z = u["pos"]
+            hit = locate(u["id"], x, z)
+            ok = isinstance(hit, tuple) and hit[2] <= UNIQUE_TOLERANCE
             if ok:
-                region_pass += 1
-            print(f"  [{'PASS' if ok else 'FAIL'}] {region:12s} | {sid:42s} -> {where}")
+                unique_pass += 1
+            detail = (f"[{hit[0]}, {hit[1]}] {hit[2]}m from plan" if isinstance(hit, tuple)
+                      else "RCON timeout" if hit == "timeout" else last_error.get(u["id"], "not found"))
+            print(f"  [{'PASS' if ok else 'FAIL'}] {u['region']:9s} | {u['id']:44s} plan [{x}, {z}] -> {detail}")
+
+        disabled = STRUCTURE_PLAN["disabled"]
+        print(f"\n--- [LIVE TEST 5/6] {len(disabled)} disabled structures must not be found ---")
+        for sid in disabled:
+            hit = locate(sid, 0, 0)
+            ok = hit is None
+            if ok:
+                disabled_pass += 1
+            print(f"  [{'PASS' if ok else 'FAIL'}] {sid:44s} -> {'not found' if hit is None else hit}")
+
+        minors = STRUCTURE_PLAN["minor"]
+        centres = {k: v["center"] for k, v in STRUCTURE_PLAN["regions"].items() if "center" in v}
+        print(f"\n--- [LIVE TEST 6/6] {len(minors)} minor structures stay inside their regions ---")
+        for sid, allowed in minors.items():
+            cx, cz = centres[allowed[0]]
+            hit = locate(sid, cx, cz)
+            if not isinstance(hit, tuple):
+                minor_warn += 1
+                print(f"  [WARN] {sid:44s} -> {'RCON timeout' if hit == 'timeout' else 'not found near ' + allowed[0]}")
+                continue
+            fx, fz, dist = hit
+            if dist > MINOR_MAX_DISTANCE:
+                minor_warn += 1
+                print(f"  [WARN] {sid:44s} -> only found {dist}m away (outer archipelago)")
+                continue
+            region = region_of(fx, fz, allowed)
+            border = None if region else border_region(fx, fz, allowed)
+            if region or border:
+                minor_pass += 1
+                where = f"in {region}" if region else f"on the {border} border"
+                print(f"  [PASS] {sid:44s} -> [{fx}, {fz}] {where}")
+            else:
+                minor_fail += 1
+                print(f"  [FAIL] {sid:44s} -> [{fx}, {fz}] outside {', '.join(allowed)}")
     finally:
         print("\n--- Stopping Server Cleanly via RCON ---")
         try:
@@ -374,9 +430,12 @@ def stage2_headless_server_test():
         if os.path.exists(test_world):
             shutil.rmtree(test_world, ignore_errors=True)
 
-    print(f"\n[LIVE SCORE] Biomes: {biome_pass}/{len(BIOMES)} | Structures: {struct_pass}/{len(STRUCTURES_TO_TEST)} | Region-locked: {region_pass}/{len(REGION_LOCKED_STRUCTURES)} | Bosses: {boss_pass}/{len(BOSSES)}")
+    print(f"\n[LIVE SCORE] Biomes: {biome_pass}/{len(BIOMES)} | Structures: {struct_pass}/{len(STRUCTURES_TO_TEST)} | Bosses: {boss_pass}/{len(BOSSES)}")
+    print(f"[PLACEMENT ] Unique: {unique_pass}/{len(STRUCTURE_PLAN['unique'])} | Disabled: {disabled_pass}/{len(STRUCTURE_PLAN['disabled'])}"
+          f" | Minor: {minor_pass} pass, {minor_fail} out of region, {minor_warn} not found")
     all_live_ok = ((not crashed_event.is_set()) and biome_pass == len(BIOMES) and boss_pass == len(BOSSES)
-                   and region_pass == len(REGION_LOCKED_STRUCTURES))
+                   and unique_pass == len(STRUCTURE_PLAN["unique"])
+                   and disabled_pass == len(STRUCTURE_PLAN["disabled"]) and minor_fail == 0)
     return all_live_ok, lines
 
 

@@ -1,11 +1,7 @@
 {
-  "replace": false,
+  "replace": true,
   "values": [
-    "terralith:moonlight_valley",
-    "terralith:orchid_swamp",
-    "terralith:moonlight_grove",
-    "terralith:scarlet_mountains",
-    "terralith:ashen_savanna",
-    "terralith:red_oasis"
+    "#eldenring_core:region_surface/liurnia",
+    "#eldenring_core:region_surface/caelid"
   ]
 }

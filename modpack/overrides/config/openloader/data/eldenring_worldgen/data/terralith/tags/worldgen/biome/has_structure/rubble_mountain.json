@@ -1,0 +1,7 @@
+{
+  "replace": true,
+  "values": [
+    "#eldenring_core:region_surface/altus",
+    "#eldenring_core:region_surface/gelmir"
+  ]
+}

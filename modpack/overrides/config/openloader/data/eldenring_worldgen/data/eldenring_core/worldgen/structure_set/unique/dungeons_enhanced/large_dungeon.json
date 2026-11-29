@@ -1,0 +1,18 @@
+{
+  "structures": [
+    {
+      "structure": "dungeons_enhanced:large_dungeon",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "eldenring_core:fixed",
+    "positions": [
+      [
+        -718,
+        1838
+      ]
+    ],
+    "salt": 207048348
+  }
+}

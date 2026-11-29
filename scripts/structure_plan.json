@@ -1,0 +1,1232 @@
+{
+  "_readme": "Kế hoạch công trình cho Lands Between. Sửa file này rồi chạy: python scripts/gen_structure_worldgen.py. 'unique': sinh đúng 1 lần tại 'pos' [x, z] (để null thì script tự xếp tọa độ). 'minor': sinh lặp lại theo mật độ gốc của mod nhưng chỉ trong các vùng liệt kê. 'disabled': không sinh. 'surface': ép công trình gốc Nether lên mặt đất. 'json_patch': ghi đè trường trong file structure của mod (vd. độ cao bắt đầu). 'terrain': surface (mặc định, được san nền phẳng ở độ cao pad_y của vùng, bán kính pad_radius) | underground | sky | water.",
+  "regions": {
+    "limgrave": {
+      "center": [
+        -500,
+        1200
+      ],
+      "radius": [
+        1050,
+        850
+      ],
+      "biomes": [
+        "terralith:highlands",
+        "terralith:forested_highlands",
+        "terralith:blooming_plateau",
+        "terralith:white_cliffs"
+      ],
+      "cave": "terralith:cave/crystal_caves",
+      "pad_y": 78
+    },
+    "liurnia": {
+      "center": [
+        -1300,
+        -250
+      ],
+      "radius": [
+        950,
+        950
+      ],
+      "biomes": [
+        "terralith:moonlight_valley",
+        "terralith:orchid_swamp",
+        "terralith:moonlight_grove",
+        "terralith:white_cliffs"
+      ],
+      "cave": "terralith:cave/crystal_caves",
+      "pad_y": 70
+    },
+    "caelid": {
+      "center": [
+        1150,
+        950
+      ],
+      "radius": [
+        950,
+        800
+      ],
+      "biomes": [
+        "terralith:scarlet_mountains",
+        "terralith:ashen_savanna",
+        "terralith:red_oasis"
+      ],
+      "cave": "terralith:cave/fungal_caves",
+      "pad_y": 76
+    },
+    "altus": {
+      "center": [
+        100,
+        -1150
+      ],
+      "radius": [
+        950,
+        800
+      ],
+      "biomes": [
+        "terralith:yellowstone",
+        "terralith:birch_taiga",
+        "terralith:haze_mountain"
+      ],
+      "cave": "terralith:cave/underground_jungle",
+      "pad_y": 96
+    },
+    "gelmir": {
+      "center": [
+        -1300,
+        -1600
+      ],
+      "radius": [
+        780,
+        680
+      ],
+      "biomes": [
+        "terralith:volcanic_crater",
+        "terralith:volcanic_peaks",
+        "terralith:basalt_cliffs"
+      ],
+      "cave": "terralith:cave/mantle_caves",
+      "pad_y": 110
+    },
+    "giants": {
+      "center": [
+        1400,
+        -1750
+      ],
+      "radius": [
+        950,
+        820
+      ],
+      "biomes": [
+        "terralith:wintry_lowlands",
+        "terralith:frozen_cliffs",
+        "terralith:ice_marsh"
+      ],
+      "cave": "terralith:cave/frostfire_caves",
+      "pad_y": 118
+    },
+    "haligtree": {
+      "center": [
+        0,
+        -2450
+      ],
+      "radius": [
+        680,
+        580
+      ],
+      "biomes": [
+        "terralith:sakura_grove",
+        "terralith:amethyst_rainforest",
+        "terralith:snowy_cherry_grove"
+      ],
+      "cave": "terralith:cave/underground_jungle",
+      "pad_y": 92
+    },
+    "ocean": {
+      "biomes": [
+        "minecraft:deep_ocean"
+      ]
+    }
+  },
+  "unique": [
+    {
+      "id": "mowziesmobs:wrought_chamber",
+      "region": "limgrave",
+      "kind": "boss",
+      "boss": "Ferrous Wroughtnaut",
+      "pos": [
+        -622,
+        798
+      ],
+      "terrain": "underground"
+    },
+    {
+      "id": "born_in_chaos_v1:dark_tower_forest",
+      "region": "limgrave",
+      "kind": "mini",
+      "boss": "Supreme Bonescaller",
+      "pos": [
+        -846,
+        1438
+      ],
+      "terrain": "surface",
+      "pad_radius": 24
+    },
+    {
+      "id": "born_in_chaos_v1:observation_tower_forest",
+      "region": "limgrave",
+      "kind": "mini",
+      "boss": "Door Knight",
+      "pos": [
+        -366,
+        1598
+      ],
+      "terrain": "surface",
+      "pad_radius": 19
+    },
+    {
+      "id": "dungeons_arise:illager_fort",
+      "region": "limgrave",
+      "kind": "dungeon",
+      "pos": [
+        -126,
+        1006
+      ],
+      "terrain": "surface",
+      "pad_radius": 45
+    },
+    {
+      "id": "betterstrongholds:stronghold",
+      "region": "limgrave",
+      "kind": "dungeon",
+      "pos": [
+        18,
+        1406
+      ],
+      "terrain": "underground"
+    },
+    {
+      "id": "dungeons_arise:mining_system",
+      "region": "limgrave",
+      "kind": "dungeon",
+      "pos": [
+        -254,
+        590
+      ],
+      "terrain": "underground"
+    },
+    {
+      "id": "dungeons_enhanced:large_dungeon",
+      "region": "limgrave",
+      "kind": "dungeon",
+      "pos": [
+        -718,
+        1838
+      ],
+      "terrain": "surface",
+      "pad_radius": 43
+    },
+    {
+      "id": "betterdungeons:small_dungeon",
+      "region": "limgrave",
+      "kind": "dungeon",
+      "pos": [
+        -1134,
+        1742
+      ],
+      "terrain": "underground"
+    },
+    {
+      "id": "bosses_of_mass_destruction:lich_tower",
+      "region": "liurnia",
+      "kind": "boss",
+      "boss": "Night Lich",
+      "pos": [
+        -1514,
+        112
+      ],
+      "terrain": "surface",
+      "pad_radius": 30
+    },
+    {
+      "id": "cataclysm:ruined_citadel",
+      "region": "liurnia",
+      "kind": "boss",
+      "boss": "Ender Guardian",
+      "pos": [
+        -938,
+        -464
+      ],
+      "terrain": "surface",
+      "pad_radius": 78
+    },
+    {
+      "id": "cataclysm:sunken_city",
+      "region": "ocean",
+      "near": "liurnia",
+      "kind": "boss",
+      "boss": "Leviathan",
+      "pos": [
+        -2408,
+        -250
+      ],
+      "terrain": "water"
+    },
+    {
+      "id": "dungeons_arise:bathhouse",
+      "region": "liurnia",
+      "kind": "dungeon",
+      "pos": [
+        -1642,
+        -496
+      ],
+      "terrain": "surface",
+      "pad_radius": 30
+    },
+    {
+      "id": "dungeons_arise:monastery",
+      "region": "liurnia",
+      "kind": "dungeon",
+      "pos": [
+        -1002,
+        48
+      ],
+      "terrain": "surface",
+      "pad_radius": 111
+    },
+    {
+      "id": "dungeons_enhanced:monster_maze",
+      "region": "liurnia",
+      "kind": "dungeon",
+      "pos": [
+        -1274,
+        -720
+      ],
+      "terrain": "surface",
+      "pad_radius": 108
+    },
+    {
+      "id": "betterdungeons:skeleton_dungeon",
+      "region": "liurnia",
+      "kind": "dungeon",
+      "pos": [
+        -1866,
+        -128
+      ],
+      "terrain": "underground"
+    },
+    {
+      "id": "cataclysm:cursed_pyramid",
+      "region": "caelid",
+      "kind": "boss",
+      "boss": "Ancient Remnant",
+      "pos": [
+        1208,
+        534
+      ],
+      "terrain": "surface",
+      "pad_radius": 76
+    },
+    {
+      "id": "mowziesmobs:umvuthana_grove",
+      "region": "caelid",
+      "kind": "boss",
+      "boss": "Umvuthi",
+      "pos": [
+        1208,
+        1366
+      ],
+      "terrain": "surface",
+      "pad_radius": 48
+    },
+    {
+      "id": "cataclysm:desert_site",
+      "region": "caelid",
+      "kind": "mini",
+      "boss": "Wadjet",
+      "pos": [
+        776,
+        758
+      ],
+      "terrain": "surface",
+      "pad_radius": 40
+    },
+    {
+      "id": "cataclysm:desert_occupied_village",
+      "region": "caelid",
+      "kind": "mini",
+      "boss": "Wadjet",
+      "pos": [
+        1560,
+        854
+      ],
+      "terrain": "surface",
+      "pad_radius": 40
+    },
+    {
+      "id": "dungeons_arise:plague_asylum",
+      "region": "caelid",
+      "kind": "dungeon",
+      "pos": [
+        808,
+        1206
+      ],
+      "terrain": "underground"
+    },
+    {
+      "id": "dungeons_arise:infested_temple",
+      "region": "caelid",
+      "kind": "dungeon",
+      "pos": [
+        1624,
+        1270
+      ],
+      "terrain": "surface",
+      "pad_radius": 49
+    },
+    {
+      "id": "dungeons_enhanced:deep_crypt",
+      "region": "caelid",
+      "kind": "dungeon",
+      "pos": [
+        872,
+        1622
+      ],
+      "terrain": "underground"
+    },
+    {
+      "id": "graveyard:crypt",
+      "region": "caelid",
+      "kind": "dungeon",
+      "pos": [
+        424,
+        998
+      ],
+      "terrain": "underground"
+    },
+    {
+      "id": "betterdungeons:zombie_dungeon",
+      "region": "caelid",
+      "kind": "dungeon",
+      "pos": [
+        408,
+        550
+      ],
+      "terrain": "underground"
+    },
+    {
+      "id": "cataclysm:ancient_factory",
+      "region": "altus",
+      "kind": "boss",
+      "boss": "The Harbinger",
+      "pos": [
+        158,
+        -1566
+      ],
+      "terrain": "underground"
+    },
+    {
+      "id": "dungeons_arise:shiraz_palace",
+      "region": "altus",
+      "kind": "dungeon",
+      "pos": [
+        158,
+        -734
+      ],
+      "terrain": "surface",
+      "pad_radius": 98
+    },
+    {
+      "id": "dungeons_arise:keep_kayra",
+      "region": "altus",
+      "kind": "dungeon",
+      "pos": [
+        -274,
+        -1342
+      ],
+      "terrain": "surface",
+      "pad_radius": 109
+    },
+    {
+      "id": "dungeons_arise:thornborn_towers",
+      "region": "altus",
+      "kind": "dungeon",
+      "pos": [
+        510,
+        -1246
+      ],
+      "terrain": "surface",
+      "pad_radius": 136
+    },
+    {
+      "id": "dungeons_arise:bandit_towers",
+      "region": "altus",
+      "kind": "dungeon",
+      "pos": [
+        -242,
+        -894
+      ],
+      "terrain": "surface",
+      "pad_radius": 121
+    },
+    {
+      "id": "dungeons_arise:mechanical_nest",
+      "region": "altus",
+      "kind": "dungeon",
+      "pos": [
+        574,
+        -830
+      ],
+      "terrain": "sky"
+    },
+    {
+      "id": "dungeoncrawl:dungeon",
+      "region": "altus",
+      "kind": "dungeon",
+      "pos": [
+        -210,
+        -1774
+      ],
+      "terrain": "surface",
+      "pad_radius": 107
+    },
+    {
+      "id": "dungeons_enhanced:dungeon_variant",
+      "region": "altus",
+      "kind": "dungeon",
+      "pos": [
+        -626,
+        -1102
+      ],
+      "terrain": "underground"
+    },
+    {
+      "id": "cataclysm:burning_arena",
+      "region": "gelmir",
+      "kind": "boss",
+      "boss": "Ignis",
+      "pos": [
+        -1200,
+        -1192
+      ],
+      "terrain": "underground"
+    },
+    {
+      "id": "cataclysm:soul_black_smith",
+      "region": "gelmir",
+      "kind": "boss",
+      "boss": "Netherite Monstrosity",
+      "pos": [
+        -880,
+        -1608
+      ],
+      "terrain": "surface",
+      "pad_radius": 63
+    },
+    {
+      "id": "bosses_of_mass_destruction:gauntlet_arena",
+      "region": "gelmir",
+      "kind": "boss",
+      "boss": "Nether Gauntlet",
+      "pos": [
+        -1488,
+        -1976
+      ],
+      "terrain": "underground"
+    },
+    {
+      "id": "bosses_of_mass_destruction:obsidilith_arena",
+      "region": "gelmir",
+      "kind": "boss",
+      "boss": "Obsidilith",
+      "pos": [
+        -1712,
+        -1512
+      ],
+      "terrain": "sky"
+    },
+    {
+      "id": "dungeons_arise:foundry",
+      "region": "gelmir",
+      "kind": "dungeon",
+      "pos": [
+        -1904,
+        -1896
+      ],
+      "terrain": "underground"
+    },
+    {
+      "id": "dungeons_arise:scorched_mines",
+      "region": "gelmir",
+      "kind": "dungeon",
+      "pos": [
+        -816,
+        -1224
+      ],
+      "terrain": "surface",
+      "pad_radius": 138
+    },
+    {
+      "id": "dungeons_enhanced:black_citadel",
+      "region": "gelmir",
+      "kind": "dungeon",
+      "pos": [
+        -1584,
+        -1160
+      ],
+      "terrain": "surface",
+      "pad_radius": 79
+    },
+    {
+      "id": "valhelsia_structures:spawner_room",
+      "region": "gelmir",
+      "kind": "dungeon",
+      "pos": [
+        -1136,
+        -1880
+      ],
+      "terrain": "underground"
+    },
+    {
+      "id": "cataclysm:frosted_prison",
+      "region": "giants",
+      "kind": "boss",
+      "boss": "Maledictus",
+      "pos": [
+        1106,
+        -1450
+      ],
+      "terrain": "surface",
+      "pad_radius": 117
+    },
+    {
+      "id": "mowziesmobs:frostmaw_spawn",
+      "region": "giants",
+      "kind": "boss",
+      "boss": "Frostmaw",
+      "pos": [
+        1394,
+        -2170
+      ],
+      "terrain": "surface",
+      "pad_radius": 16
+    },
+    {
+      "id": "mowziesmobs:monastery",
+      "region": "giants",
+      "kind": "boss",
+      "boss": "The Sculptor",
+      "pos": [
+        1810,
+        -1658
+      ],
+      "terrain": "surface",
+      "pad_radius": 96
+    },
+    {
+      "id": "cataclysm:acropolis",
+      "region": "giants",
+      "kind": "boss",
+      "boss": "Scylla",
+      "pos": [
+        994,
+        -1866
+      ],
+      "terrain": "sky"
+    },
+    {
+      "id": "cataclysm:abandoned_spire",
+      "region": "giants",
+      "kind": "mini",
+      "boss": "Aptrgangr",
+      "pos": [
+        1522,
+        -1338
+      ],
+      "terrain": "surface",
+      "pad_radius": 40
+    },
+    {
+      "id": "cataclysm:abandoned_temple",
+      "region": "giants",
+      "kind": "mini",
+      "boss": "Aptrgangr",
+      "pos": [
+        1810,
+        -2090
+      ],
+      "terrain": "surface",
+      "pad_radius": 40
+    },
+    {
+      "id": "cataclysm:abandoned_village",
+      "region": "giants",
+      "kind": "mini",
+      "boss": "Aptrgangr",
+      "pos": [
+        690,
+        -1562
+      ],
+      "terrain": "surface",
+      "pad_radius": 40
+    },
+    {
+      "id": "dungeons_enhanced:ice_pit",
+      "region": "giants",
+      "kind": "dungeon",
+      "pos": [
+        1218,
+        -1034
+      ],
+      "terrain": "surface",
+      "pad_radius": 37
+    },
+    {
+      "id": "dungeons_enhanced:castle",
+      "region": "giants",
+      "kind": "dungeon",
+      "pos": [
+        610,
+        -1946
+      ],
+      "terrain": "surface",
+      "pad_radius": 31
+    },
+    {
+      "id": "dungeons_arise:heavenly_challenger",
+      "region": "giants",
+      "kind": "dungeon",
+      "pos": [
+        1042,
+        -2202
+      ],
+      "terrain": "sky"
+    },
+    {
+      "id": "dungeons_arise:heavenly_conqueror",
+      "region": "giants",
+      "kind": "dungeon",
+      "pos": [
+        1906,
+        -2426
+      ],
+      "terrain": "sky"
+    },
+    {
+      "id": "dungeons_arise:heavenly_rider",
+      "region": "giants",
+      "kind": "dungeon",
+      "pos": [
+        2130,
+        -2170
+      ],
+      "terrain": "sky"
+    },
+    {
+      "id": "terralith:underground/frosted_dungeon",
+      "region": "giants",
+      "kind": "dungeon",
+      "pos": [
+        1554,
+        -1018
+      ],
+      "terrain": "underground"
+    },
+    {
+      "id": "valhelsia_structures:deep_spawner_room",
+      "region": "giants",
+      "kind": "dungeon",
+      "pos": [
+        1842,
+        -1354
+      ],
+      "terrain": "underground"
+    },
+    {
+      "id": "bosses_of_mass_destruction:void_blossom",
+      "region": "haligtree",
+      "kind": "boss",
+      "boss": "Void Blossom",
+      "pos": [
+        -408,
+        -2550
+      ],
+      "terrain": "underground"
+    },
+    {
+      "id": "graveyard:lich_prison",
+      "region": "haligtree",
+      "kind": "boss",
+      "boss": "Lich",
+      "pos": [
+        -8,
+        -2870
+      ],
+      "terrain": "sky"
+    },
+    {
+      "id": "cataclysm:amethyst_nest",
+      "region": "haligtree",
+      "kind": "mini",
+      "boss": "Amethyst Crab",
+      "pos": [
+        408,
+        -2550
+      ],
+      "terrain": "underground"
+    },
+    {
+      "id": "dungeons_enhanced:tower_of_the_undead",
+      "region": "haligtree",
+      "kind": "dungeon",
+      "pos": [
+        -280,
+        -2134
+      ],
+      "terrain": "surface",
+      "pad_radius": 18
+    },
+    {
+      "id": "dungeons_arise:aviary",
+      "region": "haligtree",
+      "kind": "dungeon",
+      "pos": [
+        280,
+        -2198
+      ],
+      "terrain": "surface",
+      "pad_radius": 98
+    },
+    {
+      "id": "minecraft:mansion",
+      "region": "haligtree",
+      "kind": "dungeon",
+      "pos": [
+        360,
+        -2934
+      ],
+      "terrain": "surface",
+      "pad_radius": 59
+    },
+    {
+      "id": "betterdungeons:spider_dungeon",
+      "region": "haligtree",
+      "kind": "dungeon",
+      "pos": [
+        584,
+        -2294
+      ],
+      "terrain": "underground"
+    }
+  ],
+  "minor": {
+    "bettermineshafts:mineshaft_oak": [
+      "limgrave"
+    ],
+    "bettermineshafts:mineshaft_overgrown": [
+      "liurnia",
+      "haligtree"
+    ],
+    "bettermineshafts:mineshaft_spruce": [
+      "altus"
+    ],
+    "bettermineshafts:mineshaft_spruce_snowy": [
+      "giants"
+    ],
+    "bettermineshafts:mineshaft_ice": [
+      "giants"
+    ],
+    "bettermineshafts:mineshaft_mesa": [
+      "caelid"
+    ],
+    "bettermineshafts:mineshaft_red_desert": [
+      "caelid"
+    ],
+    "bettermineshafts:mineshaft_acacia": [
+      "caelid"
+    ],
+    "bettermineshafts:mineshaft_mushroom": [
+      "caelid"
+    ],
+    "bettermineshafts:mineshaft_jungle": [
+      "haligtree"
+    ],
+    "bettermineshafts:mineshaft_lush": [
+      "haligtree"
+    ],
+    "bettermineshafts:mineshaft_dripstone": [
+      "gelmir"
+    ],
+    "betterwitchhuts:witch_hut": [
+      "liurnia"
+    ],
+    "betterwitchhuts:witch_circle": [
+      "liurnia"
+    ],
+    "dungeons_arise:abandoned_temple": [
+      "limgrave",
+      "giants"
+    ],
+    "dungeons_arise:coliseum": [
+      "limgrave",
+      "altus"
+    ],
+    "dungeons_arise:illager_campsite": [
+      "limgrave",
+      "altus"
+    ],
+    "dungeons_arise:merchant_campsite": [
+      "limgrave",
+      "altus"
+    ],
+    "dungeons_arise:wishing_well": [
+      "limgrave",
+      "altus",
+      "haligtree"
+    ],
+    "dungeons_arise:illager_windmill": [
+      "altus"
+    ],
+    "dungeons_arise:small_prairie_house": [
+      "altus"
+    ],
+    "dungeons_arise:small_blimp": [
+      "altus"
+    ],
+    "dungeons_arise:ceryneian_hind": [
+      "altus"
+    ],
+    "dungeons_arise:lighthouse": [
+      "liurnia"
+    ],
+    "dungeons_arise:fishing_hut": [
+      "liurnia"
+    ],
+    "dungeons_arise:bandit_village": [
+      "caelid"
+    ],
+    "dungeons_arise:giant_mushroom": [
+      "haligtree"
+    ],
+    "dungeons_arise:jungle_tree_house": [
+      "haligtree"
+    ],
+    "dungeons_enhanced:pillager_camp": [
+      "limgrave"
+    ],
+    "dungeons_enhanced:ruined_building": [
+      "limgrave",
+      "altus"
+    ],
+    "dungeons_enhanced:stables": [
+      "limgrave",
+      "altus"
+    ],
+    "dungeons_enhanced:druid_circle": [
+      "limgrave",
+      "haligtree"
+    ],
+    "dungeons_enhanced:witch_tower": [
+      "liurnia"
+    ],
+    "dungeons_enhanced:watch_tower": [
+      "giants"
+    ],
+    "dungeons_enhanced:tree_house": [
+      "haligtree"
+    ],
+    "explorify:campsite": [
+      "limgrave",
+      "giants"
+    ],
+    "explorify:farmstead": [
+      "limgrave",
+      "altus"
+    ],
+    "explorify:tavern": [
+      "limgrave",
+      "altus"
+    ],
+    "explorify:watchtower/plains": [
+      "limgrave",
+      "altus"
+    ],
+    "explorify:watchtower/taiga": [
+      "giants"
+    ],
+    "explorify:watchtower/savanna": [
+      "caelid"
+    ],
+    "explorify:mausoleum": [
+      "limgrave",
+      "liurnia",
+      "haligtree"
+    ],
+    "explorify:ruins": [
+      "liurnia",
+      "haligtree"
+    ],
+    "explorify:badlands_pyramid": [
+      "caelid"
+    ],
+    "explorify:dark_forest_settlement": [
+      "caelid"
+    ],
+    "explorify:guide_post_warm": [
+      "caelid",
+      "gelmir"
+    ],
+    "explorify:guide_post_cold": [
+      "giants"
+    ],
+    "explorify:black_spiral": [
+      "gelmir"
+    ],
+    "graveyard:small_grave": [
+      "limgrave"
+    ],
+    "graveyard:small_graveyard": [
+      "limgrave",
+      "caelid",
+      "giants"
+    ],
+    "graveyard:medium_graveyard": [
+      "limgrave",
+      "caelid",
+      "altus"
+    ],
+    "graveyard:large_graveyard": [
+      "caelid",
+      "altus"
+    ],
+    "graveyard:ruins": [
+      "limgrave",
+      "liurnia",
+      "altus"
+    ],
+    "graveyard:memorial_tree": [
+      "limgrave",
+      "haligtree"
+    ],
+    "graveyard:altar": [
+      "liurnia",
+      "caelid",
+      "haligtree"
+    ],
+    "graveyard:haunted_house": [
+      "liurnia",
+      "caelid"
+    ],
+    "graveyard:dead_tree": [
+      "liurnia",
+      "giants"
+    ],
+    "graveyard:giant_mushroom": [
+      "caelid"
+    ],
+    "graveyard:mushroom_grave": [
+      "caelid",
+      "haligtree"
+    ],
+    "graveyard:overrun_savanna_village": [
+      "caelid"
+    ],
+    "graveyard:overrun_desert_village": [
+      "caelid"
+    ],
+    "graveyard:overrun_snowy_village": [
+      "giants"
+    ],
+    "structory:abandoned_chapel": [
+      "limgrave",
+      "liurnia",
+      "altus",
+      "haligtree"
+    ],
+    "structory:abandoned_camp": [
+      "limgrave",
+      "altus"
+    ],
+    "structory:graveyard": [
+      "limgrave",
+      "liurnia",
+      "caelid"
+    ],
+    "structory:firetower": [
+      "limgrave",
+      "haligtree"
+    ],
+    "structory:outcast_villager_grassy": [
+      "limgrave"
+    ],
+    "structory:ruin_grassy": [
+      "limgrave"
+    ],
+    "structory:dense_forest_ruin": [
+      "limgrave",
+      "liurnia"
+    ],
+    "structory:old_manor": [
+      "liurnia",
+      "altus"
+    ],
+    "structory:swamp_ruin": [
+      "liurnia"
+    ],
+    "structory:jungle_ruin": [
+      "haligtree"
+    ],
+    "structory:northern_ruin": [
+      "giants"
+    ],
+    "structory:taiga_ruin_surface": [
+      "altus",
+      "giants"
+    ],
+    "structory:taiga_ruin_underground": [
+      "giants"
+    ],
+    "structory_towers:farmer_outpost": [
+      "limgrave"
+    ],
+    "structory_towers:foraging_outpost": [
+      "limgrave"
+    ],
+    "structory_towers:wizard_tower": [
+      "liurnia"
+    ],
+    "structory_towers:lighthouse": [
+      "liurnia"
+    ],
+    "structory_towers:overgrown_mangrove": [
+      "liurnia"
+    ],
+    "structory_towers:nomad_outpost": [
+      "caelid"
+    ],
+    "structory_towers:mirage_outpost": [
+      "caelid"
+    ],
+    "structory_towers:warped_greatsword": [
+      "caelid"
+    ],
+    "structory_towers:ancient_temple": [
+      "caelid",
+      "gelmir"
+    ],
+    "structory_towers:engineer_tower": [
+      "altus"
+    ],
+    "structory_towers:small_firetower": [
+      "altus"
+    ],
+    "structory_towers:pillager_lookout": [
+      "altus"
+    ],
+    "structory_towers:taiga_outpost": [
+      "giants"
+    ],
+    "structory_towers:quarter_outpost": [
+      "haligtree"
+    ],
+    "structory_towers:great_toadstool": [
+      "haligtree"
+    ],
+    "structory_towers:sacred_relic_temple": [
+      "haligtree"
+    ],
+    "terralith:fortified_village": [
+      "limgrave"
+    ],
+    "terralith:rubble_forest": [
+      "limgrave",
+      "liurnia"
+    ],
+    "terralith:rubble_taiga": [
+      "altus"
+    ],
+    "terralith:rubble_mountain": [
+      "altus",
+      "gelmir"
+    ],
+    "terralith:rubble_mesa": [
+      "caelid"
+    ],
+    "terralith:rubble_desert": [
+      "caelid"
+    ],
+    "terralith:rubble_jungle": [
+      "haligtree"
+    ],
+    "terralith:mage_tower": [
+      "liurnia"
+    ],
+    "terralith:mage_complex": [
+      "liurnia",
+      "haligtree"
+    ],
+    "terralith:witch_hut": [
+      "liurnia",
+      "giants"
+    ],
+    "terralith:igloo": [
+      "giants"
+    ],
+    "terralith:underground/mining_outpost": [
+      "limgrave"
+    ],
+    "terralith:underground/old_refinery": [
+      "caelid"
+    ],
+    "terralith:underground/giant_bee_hive": [
+      "haligtree"
+    ],
+    "terralith:underground/sunken_tower": [
+      "haligtree"
+    ],
+    "valhelsia_structures:castle": [
+      "limgrave"
+    ],
+    "valhelsia_structures:castle_ruin": [
+      "limgrave",
+      "altus"
+    ],
+    "valhelsia_structures:tower_ruin": [
+      "limgrave",
+      "altus"
+    ],
+    "valhelsia_structures:player_house": [
+      "limgrave",
+      "altus"
+    ],
+    "valhelsia_structures:big_tree": [
+      "limgrave",
+      "haligtree"
+    ],
+    "valhelsia_structures:witch_hut": [
+      "liurnia"
+    ],
+    "valhelsia_structures:forge": [
+      "gelmir"
+    ],
+    "minecraft:pillager_outpost": [
+      "altus"
+    ],
+    "castle_dungeons:castle_illager_plains": [
+      "limgrave"
+    ],
+    "valhelsia_structures:spawner_dungeon": [
+      "altus"
+    ]
+  },
+  "disabled": [
+    "born_in_chaos_v1:clown_caravan_plains",
+    "born_in_chaos_v1:clown_caravan_savanna",
+    "born_in_chaos_v1:clown_caravan_taiga",
+    "born_in_chaos_v1:farm",
+    "born_in_chaos_v1:dark_tower_plain",
+    "born_in_chaos_v1:dark_tower_taiga",
+    "born_in_chaos_v1:observation_tower_plains",
+    "dungeons_arise:mushroom_village",
+    "dungeons_arise:mushroom_house",
+    "dungeons_arise:mushroom_mines",
+    "dungeons_arise:greenwood_pub"
+  ],
+  "surface": [
+    "cataclysm:soul_black_smith",
+    "dungeons_enhanced:black_citadel",
+    "explorify:black_spiral"
+  ],
+  "json_patch": {
+    "valhelsia_structures:spawner_room": {
+      "start_height": {
+        "absolute": 20
+      }
+    },
+    "valhelsia_structures:deep_spawner_room": {
+      "start_height": {
+        "absolute": -30
+      }
+    }
+  }
+}

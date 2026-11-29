@@ -1,0 +1,18 @@
+{
+  "structures": [
+    {
+      "structure": "bosses_of_mass_destruction:lich_tower",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "eldenring_core:fixed",
+    "positions": [
+      [
+        -1514,
+        112
+      ]
+    ],
+    "salt": 267796059
+  }
+}

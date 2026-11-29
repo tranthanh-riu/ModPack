@@ -1,17 +1,8 @@
 {
-  "replace": false,
+  "replace": true,
   "values": [
-    "terralith:highlands",
-    "terralith:forested_highlands",
-    "terralith:blooming_plateau",
-    "terralith:moonlight_valley",
-    "terralith:orchid_swamp",
-    "terralith:moonlight_grove",
-    "terralith:yellowstone",
-    "terralith:birch_taiga",
-    "terralith:haze_mountain",
-    "terralith:wintry_lowlands",
-    "terralith:frozen_cliffs",
-    "terralith:ice_marsh"
+    "#eldenring_core:region_surface/limgrave",
+    "#eldenring_core:region_surface/liurnia",
+    "#eldenring_core:region_surface/altus"
   ]
 }
