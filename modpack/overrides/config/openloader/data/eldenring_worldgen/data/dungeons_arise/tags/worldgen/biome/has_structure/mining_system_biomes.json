@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "terralith:highlands",
+    "terralith:forested_highlands",
+    "terralith:blooming_plateau",
+    "terralith:cave/crystal_caves"
+  ]
+}

@@ -61,6 +61,25 @@ STRUCTURES_TO_TEST = [
     ("Caelid", (1150, 120, 950), "cataclysm:cursed_pyramid"),
 ]
 
+# Region-locked structures: locate must succeed AND the found position must sit in one of the
+# region's surface biomes (checked with `execute if biome`), so a structure leaking into another
+# region fails the test.
+REGION_MAX_DISTANCE = 1500
+LIMGRAVE_BIOMES = ["terralith:highlands", "terralith:forested_highlands", "terralith:blooming_plateau"]
+REGION_LOCKED_STRUCTURES = [
+    ("Limgrave", (-500, 120, 1200), "valhelsia_structures:castle", LIMGRAVE_BIOMES),
+    ("Limgrave", (-500, 120, 1200), "valhelsia_structures:castle_ruin", LIMGRAVE_BIOMES),
+    ("Limgrave", (-500, 120, 1200), "valhelsia_structures:tower_ruin", LIMGRAVE_BIOMES),
+    ("Limgrave", (-500, 120, 1200), "castle_dungeons:castle_illager_plains", LIMGRAVE_BIOMES),
+    ("Limgrave", (-500, 120, 1200), "dungeons_enhanced:pillager_camp", LIMGRAVE_BIOMES),
+    ("Limgrave", (-500, 120, 1200), "dungeons_enhanced:ruined_building", LIMGRAVE_BIOMES),
+    ("Limgrave", (-500, 120, 1200), "dungeons_arise:illager_campsite", LIMGRAVE_BIOMES),
+    ("Limgrave", (-500, 120, 1200), "dungeons_arise:mining_system", LIMGRAVE_BIOMES),
+    ("Limgrave", (-500, 120, 1200), "dungeons_arise:coliseum", LIMGRAVE_BIOMES),
+    ("Limgrave", (-500, 120, 1200), "structory:firetower", LIMGRAVE_BIOMES),
+    ("Limgrave", (-500, 120, 1200), "explorify:watchtower/plains", LIMGRAVE_BIOMES),
+]
+
 
 class SimpleRcon:
     def __init__(self, host, port, password):
@@ -275,6 +294,7 @@ def stage2_headless_server_test():
 
     biome_pass = 0
     struct_pass = 0
+    region_pass = 0
     boss_pass = 0
     try:
         print("\n--- [LIVE TEST 1/3] 7 Elden Ring Biomes in eldenring_core:lands_between ---")
@@ -305,6 +325,40 @@ def stage2_headless_server_test():
             if ok:
                 struct_pass += 1
             print(f"  [{'PASS' if ok else 'FAIL'}] {region:12s} | {sid:42s} -> {res}")
+
+        print(f"\n--- [LIVE TEST 4/4] {len(REGION_LOCKED_STRUCTURES)} region-locked structures (locate + biome at found position) ---")
+        rcon.sock.settimeout(120)
+        for region, (x, y, z), sid, allowed in REGION_LOCKED_STRUCTURES:
+            ok, where = False, ""
+            try:
+                res = rcon.command(f"execute in eldenring_core:lands_between positioned {x} {y} {z} run locate structure {sid}").strip()
+                where = res
+                m = re.search(r"at \[(-?\d+), [^,]+, (-?\d+)\] \((\d+) blocks away\)", res)
+                if m:
+                    fx, fz, dist = int(m.group(1)), int(m.group(2)), int(m.group(3))
+                    # `locate biome` reads the biome source directly, so it works on unloaded chunks
+                    # (unlike `execute if biome`). Its sampling grid is 32 blocks, hence the 48 tolerance.
+                    hit = None
+                    for b in allowed:
+                        bres = rcon.command(f"execute in eldenring_core:lands_between positioned {fx} 100 {fz} run locate biome {b}")
+                        bm = re.search(r"\((\d+) blocks away\)", bres or "")
+                        if bm and int(bm.group(1)) <= 48:
+                            hit = b
+                            break
+                    # Beyond ~1500 blocks the hit is in the repeated outer archipelago, not the real region.
+                    ok = hit is not None and dist <= REGION_MAX_DISTANCE
+                    verdict = hit or "OUTSIDE region biomes"
+                    if hit and dist > REGION_MAX_DISTANCE:
+                        verdict += f" but > {REGION_MAX_DISTANCE}m (outer archipelago copy)"
+                    where = f"[{fx}, {fz}] {dist}m from region centre -> {verdict}"
+            except (TimeoutError, socket.timeout, EOFError) as exc:
+                where = f"RCON {type(exc).__name__} (locate too slow / structure never placed)"
+                rcon.close()
+                rcon = SimpleRcon("127.0.0.1", RCON_PORT, RCON_PASS)
+                rcon.sock.settimeout(120)
+            if ok:
+                region_pass += 1
+            print(f"  [{'PASS' if ok else 'FAIL'}] {region:12s} | {sid:42s} -> {where}")
     finally:
         print("\n--- Stopping Server Cleanly via RCON ---")
         try:
@@ -320,8 +374,9 @@ def stage2_headless_server_test():
         if os.path.exists(test_world):
             shutil.rmtree(test_world, ignore_errors=True)
 
-    print(f"\n[LIVE SCORE] Biomes: {biome_pass}/{len(BIOMES)} | Structures: {struct_pass}/{len(STRUCTURES_TO_TEST)} | Bosses: {boss_pass}/{len(BOSSES)}")
-    all_live_ok = (not crashed_event.is_set()) and biome_pass == len(BIOMES) and boss_pass == len(BOSSES)
+    print(f"\n[LIVE SCORE] Biomes: {biome_pass}/{len(BIOMES)} | Structures: {struct_pass}/{len(STRUCTURES_TO_TEST)} | Region-locked: {region_pass}/{len(REGION_LOCKED_STRUCTURES)} | Bosses: {boss_pass}/{len(BOSSES)}")
+    all_live_ok = ((not crashed_event.is_set()) and biome_pass == len(BIOMES) and boss_pass == len(BOSSES)
+                   and region_pass == len(REGION_LOCKED_STRUCTURES))
     return all_live_ok, lines
 
 

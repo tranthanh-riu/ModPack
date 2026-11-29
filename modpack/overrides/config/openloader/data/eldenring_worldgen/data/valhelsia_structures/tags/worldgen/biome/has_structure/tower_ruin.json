@@ -1,0 +1,8 @@
+{
+  "replace": true,
+  "values": [
+    "terralith:highlands",
+    "terralith:forested_highlands",
+    "terralith:blooming_plateau"
+  ]
+}
