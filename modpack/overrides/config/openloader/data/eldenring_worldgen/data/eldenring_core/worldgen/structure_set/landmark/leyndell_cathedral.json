@@ -1,0 +1,19 @@
+{
+  "structures": [
+    {
+      "structure": "eldenring_core:landmark/leyndell_cathedral",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "eldenring_core:fixed",
+    "positions": [
+      [
+        510,
+        -1246
+      ]
+    ],
+    "salt": 205659397,
+    "exclusion_chunks": 10
+  }
+}

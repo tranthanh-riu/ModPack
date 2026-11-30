@@ -1,0 +1,19 @@
+{
+  "structures": [
+    {
+      "structure": "eldenring_core:landmark/god_tree",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "eldenring_core:fixed",
+    "positions": [
+      [
+        -274,
+        -1342
+      ]
+    ],
+    "salt": 252806366,
+    "exclusion_chunks": 8
+  }
+}

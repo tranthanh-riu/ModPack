@@ -39,7 +39,7 @@ BOSSES = [
 BIOMES = [
     ("limgrave", (-500, 100, 1200), "terralith:highlands"),
     ("liurnia", (-1300, 100, -250), "terralith:moonlight_valley"),
-    ("caelid", (1150, 100, 950), "terralith:scarlet_mountains"),
+    ("caelid", (1150, 100, 950), "biomesoplenty:wasteland"),
     ("altus_plateau", (100, 100, -1150), "regions_unexplored:golden_boreal_taiga"),
     ("mt_gelmir", (-1300, 100, -1600), "terralith:volcanic_crater"),
     ("mountaintops", (1400, 100, -1750), "terralith:frozen_cliffs"),

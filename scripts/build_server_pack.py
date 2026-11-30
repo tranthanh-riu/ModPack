@@ -157,5 +157,50 @@ LỖI THƯỜNG GẶP
  - Server tự tắt khi tạo thế giới: thiếu RAM, tăng -Xmx trong user_jvm_args.txt.
 """
 
+def build_client_zip():
+    """Manual client install (CurseForge custom profile, any launcher without .mrpack support):
+    mods/ + config/ + resourcepacks/ to drop into the profile folder."""
+    version = SPEC["version"]
+    jars = [p for p in glob.glob(os.path.join(ROOT, "build", "libs", "eldenring_core-*.jar"))
+            if not any(k in os.path.basename(p) for k in ("sources", "javadoc", "slim"))]
+    if not jars:
+        raise SystemExit("Chưa có build/libs/eldenring_core-*.jar, chạy gradlew.bat build trước.")
+    our = max(jars, key=os.path.getmtime)
+    out = os.path.join(DIST, f"EldenRingCore-{version}-client-thucong.zip")
+    with zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED) as z:
+        n = 0
+        for m in SPEC["mods"]:
+            if m.get("client") == "unsupported":
+                continue
+            z.write(mod_jar(m), "mods/" + m["file"])
+            n += 1
+        z.write(our, "mods/" + os.path.basename(our))
+        for rp in SPEC.get("resourcepacks", []):
+            z.write(fetch(rp["url"], os.path.join(DL_CACHE, rp["file"]), rp["sha1"]), "resourcepacks/" + rp["file"])
+        cfg_root = os.path.join(ROOT, "modpack", "overrides")
+        for dirpath, _, files in os.walk(cfg_root):
+            rel_dir = os.path.relpath(dirpath, cfg_root).replace(os.sep, "/")
+            for f in files:
+                z.write(os.path.join(dirpath, f), (rel_dir + "/" + f).lstrip("./"))
+        z.writestr("HUONG_DAN_CLIENT.txt", CLIENT_GUIDE.format(version=version, mc=SPEC["minecraft"],
+                                                                forge=SPEC["forge"], n=n + 1))
+    print(f"Đã tạo {os.path.relpath(out, ROOT)} ({os.path.getsize(out) / 1e6:.0f} MB, {n + 1} mod)")
+
+
+CLIENT_GUIDE = """ELDEN RING CORE {version} - CÀI CLIENT THỦ CÔNG (CurseForge / launcher khác)
+
+CurseForge App:
+ 1. My Modpacks -> Create Custom Profile.
+ 2. Game Version: {mc}, Modloader: Forge {forge} (bấm mũi tên chọn đúng {forge}). Create.
+ 3. Bấm "..." ở profile -> Open Folder.
+ 4. Giải nén TOÀN BỘ file zip này vào thư mục đó (gộp với mods/ config/ resourcepacks/ sẵn có).
+ 5. Settings (bánh răng) -> Minecraft -> Java Settings -> Allocated Memory: 6144 MB trở lên.
+ 6. Play. Multiplayer -> Add Server -> địa chỉ server người host gửi.
+
+Bản client và server phải cùng phiên bản {version} ({n} mod).
+"""
+
 if __name__ == "__main__":
+    if "--client" in sys.argv:
+        sys.exit(build_client_zip())
     sys.exit(main())

@@ -8,7 +8,7 @@
   },
   "downfall": 0.7,
   "effects": {
-    "fog_color": 11121343,
+    "fog_color": 13226717,
     "foliage_color": -9913745,
     "grass_color": -9059189,
     "mood_sound": {
@@ -30,17 +30,19 @@
       "options": {
         "type": "minecraft:snowflake"
       },
-      "probability": 0.02
+      "probability": 0.045
     }
   },
   "features": [
     [],
     [
       "minecraft:lake_lava_underground",
-      "minecraft:lake_lava_surface"
+      "minecraft:lake_lava_surface",
+      "eldenring_core:giants_frozen_pond"
     ],
     [
-      "minecraft:amethyst_geode"
+      "minecraft:amethyst_geode",
+      "eldenring_core:giants_remains"
     ],
     [
       "minecraft:monster_room",
@@ -96,7 +98,8 @@
       "regions_unexplored:fallen_pine_tree_on_snow",
       "regions_unexplored:rock_on_snow",
       "regions_unexplored:frozen_flowers",
-      "regions_unexplored:snow_grass"
+      "regions_unexplored:snow_grass",
+      "eldenring_core:giants_ice_spike"
     ],
     [
       "minecraft:freeze_top_layer"

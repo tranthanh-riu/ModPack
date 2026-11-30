@@ -32,6 +32,11 @@ from collections import defaultdict
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from run_full_qa_test import JAVA17, QA_SEED, RCON_PASS, RCON_PORT, ROOT, RUN_DIR, STRUCTURE_PLAN, SimpleRcon  # noqa: E402
 
+# Fixed structures to check: the plan's uniques plus the schematic landmarks (eldenring_core:landmark/<id>).
+TARGETS = STRUCTURE_PLAN["unique"] + [
+    {"id": "eldenring_core:landmark/" + c["id"], "region": c["region"], "pos": c["pos"], "terrain": "surface",
+     "kind": "landmark"} for c in STRUCTURE_PLAN.get("custom_landmarks", [])]
+
 WORLD = "qa_deep_world"
 DIM = "eldenring_core:lands_between"
 RADIUS_CHUNKS = 5
@@ -71,9 +76,9 @@ def generate():
     time.sleep(2)
     rcon = SimpleRcon("127.0.0.1", RCON_PORT, RCON_PASS)
     rcon.sock.settimeout(120)
-    print(f"Server ready in {time.time() - t0:.0f}s; generating {len(STRUCTURE_PLAN['unique'])} areas")
+    print(f"Server ready in {time.time() - t0:.0f}s; generating {len(TARGETS)} areas")
     try:
-        for i, u in enumerate(STRUCTURE_PLAN["unique"], 1):
+        for i, u in enumerate(TARGETS, 1):
             x, z = u["pos"]
             r = RADIUS_CHUNKS * 16
             x0, z0, x1, z1 = x - r, z - r, x + r, z + r
@@ -85,7 +90,7 @@ def generate():
                     break
                 time.sleep(0.5)
             rcon.command(f"execute in {DIM} run forceload remove all")
-            print(f"  [{i:2d}/{len(STRUCTURE_PLAN['unique'])}] {u['id']} ({time.time() - t1:.1f}s)")
+            print(f"  [{i:2d}/{len(TARGETS)}] {u['id']} ({time.time() - t1:.1f}s)")
         rcon.command("save-all flush")
         time.sleep(3)
     finally:
@@ -245,7 +250,7 @@ def ground_around(world, bb, gap=6, step=4):
 def analyse(world):
     report = []
     boxes = {}
-    for u in STRUCTURE_PLAN["unique"]:
+    for u in TARGETS:
         sid, (px, pz) = u["id"], u["pos"]
         found = [s for s in world.starts.get(sid, [])
                  if abs(s["ChunkX"] * 16 - px) <= RADIUS_CHUNKS * 16 and abs(s["ChunkZ"] * 16 - pz) <= RADIUS_CHUNKS * 16]

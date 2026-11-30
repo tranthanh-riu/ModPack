@@ -38,8 +38,7 @@
     [
       "minecraft:lake_lava_underground",
       "minecraft:lake_lava_surface",
-      "biomesoplenty:lake_lava_surface_extra",
-      "eldenring_core:gelmir_lava_lake"
+      "biomesoplenty:lake_lava_surface_extra"
     ],
     [
       "minecraft:amethyst_geode"

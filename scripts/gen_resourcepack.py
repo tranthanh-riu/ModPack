@@ -8,7 +8,7 @@ every player). Everything is generated, do not edit the output by hand:
   - GUI       : dark charcoal + aged-gold buttons/hotbar (drawn), parchment containers (vanilla
                 textures recoloured so the hard-coded dark title text stays readable), dark menu tile
   - title     : "THE LANDS BETWEEN" logo, panorama from the team concept art (docs/images/regions)
-  - lava      : brighter, visibly flowing animated lava_still / lava_flow
+  - lava      : (off) build_lava() can make a flowing lava texture, kept vanilla for now
 
 Needs Pillow and the ForgeGradle Minecraft client jar (run any gradle task once).
 """
@@ -280,17 +280,17 @@ def main():
             shutil.rmtree(p) if os.path.isdir(p) else os.remove(p)
     jar = zipfile.ZipFile(CLIENT_JAR)
     write_json({"pack": {"pack_format": 15,
-                         "description": "§6Elden Ring Core§r — giao diện, font, dung nham"}}, "pack.mcmeta")
+                         "description": "§6Elden Ring Core§r — giao diện, font"}}, "pack.mcmeta")
     build_font()
     build_widgets(jar)
     n = build_containers(jar)
     build_menu_background()
     build_title()
-    build_lava()
+    # build_lava()  # lava kept vanilla (team decision 2026-11-30); the generator stays for later
     with open(out_path("LICENSES.txt"), "w", encoding="utf-8", newline="\n") as f:
         f.write("EB Garamond, Cinzel: SIL Open Font License 1.1.\n"
                 "Container textures are recoloured Minecraft textures (Mojang); panorama from the team's concept art.\n")
-    print(f"eldenring_style: font, widgets, {n} container textures, title, lava -> {os.path.relpath(OUT, ROOT)}")
+    print(f"eldenring_style: font, widgets, {n} container textures, title -> {os.path.relpath(OUT, ROOT)}")
 
 
 if __name__ == "__main__":

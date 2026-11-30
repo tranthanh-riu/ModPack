@@ -1,0 +1,8 @@
+{
+  "type": "eldenring_core:landmark",
+  "landmark": "volcano_manor",
+  "biomes": "#eldenring_core:region/gelmir",
+  "step": "surface_structures",
+  "spawn_overrides": {},
+  "terrain_adaptation": "none"
+}

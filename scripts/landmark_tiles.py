@@ -1,0 +1,269 @@
+"""Convert landmark schematics (.litematic / Sponge .schem) into chunk tiles for the
+eldenring_core:landmark structure type (LandmarkStructure / LandmarkTilePiece).
+
+    python scripts/landmark_tiles.py              # all landmarks of scripts/structure_plan.json "custom_landmarks"
+
+A landmark is cut into 16x16 columns (one per chunk). In game each chunk reads only its own tile
+from the datapack while it generates, so even a 5-million-block castle never sits in memory.
+
+Output (generated, do not edit): <datapack>/data/eldenring_core/landmark_tiles/<id>/
+    index.json          {"size": [sx, sy, sz], "ground": n, "tiles": [[tx, tz], ...]}
+    <tx>_<tz>.nbt       gzip NBT {palette: [{Name, Properties}], pos: int[] (y<<8 | z<<4 | x), state: int[]}
+"ground" = how many bottom layers are solid foundation; the structure is sunk by that much.
+Blocks newer than 1.20.1 are remapped (litematic_to_schem.REMAP_1201, then unknown -> stone bricks).
+Block entity contents are dropped (1.21 item data does not load in 1.20.1). Needs numpy.
+"""
+import gzip
+import json
+import os
+import shutil
+import struct
+import sys
+import zipfile
+
+import numpy as np
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from litematic_to_schem import REMAP_1201, read_nbt  # noqa: E402
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+DATA = os.path.join(ROOT, "modpack", "overrides", "config", "openloader", "data", "eldenring_worldgen", "data")
+OUT = os.path.join(DATA, "eldenring_core", "landmark_tiles")
+CLIENT_JAR = os.path.expanduser("~/.gradle/caches/forge_gradle/minecraft_repo/versions/1.20.1/client-extra.jar")
+AIR = {"minecraft:air", "minecraft:cave_air", "minecraft:void_air", "minecraft:structure_void"}
+
+# 1.21+ blocks with no 1.20.1 equivalent in REMAP_1201: closest look-alike (state properties are kept;
+# the game ignores the ones the new block does not have).
+EXTRA_REMAP = {
+    "minecraft:resin_block": "minecraft:orange_terracotta",
+    "minecraft:resin_bricks": "minecraft:bricks",
+    "minecraft:resin_brick_slab": "minecraft:brick_slab",
+    "minecraft:resin_brick_stairs": "minecraft:brick_stairs",
+    "minecraft:resin_brick_wall": "minecraft:brick_wall",
+    "minecraft:chiseled_resin_bricks": "minecraft:chiseled_red_sandstone",
+    "minecraft:iron_chain": "minecraft:chain",
+    "minecraft:creaking_heart": "minecraft:dark_oak_log",
+    "minecraft:pale_hanging_moss": "minecraft:hanging_roots",
+    "minecraft:heavy_core": "minecraft:lodestone",
+    "minecraft:cactus_flower": "minecraft:air",
+    "minecraft:dried_ghast": "minecraft:skeleton_skull",
+    "minecraft:potted_closed_eyeblossom": "minecraft:flower_pot",
+    "minecraft:potted_open_eyeblossom": "minecraft:flower_pot",
+    "minecraft:potted_pale_oak_sapling": "minecraft:potted_birch_sapling",
+    "minecraft:oxidized_chiseled_copper": "minecraft:oxidized_cut_copper",
+    "minecraft:waxed_chiseled_copper": "minecraft:waxed_cut_copper",
+    "minecraft:oxidized_copper_grate": "minecraft:oxidized_cut_copper",
+    "minecraft:waxed_copper_door": "minecraft:iron_door",
+    "minecraft:short_grass": "minecraft:grass",
+}
+
+# Valuable blocks in imported builds -> same-colour decoration, so landmarks cannot be mined for riches.
+VALUABLES = {
+    "minecraft:gold_block": "minecraft:honeycomb_block",
+    "minecraft:raw_gold_block": "minecraft:honeycomb_block",
+    "minecraft:diamond_block": "minecraft:light_blue_concrete",
+    "minecraft:emerald_block": "minecraft:lime_concrete",
+    "minecraft:iron_block": "minecraft:smooth_quartz",
+    "minecraft:raw_iron_block": "minecraft:smooth_quartz",
+    "minecraft:netherite_block": "minecraft:black_concrete",
+    "minecraft:lapis_block": "minecraft:blue_concrete",
+    "minecraft:beacon": "minecraft:sea_lantern",
+}
+
+
+def remap(name, known):
+    """1.21+ id -> 1.20.1 id (None when nothing fits)."""
+    name = REMAP_1201.get(name, name)
+    name = EXTRA_REMAP.get(name, name)
+    name = VALUABLES.get(name, name)
+    if name in known or name in AIR:
+        return name
+    if "copper_bulb" in name:
+        return "minecraft:glowstone"
+    for old, new in (("pale_oak", "birch"), ("copper_trapdoor", "iron_trapdoor"), ("copper_grate", "cut_copper"),
+                     ("_copper_door", "iron_door")):
+        if old in name:
+            cand = name.replace(old, new)
+            if "iron_" in new:
+                cand = "minecraft:" + new
+            if cand in known:
+                return cand
+    return None
+
+
+def vanilla_blocks():
+    with zipfile.ZipFile(CLIENT_JAR) as z:
+        return {"minecraft:" + n[len("assets/minecraft/blockstates/"):-5]
+                for n in z.namelist() if n.startswith("assets/minecraft/blockstates/") and n.endswith(".json")}
+
+
+# --------------------------------------------------------------------------- readers
+def parse_state(s):
+    """'minecraft:oak_stairs[facing=east,half=top]' -> (name, {props})"""
+    if "[" in s:
+        name, rest = s.split("[", 1)
+        props = dict(p.split("=", 1) for p in rest.rstrip("]").split(",") if "=" in p)
+        return name, props
+    return s, {}
+
+
+def read_litematic(path):
+    with gzip.open(path, "rb") as f:
+        nbt = read_nbt(f.read())
+    reg = max(nbt["Regions"].values(), key=lambda r: abs(r["Size"]["x"] * r["Size"]["y"] * r["Size"]["z"]))
+    sx, sy, sz = (abs(reg["Size"][k]) for k in "xyz")
+    palette = [(e["Name"], dict(e.get("Properties", {}))) for e in reg["BlockStatePalette"]]
+    bits = max(2, (len(palette) - 1).bit_length())
+    longs = np.array(reg["BlockStates"], dtype=np.int64).view(np.uint64)
+    n = sx * sy * sz
+    vals = np.empty(n, dtype=np.int16)                                 # palettes stay < 32768
+    step = 1 << 22                                                     # unpack in slices: low memory
+    for start in range(0, n, step):
+        idx = np.arange(start, min(n, start + step), dtype=np.uint64) * np.uint64(bits)
+        li = (idx >> np.uint64(6)).astype(np.int64)
+        sb = idx & np.uint64(63)
+        lo = longs[li] >> sb
+        span = (sb + np.uint64(bits)) > np.uint64(64)
+        nxt = np.minimum(li + 1, len(longs) - 1)
+        hi = np.where(span, longs[nxt] << np.where(span, np.uint64(64) - sb, np.uint64(0)), np.uint64(0))
+        vals[start:start + len(idx)] = ((lo | hi) & np.uint64((1 << bits) - 1)).astype(np.int16)
+    return (sx, sy, sz), palette, vals.reshape(sy, sz, sx)          # litematic order: y, z, x
+
+
+def read_schem(path):
+    with gzip.open(path, "rb") as f:
+        nbt = read_nbt(f.read())
+    s = nbt.get("Schematic", nbt)
+    if "Blocks" in s:                                                  # Sponge v3
+        blocks = s["Blocks"]
+        pal, data = blocks["Palette"], blocks["Data"]
+    else:                                                              # Sponge v2
+        pal, data = s["Palette"], s["BlockData"]
+    sx, sy, sz = s["Width"], s["Height"], s["Length"]
+    palette = [None] * (max(pal.values()) + 1)
+    for state, i in pal.items():
+        palette[i] = parse_state(state)
+    out = np.empty(sx * sy * sz, dtype=np.int16)
+    i = v = shift = 0
+    k = 0
+    for b in data:                                                     # varints
+        b &= 0xFF
+        v |= (b & 0x7F) << shift
+        if b & 0x80:
+            shift += 7
+            continue
+        out[k] = v
+        k += 1
+        v = shift = 0
+    return (sx, sy, sz), palette, out.reshape(sy, sz, sx)
+
+
+# --------------------------------------------------------------------------- NBT writer
+def _w_str(o, s):
+    b = s.encode("utf-8")
+    o += struct.pack(">H", len(b)) + b
+
+
+def _w_compound_body(o, d):
+    for k, (t, v) in d.items():
+        o.append(t)
+        _w_str(o, k)
+        _w_payload(o, t, v)
+    o.append(0)
+
+
+def _w_payload(o, t, v):
+    if t == 3:
+        o += struct.pack(">i", v)
+    elif t == 8:
+        _w_str(o, v)
+    elif t == 9:
+        et, items = v
+        o.append(et if items else 0)
+        o += struct.pack(">i", len(items))
+        for it in items:
+            _w_payload(o, et, it)
+    elif t == 10:
+        _w_compound_body(o, v)
+    elif t == 11:
+        o += struct.pack(">i", len(v)) + np.asarray(v, dtype=">i4").tobytes()
+    else:
+        raise ValueError(t)
+
+
+def write_nbt(path, root):
+    o = bytearray([10])
+    _w_str(o, "")
+    _w_compound_body(o, root)
+    with gzip.open(path, "wb", compresslevel=6) as f:
+        f.write(o)
+
+
+# --------------------------------------------------------------------------- convert
+def convert(lid, src, known):
+    (sx, sy, sz), palette, grid = (read_litematic if src.endswith(".litematic") else read_schem)(src)
+    fixed, remapped = [], set()
+    for name, props in palette:
+        new = remap(name, known)
+        if new is None:
+            remapped.add(name)
+            new, props = "minecraft:stone_bricks", {}
+            print(f"    ! {name} -> stone_bricks")
+        elif new != name:
+            remapped.add(name)
+        fixed.append((new, props))
+    is_air = np.array([n in AIR for n, _ in fixed], dtype=bool)
+    solid = ~is_air[grid]
+
+    # Foundation: bottom layers that cover most of the footprint.
+    occupied = solid.any(axis=0)
+    area = max(1, int(occupied.sum()))
+    ground = 0
+    for y in range(min(sy, 24)):
+        if solid[y].sum() >= 0.6 * area:
+            ground = y + 1
+        else:
+            break
+
+    out_dir = os.path.join(OUT, lid)
+    if os.path.isdir(out_dir):
+        shutil.rmtree(out_dir)
+    os.makedirs(out_dir)
+    tiles, total = [], 0
+    for tx in range((sx + 15) // 16):
+        for tz in range((sz + 15) // 16):
+            sub = grid[:, tz * 16:(tz + 1) * 16, tx * 16:(tx + 1) * 16]
+            ys, zs, xs = np.nonzero(~is_air[sub])
+            if len(ys) == 0:
+                continue
+            states = sub[ys, zs, xs]
+            used, inv = np.unique(states, return_inverse=True)
+            pal = [{"Name": (8, fixed[u][0]), **({"Properties": (10, {k: (8, str(v)) for k, v in fixed[u][1].items()})}
+                                               if fixed[u][1] else {})} for u in used]
+            write_nbt(os.path.join(out_dir, f"{tx}_{tz}.nbt"), {
+                "palette": (9, (10, pal)),
+                "pos": (11, (ys.astype(np.int64) << 8 | zs << 4 | xs).astype(np.int32)),
+                "state": (11, inv.astype(np.int32)),
+            })
+            tiles.append([tx, tz])
+            total += len(ys)
+    with open(os.path.join(out_dir, "index.json"), "w", encoding="utf-8", newline="\n") as f:
+        json.dump({"size": [sx, sy, sz], "ground": ground, "tiles": tiles, "source": os.path.basename(src)}, f)
+    mb = sum(os.path.getsize(os.path.join(out_dir, n)) for n in os.listdir(out_dir)) / 1e6
+    print(f"  {lid:24s} {sx}x{sy}x{sz}  {total:>9,} khối  nền {ground}  {len(tiles)} ô  {mb:5.1f} MB"
+          + (f"  (đổi {len(remapped)} loại khối mới)" if remapped else ""))
+    return {"size": [sx, sy, sz], "ground": ground}
+
+
+def main():
+    plan = json.load(open(os.path.join(ROOT, "scripts", "structure_plan.json"), encoding="utf-8"))
+    known = vanilla_blocks()
+    only = set(sys.argv[1:])
+    for lm in plan.get("custom_landmarks", []):
+        if only and lm["id"] not in only:
+            continue
+        convert(lm["id"], os.path.join(ROOT, lm["file"]), known)
+
+
+if __name__ == "__main__":
+    main()

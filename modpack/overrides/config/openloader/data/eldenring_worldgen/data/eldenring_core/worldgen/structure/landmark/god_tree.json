@@ -1,0 +1,8 @@
+{
+  "type": "eldenring_core:landmark",
+  "landmark": "god_tree",
+  "biomes": "#eldenring_core:region/altus",
+  "step": "surface_structures",
+  "spawn_overrides": {},
+  "terrain_adaptation": "none"
+}

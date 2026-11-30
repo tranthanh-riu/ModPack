@@ -1,0 +1,19 @@
+{
+  "structures": [
+    {
+      "structure": "eldenring_core:landmark/mega_castle",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "eldenring_core:fixed",
+    "positions": [
+      [
+        -500,
+        1200
+      ]
+    ],
+    "salt": 196762643,
+    "exclusion_chunks": 20
+  }
+}

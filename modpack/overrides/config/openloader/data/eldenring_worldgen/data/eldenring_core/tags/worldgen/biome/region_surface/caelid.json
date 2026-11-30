@@ -1,8 +1,8 @@
 {
   "replace": true,
   "values": [
-    "terralith:scarlet_mountains",
-    "terralith:red_oasis",
-    "terralith:painted_mountains"
+    "biomesoplenty:wasteland",
+    "biomesoplenty:dead_forest",
+    "biomesoplenty:wasteland_steppe"
   ]
 }

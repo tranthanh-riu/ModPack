@@ -26,6 +26,9 @@ minecraft {
             property 'forge.logging.console.level', 'debug'
             property 'mixin.env.remapRefMap', 'true'
             property 'mixin.env.refMapRemappingFile', "${projectDir}/build/createSrgToMcp/output.srg"
+            // GeckoLib registers example items in dev only; a dev client joining a real server
+            // then crashes on the missing registry entries (creative tab: geckolib:jack_in_the_box).
+            property 'geckolib.disable_examples', 'true'
 
             mods {
                 "${mod_id}" {
@@ -38,6 +41,10 @@ minecraft {
             property 'forge.enabledGameTestNamespaces', mod_id
             arg '-mixin.config=eldenring_core.mixins.json'
             jvmArgs '-Xmx4G'
+            // In-game name for offline servers: .\gradlew.bat runClient -Pmodpack -Pusername=Ten
+            if (project.hasProperty('username')) {
+                args '--username', project.property('username')
+            }
         }
 
         server {

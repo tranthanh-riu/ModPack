@@ -17,7 +17,7 @@ import java.util.concurrent.ConcurrentHashMap;
  * Wraps the terrain's density and levels the ground around each landmark so the structure sits on
  * natural-looking land instead of a carved disc:
  * <ul>
- *   <li>The level is the terrain's own surface at the landmark (median of 5 samples), never lower
+ *   <li>The level is the terrain's own surface at the landmark (2nd highest of 5 samples), never lower
  *       than {@code y} (keeps landmarks out of the sea). No mesas or pits at a fixed height.</li>
  *   <li>The outline is irregular: the radius wobbles with the angle, then eases back into the
  *       original terrain over {@code blend} blocks.</li>
@@ -118,7 +118,8 @@ public record TerrainPadDensity(DensityFunction base, List<Pad> pads, double thr
                 surfaceAt(pad.x(), pad.z()), surfaceAt(pad.x() + r, pad.z()), surfaceAt(pad.x() - r, pad.z()),
                 surfaceAt(pad.x(), pad.z() + r), surfaceAt(pad.x(), pad.z() - r)};
         Arrays.sort(samples);
-        int level = Math.max(pad.y(), samples[2]);
+        // Upper-middle sample (2nd highest of 5): the landmark sits on the ground, not in a hollow.
+        int level = Math.max(pad.y(), samples[3]);
         LEVEL_CACHE.put(k, level);
         return level;
     }

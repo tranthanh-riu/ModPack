@@ -18,9 +18,9 @@
         "cave": "terralith:cave/crystal_caves"
       },
       "caelid": {
-        "main": "terralith:scarlet_mountains",
-        "sub1": "terralith:red_oasis",
-        "sub2": "terralith:painted_mountains",
+        "main": "biomesoplenty:wasteland",
+        "sub1": "biomesoplenty:dead_forest",
+        "sub2": "biomesoplenty:wasteland_steppe",
         "cave": "terralith:cave/fungal_caves"
       },
       "altus_plateau": {
@@ -44,7 +44,7 @@
       "haligtree": {
         "main": "terralith:sakura_grove",
         "sub1": "regions_unexplored:magnolia_woodland",
-        "sub2": "biomesoplenty:snowblossom_grove",
+        "sub2": "terralith:lavender_forest",
         "cave": "regions_unexplored:prismachasm"
       },
       "coast": "terralith:white_cliffs",
@@ -137,56 +137,56 @@
         {
           "x": 1208,
           "z": 534,
-          "radius": 148,
-          "biome": "terralith:scarlet_mountains"
+          "radius": 120,
+          "biome": "biomesoplenty:wasteland"
         },
         {
           "x": 1208,
           "z": 1366,
           "radius": 120,
-          "biome": "terralith:scarlet_mountains"
+          "biome": "biomesoplenty:wasteland"
         },
         {
           "x": 776,
           "z": 758,
           "radius": 112,
-          "biome": "terralith:scarlet_mountains"
+          "biome": "biomesoplenty:wasteland"
         },
         {
           "x": 1560,
           "z": 854,
           "radius": 112,
-          "biome": "terralith:scarlet_mountains"
+          "biome": "biomesoplenty:wasteland"
         },
         {
           "x": 808,
           "z": 1206,
           "radius": 96,
-          "biome": "terralith:scarlet_mountains"
+          "biome": "biomesoplenty:wasteland"
         },
         {
           "x": 1624,
           "z": 1270,
           "radius": 121,
-          "biome": "terralith:scarlet_mountains"
+          "biome": "biomesoplenty:wasteland"
         },
         {
           "x": 872,
           "z": 1622,
           "radius": 96,
-          "biome": "terralith:scarlet_mountains"
+          "biome": "biomesoplenty:wasteland"
         },
         {
           "x": 424,
           "z": 998,
           "radius": 96,
-          "biome": "terralith:scarlet_mountains"
+          "biome": "biomesoplenty:wasteland"
         },
         {
           "x": 408,
           "z": 550,
           "radius": 96,
-          "biome": "terralith:scarlet_mountains"
+          "biome": "biomesoplenty:wasteland"
         },
         {
           "x": 158,
@@ -197,20 +197,20 @@
         {
           "x": 158,
           "z": -734,
-          "radius": 170,
+          "radius": 120,
           "biome": "regions_unexplored:golden_boreal_taiga"
         },
         {
-          "x": -274,
-          "z": -1342,
-          "radius": 181,
-          "biome": "regions_unexplored:golden_boreal_taiga"
+          "x": -974,
+          "z": 1038,
+          "radius": 120,
+          "biome": "terralith:highlands"
         },
         {
-          "x": 510,
-          "z": -1246,
-          "radius": 208,
-          "biome": "regions_unexplored:golden_boreal_taiga"
+          "x": -1210,
+          "z": 416,
+          "radius": 120,
+          "biome": "terralith:moonlight_valley"
         },
         {
           "x": -242,
@@ -263,7 +263,7 @@
         {
           "x": -1584,
           "z": -1160,
-          "radius": 151,
+          "radius": 120,
           "biome": "terralith:volcanic_crater"
         },
         {
@@ -275,7 +275,7 @@
         {
           "x": 1106,
           "z": -1450,
-          "radius": 189,
+          "radius": 120,
           "biome": "terralith:frozen_cliffs"
         },
         {
@@ -351,9 +351,9 @@
           "biome": "terralith:sakura_grove"
         },
         {
-          "x": 280,
+          "x": 248,
           "z": -2198,
-          "radius": 170,
+          "radius": 120,
           "biome": "terralith:sakura_grove"
         },
         {
@@ -366,6 +366,78 @@
           "x": 584,
           "z": -2294,
           "radius": 96,
+          "biome": "terralith:sakura_grove"
+        },
+        {
+          "x": -500,
+          "z": 1200,
+          "radius": 324,
+          "biome": "terralith:highlands"
+        },
+        {
+          "x": -1300,
+          "z": -250,
+          "radius": 172,
+          "biome": "terralith:moonlight_valley"
+        },
+        {
+          "x": 1150,
+          "z": 950,
+          "radius": 268,
+          "biome": "biomesoplenty:wasteland"
+        },
+        {
+          "x": 100,
+          "z": -1150,
+          "radius": 252,
+          "biome": "regions_unexplored:golden_boreal_taiga"
+        },
+        {
+          "x": 510,
+          "z": -1246,
+          "radius": 166,
+          "biome": "regions_unexplored:golden_boreal_taiga"
+        },
+        {
+          "x": -1300,
+          "z": -1600,
+          "radius": 112,
+          "biome": "terralith:volcanic_crater"
+        },
+        {
+          "x": 0,
+          "z": -2450,
+          "radius": 131,
+          "biome": "terralith:sakura_grove"
+        },
+        {
+          "x": 402,
+          "z": 1230,
+          "radius": 148,
+          "biome": "terralith:highlands"
+        },
+        {
+          "x": -634,
+          "z": -160,
+          "radius": 100,
+          "biome": "terralith:moonlight_valley"
+        },
+        {
+          "x": -274,
+          "z": -1342,
+          "radius": 140,
+          "biome": "regions_unexplored:golden_boreal_taiga"
+        },
+        {
+          "x": 1400,
+          "z": -1750,
+          "radius": 109,
+          "biome": "terralith:frozen_cliffs"
+        },
+        {
+          "x": -168,
+          "z": -2662,
+          "radius": 188,
           "biome": "terralith:sakura_grove"
         }
       ]

@@ -43,8 +43,7 @@
     ],
     [
       "minecraft:lake_lava_underground",
-      "minecraft:lake_lava_surface",
-      "eldenring_core:gelmir_lava_lake"
+      "minecraft:lake_lava_surface"
     ],
     [
       "minecraft:amethyst_geode"
@@ -99,7 +98,7 @@
       "minecraft:freeze_top_layer"
     ]
   ],
-  "has_precipitation": true,
+  "has_precipitation": false,
   "spawn_costs": {},
   "spawners": {
     "ambient": [

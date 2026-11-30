@@ -1,0 +1,8 @@
+{
+  "boss": "eldenring_core:fire_giant",
+  "x": 1400,
+  "z": -1641,
+  "floor": "minecraft:packed_ice",
+  "trim": "minecraft:blue_ice",
+  "landmark": "eldenring_core:landmark/giants_forge"
+}

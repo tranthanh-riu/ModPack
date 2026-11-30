@@ -1,0 +1,8 @@
+{
+  "type": "eldenring_core:landmark",
+  "landmark": "dark_goth_castle",
+  "biomes": "#eldenring_core:region/liurnia",
+  "step": "surface_structures",
+  "spawn_overrides": {},
+  "terrain_adaptation": "none"
+}

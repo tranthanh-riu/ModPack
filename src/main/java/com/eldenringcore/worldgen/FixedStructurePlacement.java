@@ -30,35 +30,40 @@ public class FixedStructurePlacement extends RandomSpreadStructurePlacement {
 
     public static final Codec<FixedStructurePlacement> CODEC = RecordCodecBuilder.create(instance -> instance.group(
             Codec.INT.listOf().listOf().fieldOf("positions").forGetter(p -> p.positions),
-            Codec.INT.optionalFieldOf("salt", 0).forGetter(FixedStructurePlacement::salt)
+            Codec.INT.optionalFieldOf("salt", 0).forGetter(FixedStructurePlacement::salt),
+            Codec.INT.optionalFieldOf("exclusion_chunks", 7).forGetter(p -> p.exclusionChunks)
     ).apply(instance, FixedStructurePlacement::new));
 
     /** Ordinary structures may not start within this many chunks of a unique structure. */
     public static final int EXCLUSION_RADIUS_CHUNKS = 7;
 
-    private static final Set<Long> UNIQUE_CHUNKS = ConcurrentHashMap.newKeySet();
+    /** Fixed chunk -> exclusion radius in chunks (big landmarks keep ordinary structures further away). */
+    private static final java.util.Map<Long, Integer> UNIQUE_CHUNKS = new ConcurrentHashMap<>();
     private static volatile Set<Long> nearUnique = Set.of();
 
     private final List<List<Integer>> positions;
     private final List<ChunkPos> chunks;
+    private final int exclusionChunks;
 
-    public FixedStructurePlacement(List<List<Integer>> positions, int salt) {
+    public FixedStructurePlacement(List<List<Integer>> positions, int salt, int exclusionChunks) {
         super(1, 0, RandomSpreadType.LINEAR, salt);
         this.positions = List.copyOf(positions);
+        this.exclusionChunks = exclusionChunks;
         this.chunks = this.positions.stream()
                 .filter(p -> p.size() >= 2)
                 .map(p -> new ChunkPos(SectionPos.blockToSectionCoord(p.get(0)), SectionPos.blockToSectionCoord(p.get(1))))
                 .toList();
         if (!this.chunks.isEmpty()) {
-            this.chunks.forEach(c -> UNIQUE_CHUNKS.add(c.toLong()));
+            this.chunks.forEach(c -> UNIQUE_CHUNKS.merge(c.toLong(), exclusionChunks, Math::max));
             rebuildExclusion();
         }
     }
 
     private static synchronized void rebuildExclusion() {
         Set<Long> near = new HashSet<>();
-        int r = EXCLUSION_RADIUS_CHUNKS;
-        for (long packed : UNIQUE_CHUNKS) {
+        for (var entry : UNIQUE_CHUNKS.entrySet()) {
+            long packed = entry.getKey();
+            int r = entry.getValue();
             int cx = ChunkPos.getX(packed);
             int cz = ChunkPos.getZ(packed);
             for (int dx = -r; dx <= r; dx++) {

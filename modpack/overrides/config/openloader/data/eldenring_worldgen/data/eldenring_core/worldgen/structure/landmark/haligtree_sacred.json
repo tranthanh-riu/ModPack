@@ -1,0 +1,8 @@
+{
+  "type": "eldenring_core:landmark",
+  "landmark": "haligtree_sacred",
+  "biomes": "#eldenring_core:region/haligtree",
+  "step": "surface_structures",
+  "spawn_overrides": {},
+  "terrain_adaptation": "none"
+}

@@ -1,0 +1,19 @@
+{
+  "structures": [
+    {
+      "structure": "eldenring_core:landmark/stone_castle",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "eldenring_core:fixed",
+    "positions": [
+      [
+        402,
+        1230
+      ]
+    ],
+    "salt": 264263446,
+    "exclusion_chunks": 9
+  }
+}

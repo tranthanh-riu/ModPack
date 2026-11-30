@@ -187,6 +187,33 @@ public class LandsBetweenBiomeSource extends BiomeSource {
         return chosen.main();
     }
 
+    private static final String[] REGION_NAMES = {"limgrave", "caelid", "liurnia", "altus", "gelmir", "giants", "haligtree"};
+    private static final double[][] REGION_ELLIPSES = {
+            {-500, 1200, 1050, 850}, {1150, 950, 950, 800}, {-1300, -250, 950, 950}, {100, -1150, 950, 800},
+            {-1300, -1600, 780, 680}, {1400, -1750, 950, 820}, {0, -2450, 680, 580}};
+
+    /**
+     * Region name at a block position ("limgrave" ... "haligtree"), or null over the ocean. Same layout
+     * as {@link #getNoiseBiome}, usable without a level (fluid picker, structure palettes).
+     */
+    public static String regionAt(double blockX, double blockZ) {
+        double bx = wrapTile(blockX, 8192.0);
+        double bz = wrapTile(blockZ, 8192.0);
+        double x = bx + Math.sin(bz * 0.0028) * 140.0 + Math.cos(bz * 0.0072) * 55.0;
+        double z = bz + Math.cos(bx * 0.0028) * 140.0 + Math.sin(bx * 0.0072) * 55.0;
+        double best = 0.0;
+        String name = null;
+        for (int i = 0; i < REGION_ELLIPSES.length; i++) {
+            double[] e = REGION_ELLIPSES[i];
+            double s = ellipseScore(x, z, e[0], e[1], e[2], e[3]);
+            if (s > best) {
+                best = s;
+                name = REGION_NAMES[i];
+            }
+        }
+        return name;
+    }
+
     private static double wrapTile(double coord, double size) {
         double half = size * 0.5;
         double shifted = (coord + half) % size;

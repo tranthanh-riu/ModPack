@@ -1,0 +1,8 @@
+{
+  "type": "eldenring_core:landmark",
+  "landmark": "giants_forge",
+  "biomes": "#eldenring_core:region/giants",
+  "step": "surface_structures",
+  "spawn_overrides": {},
+  "terrain_adaptation": "none"
+}

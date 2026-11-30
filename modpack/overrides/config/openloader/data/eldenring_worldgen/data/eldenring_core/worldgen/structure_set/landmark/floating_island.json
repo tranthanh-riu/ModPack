@@ -1,0 +1,19 @@
+{
+  "structures": [
+    {
+      "structure": "eldenring_core:landmark/floating_island",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "eldenring_core:fixed",
+    "positions": [
+      [
+        -168,
+        -2662
+      ]
+    ],
+    "salt": 78166565,
+    "exclusion_chunks": 11
+  }
+}

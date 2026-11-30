@@ -86,11 +86,15 @@ def good_spot(region, x, z, margin=48):
 
 def pick_positions(plan, log):
     regions = plan["regions"]
+    items = plan["unique"] + plan.get("custom_landmarks", [])
+    for c in plan.get("custom_landmarks", []):
+        if c.get("main") and not c.get("pos"):
+            c["pos"] = list(regions[c["region"]]["center"])
     taken = defaultdict(list)
-    for u in plan["unique"]:
+    for u in items:
         if u.get("pos"):
             taken[u["region"]].append(tuple(u["pos"]))
-    for u in plan["unique"]:
+    for u in items:
         if u.get("pos"):
             continue
         if u["region"] == "ocean":
@@ -207,6 +211,28 @@ def main():
         raise SystemExit("ID không có trong jar nào: " + ", ".join(unknown))
 
     log = []
+    # Schematic landmarks (custom_landmarks, main=true) take the region centre; the mod structure that
+    # stood there goes back to being an ordinary unique at a freshly picked spot.
+    custom = {c["id"]: c for c in plan.get("custom_landmarks", [])}
+    custom_index = {}
+    for cid, c in custom.items():
+        ip = os.path.join(DATA, "eldenring_core", "landmark_tiles", cid, "index.json")
+        if not os.path.exists(ip):
+            raise SystemExit(f"Thiếu {ip}: chạy python scripts/landmark_tiles.py trước")
+        custom_index[cid] = json.load(open(ip, encoding="utf-8"))
+    main_regions = {c["region"]: c for c in custom.values() if c.get("main")}
+    for u in plan["unique"]:
+        if u.get("kind") == "landmark" and u["region"] in main_regions:
+            u["kind"] = "dungeon"
+            u.pop("pos", None)
+            u.pop("pad_radius", None)
+    for lm in plan.get("landmarks", []):
+        c = main_regions.get(lm["region"])
+        if c:
+            sx, _, sz = custom_index[c["id"]]["size"]
+            cx, cz = plan["regions"][c["region"]]["center"]
+            lm["structure"] = "eldenring_core:landmark/" + c["id"]
+            lm["arena"] = [cx, cz + sz // 2 + 60]
     pick_positions(plan, log)
 
     out = {}
@@ -235,11 +261,28 @@ def main():
             continue
         # "y" is only the lowest allowed level (sea level 63 + 3): the pad takes the terrain's own
         # height at the landmark in game, so it never becomes a mesa or a pit.
-        pad = {"x": u["pos"][0], "z": u["pos"][1], "y": 66,
+        pad = {"x": u["pos"][0], "z": u["pos"][1], "y": max(66, regions[u["region"]].get("lava_level", 0) + 3),
                "radius": u.get("pad_radius", 48 if terrain == "surface" else 24)}
         if terrain == "underground":
             pad["depth"] = 24
         pads.append(pad)
+    for cid, c in custom.items():
+        if "y" in c or c.get("lift"):
+            continue  # floating build: leave the ground below as it is
+        sx, _, sz = custom_index[cid]["size"]
+        pads.append({"x": c["pos"][0], "z": c["pos"][1], "y": max(66, regions[c["region"]].get("lava_level", 0) + 3),
+                     "radius": max(sx, sz) // 2 + 12})
+    # Boss arenas next to the region landmarks: flat ground for the arena, built in game by
+    # LandmarkArenaManager from data/eldenring_core/landmark_arenas/<region>.json.
+    for lm in plan.get("landmarks", []):
+        ax, az = lm["arena"]
+        cust = custom.get(lm["structure"].split("/", 1)[-1]) if lm["structure"].startswith("eldenring_core:landmark/") else None
+        if lm["region"] in regions and not (cust and ("y" in cust or cust.get("lift"))):
+            # arenas on a floating build stand on the build itself (heightmap), no ground pad
+            pads.append({"x": ax, "z": az, "y": max(66, regions[lm["region"]].get("lava_level", 0) + 3), "radius": 22})
+        out[data_path("landmark_arenas", "eldenring_core:" + lm["region"])] = {
+            "boss": lm["boss"], "x": ax, "z": az, "floor": lm["floor"], "trim": lm["trim"],
+            "landmark": lm["structure"]}
     noise = json.loads(json.dumps(TERRALITH_NOISE))
     router = noise["noise_router"]
     router["final_density"] = {"type": "eldenring_core:terrain_pads",
@@ -266,6 +309,12 @@ def main():
             raise SystemExit(f"{u['id']}: biome {biome} không thuộc vùng {u['region']}")
         radius = (u.get("pad_radius", 48) if u.get("terrain", "surface") == "surface" else 24) + 48 + 24
         patches.append({"x": u["pos"][0], "z": u["pos"][1], "radius": radius, "biome": biome})
+    for cid, c in custom.items():
+        if c["region"] not in regions or not regions[c["region"]].get("biomes") or c["region"] == "ocean":
+            continue
+        sx, _, sz = custom_index[cid]["size"]
+        patches.append({"x": c["pos"][0], "z": c["pos"][1], "radius": max(sx, sz) // 2 + 60,
+                        "biome": c.get("biome", regions[c["region"]]["biomes"][0])})
     dim["generator"]["biome_source"]["patches"] = patches
     # Region biome layout (main / sub1 / sub2 / cave) comes from the plan too.
     for name, reg in regions.items():
@@ -282,17 +331,20 @@ def main():
     # and extra placed features appended per generation step (e.g. Gelmir lava falls).
     effects_all = plan.get("biome_effects", {})
     features_add = plan.get("biome_features_add", {})
-    for biome in sorted(set(effects_all) | set(features_add)):
+    for biome in sorted(set(effects_all) | set(features_add) | set(plan.get("biome_overrides", {}))):
         if biome not in MOD_BIOMES:
             raise SystemExit(f"biome override: không có biome {biome} trong các jar")
         b = json.loads(json.dumps(MOD_BIOMES[biome]))
         b["effects"].update(effects_all.get(biome, {}))
+        b.update(plan.get("biome_overrides", {}).get(biome, {}))
         for step, ids in features_add.get(biome, {}).items():
             steps = b.setdefault("features", [])
             while len(steps) <= int(step):
                 steps.append([])
             steps[int(step)] = list(steps[int(step)]) + [i for i in ids if i not in steps[int(step)]]
         out[data_path("worldgen/biome", biome)] = b
+    for region, palette in plan.get("region_palettes", {}).items():
+        out[data_path("region_palettes", "eldenring_core:" + region)] = {"replace": palette}
     for fid, f in plan.get("features", {}).items():
         out[data_path("worldgen/configured_feature", fid)] = f["configured"]
         out[data_path("worldgen/placed_feature", fid)] = dict(f["placed"], feature=fid)
@@ -365,6 +417,20 @@ def main():
         else:
             # No structures left: the game drops a set with an empty list, so /locate never asks it.
             out[repo_file] = {"structures": [], "placement": {"type": "eldenring_core:fixed", "positions": []}}
+
+    for cid, c in custom.items():
+        sx, _, sz = custom_index[cid]["size"]
+        st = {"type": "eldenring_core:landmark", "landmark": cid,
+              "biomes": "#minecraft:is_ocean" if c["region"] == "ocean" else "#eldenring_core:region/" + c["region"],
+              "step": "surface_structures", "spawn_overrides": {}, "terrain_adaptation": "none"}
+        st.update({k: c[k] for k in ("y", "lift") if k in c})
+        out[data_path("worldgen/structure", "eldenring_core:landmark/" + cid)] = st
+        out[data_path("worldgen/structure_set", "eldenring_core:landmark/" + cid)] = {
+            "structures": [{"structure": "eldenring_core:landmark/" + cid, "weight": 1}],
+            "placement": {"type": "eldenring_core:fixed", "positions": [c["pos"]],
+                          "salt": int(hashlib.md5(cid.encode()).hexdigest()[:7], 16),
+                          "exclusion_chunks": (max(sx, sz) // 2 + 15) // 16 + 3}}
+    log.append(f"  {len(custom)} công trình schematic: " + ", ".join(f"{k}@{v['pos']}" for k, v in custom.items()))
 
     # Old repo overrides of shared tags that every user now bypasses.
     for tag in stale_tags:

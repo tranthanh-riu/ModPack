@@ -1,0 +1,9 @@
+{
+  "type": "eldenring_core:landmark",
+  "landmark": "floating_island",
+  "biomes": "#eldenring_core:region/haligtree",
+  "step": "surface_structures",
+  "spawn_overrides": {},
+  "terrain_adaptation": "none",
+  "lift": 90
+}

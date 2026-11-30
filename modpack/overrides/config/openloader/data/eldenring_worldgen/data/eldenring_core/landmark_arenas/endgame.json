@@ -1,0 +1,8 @@
+{
+  "boss": "eldenring_core:radagon",
+  "x": 0,
+  "z": -3210,
+  "floor": "minecraft:end_stone_bricks",
+  "trim": "minecraft:obsidian",
+  "landmark": "eldenring_core:landmark/end_hub"
+}

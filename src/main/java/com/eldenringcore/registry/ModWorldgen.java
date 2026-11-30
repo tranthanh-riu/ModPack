@@ -2,6 +2,8 @@ package com.eldenringcore.registry;
 
 import com.eldenringcore.EldenRingCore;
 import com.eldenringcore.worldgen.FixedStructurePlacement;
+import com.eldenringcore.worldgen.LandmarkStructure;
+import com.eldenringcore.worldgen.LandmarkTilePiece;
 import com.eldenringcore.worldgen.LandsBetweenBiomeSource;
 import com.eldenringcore.worldgen.TerrainPadDensity;
 import net.minecraft.world.level.levelgen.DensityFunction;
@@ -11,6 +13,8 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.biome.BiomeSource;
+import net.minecraft.world.level.levelgen.structure.StructureType;
+import net.minecraft.world.level.levelgen.structure.pieces.StructurePieceType;
 import net.minecraft.world.level.levelgen.structure.placement.StructurePlacementType;
 import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.RegistryObject;
@@ -43,4 +47,17 @@ public class ModWorldgen {
     /** "eldenring_core:fixed" - one structure per listed position, Lands Between only. */
     public static final RegistryObject<StructurePlacementType<FixedStructurePlacement>> FIXED_PLACEMENT =
             STRUCTURE_PLACEMENTS.register("fixed", () -> () -> FixedStructurePlacement.CODEC);
+
+    public static final DeferredRegister<StructureType<?>> STRUCTURE_TYPES =
+            DeferredRegister.create(Registries.STRUCTURE_TYPE, EldenRingCore.MOD_ID);
+
+    public static final DeferredRegister<StructurePieceType> STRUCTURE_PIECES =
+            DeferredRegister.create(Registries.STRUCTURE_PIECE, EldenRingCore.MOD_ID);
+
+    /** "eldenring_core:landmark" - schematic landmark cut into chunk tiles (scripts/landmark_tiles.py). */
+    public static final RegistryObject<StructureType<LandmarkStructure>> LANDMARK_STRUCTURE =
+            STRUCTURE_TYPES.register("landmark", () -> () -> LandmarkStructure.CODEC);
+
+    public static final RegistryObject<StructurePieceType> LANDMARK_PIECE =
+            STRUCTURE_PIECES.register("landmark_tile", () -> LandmarkTilePiece::new);
 }

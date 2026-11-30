@@ -8,7 +8,7 @@
   },
   "downfall": 0.9,
   "effects": {
-    "fog_color": 11121343,
+    "fog_color": 13226717,
     "foliage_color": 10387789,
     "grass_color": 6979667,
     "grass_color_modifier": "swamp",
@@ -31,7 +31,7 @@
       "options": {
         "type": "minecraft:snowflake"
       },
-      "probability": 0.02
+      "probability": 0.045
     }
   },
   "features": [
@@ -40,10 +40,12 @@
     ],
     [
       "minecraft:lake_lava_underground",
-      "minecraft:lake_lava_surface"
+      "minecraft:lake_lava_surface",
+      "eldenring_core:giants_frozen_pond"
     ],
     [
-      "minecraft:amethyst_geode"
+      "minecraft:amethyst_geode",
+      "eldenring_core:giants_remains"
     ],
     [
       "minecraft:fossil_upper",
@@ -101,7 +103,8 @@
       "minecraft:red_mushroom_normal",
       "minecraft:patch_sugar_cane_swamp",
       "minecraft:patch_pumpkin",
-      "minecraft:seagrass_swamp"
+      "minecraft:seagrass_swamp",
+      "eldenring_core:giants_ice_spike"
     ],
     [
       "minecraft:freeze_top_layer"

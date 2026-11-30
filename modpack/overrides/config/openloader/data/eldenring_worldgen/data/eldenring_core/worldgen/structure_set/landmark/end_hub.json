@@ -1,0 +1,19 @@
+{
+  "structures": [
+    {
+      "structure": "eldenring_core:landmark/end_hub",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "eldenring_core:fixed",
+    "positions": [
+      [
+        0,
+        -3250
+      ]
+    ],
+    "salt": 226204679,
+    "exclusion_chunks": 11
+  }
+}

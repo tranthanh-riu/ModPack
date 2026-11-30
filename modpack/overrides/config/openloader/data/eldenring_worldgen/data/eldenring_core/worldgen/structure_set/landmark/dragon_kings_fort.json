@@ -1,0 +1,19 @@
+{
+  "structures": [
+    {
+      "structure": "eldenring_core:landmark/dragon_kings_fort",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "eldenring_core:fixed",
+    "positions": [
+      [
+        1150,
+        950
+      ]
+    ],
+    "salt": 245490113,
+    "exclusion_chunks": 16
+  }
+}

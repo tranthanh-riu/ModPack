@@ -21,10 +21,13 @@ import net.minecraftforge.fml.common.Mod;
  * Atmosphere fog in the Lands Between (client only):
  * - Liurnia: always night (sky/light, see ClientLevelNightMixin) with pale blue mist, about 48 blocks of view.
  * - Deep caves (below Y=32, no sky light): dark fog, about 40 blocks of view.
+ * - Mountaintops of the Giants above Y=110: white blizzard, about 56 blocks of view.
  * The fog eases in and out so crossing a border does not pop.
  */
 @Mod.EventBusSubscriber(modid = EldenRingCore.MOD_ID, bus = Mod.EventBusSubscriber.Bus.FORGE, value = Dist.CLIENT)
 public final class EnvironmentFog {
+    private static final TagKey<Biome> GIANTS =
+            TagKey.create(Registries.BIOME, new ResourceLocation(EldenRingCore.MOD_ID, "region_surface/giants"));
     private static final TagKey<Biome> LIURNIA =
             TagKey.create(Registries.BIOME, new ResourceLocation(EldenRingCore.MOD_ID, "region_surface/liurnia"));
 
@@ -32,6 +35,7 @@ public final class EnvironmentFog {
     /** 0..1 how far the client sky of Liurnia is pulled towards midnight. */
     public static float liurniaNight;
     private static float dark;  // 0..1 deep cave darkness
+    private static float blizzard;  // 0..1 Mountaintops snowstorm
     private static long lastTick = -1;
 
     private EnvironmentFog() {
@@ -49,6 +53,8 @@ public final class EnvironmentFog {
         boolean wantDark = lb && pos.getY() < 32 && mc.level.getBrightness(LightLayer.SKY, pos) == 0;
         mist = Mth.clamp(mist + (wantMist ? 0.01f : -0.02f), 0.0f, 1.0f);
         dark = Mth.clamp(dark + (wantDark ? 0.02f : -0.04f), 0.0f, 1.0f);
+        boolean wantBlizzard = lb && pos.getY() > 110 && mc.level.getBiome(pos).is(GIANTS);
+        blizzard = Mth.clamp(blizzard + (wantBlizzard ? 0.01f : -0.02f), 0.0f, 1.0f);
         liurniaNight = Mth.clamp(liurniaNight + (wantMist ? 0.01f : -0.01f), 0.0f, 1.0f);
     }
 
@@ -67,11 +73,11 @@ public final class EnvironmentFog {
             return;
         }
         update(event.getCamera().getEntity());
-        float strength = Math.max(mist, dark);
+        float strength = Math.max(Math.max(mist, dark), blizzard);
         if (strength <= 0.0f) {
             return;
         }
-        float targetFar = dark >= mist ? 40.0f : 48.0f;
+        float targetFar = blizzard >= Math.max(mist, dark) ? 56.0f : dark >= mist ? 40.0f : 48.0f;
         float far = Mth.lerp(strength, event.getFarPlaneDistance(), Math.min(event.getFarPlaneDistance(), targetFar));
         event.setFarPlaneDistance(far);
         event.setNearPlaneDistance(Math.min(event.getNearPlaneDistance(), far * 0.1f));
@@ -85,6 +91,11 @@ public final class EnvironmentFog {
             event.setRed(event.getRed() * k);
             event.setGreen(event.getGreen() * k);
             event.setBlue(event.getBlue() * k);
+        }
+        if (blizzard > 0.0f) {
+            event.setRed(Mth.lerp(blizzard * 0.7f, event.getRed(), 0.82f));
+            event.setGreen(Mth.lerp(blizzard * 0.7f, event.getGreen(), 0.85f));
+            event.setBlue(Mth.lerp(blizzard * 0.7f, event.getBlue(), 0.90f));
         }
         if (mist > 0.0f) {
             event.setRed(Mth.lerp(mist * 0.6f, event.getRed(), 0.55f));

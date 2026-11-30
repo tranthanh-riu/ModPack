@@ -1,0 +1,8 @@
+{
+  "boss": "eldenring_core:godrick",
+  "x": -500,
+  "z": 1524,
+  "floor": "minecraft:mossy_stone_bricks",
+  "trim": "minecraft:stone_brick_wall",
+  "landmark": "eldenring_core:landmark/mega_castle"
+}

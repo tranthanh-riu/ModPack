@@ -1,0 +1,19 @@
+{
+  "structures": [
+    {
+      "structure": "eldenring_core:landmark/volcano_manor",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "eldenring_core:fixed",
+    "positions": [
+      [
+        -1300,
+        -1600
+      ]
+    ],
+    "salt": 224185580,
+    "exclusion_chunks": 7
+  }
+}

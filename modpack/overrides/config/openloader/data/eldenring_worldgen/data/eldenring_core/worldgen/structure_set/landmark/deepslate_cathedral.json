@@ -1,0 +1,19 @@
+{
+  "structures": [
+    {
+      "structure": "eldenring_core:landmark/deepslate_cathedral",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "eldenring_core:fixed",
+    "positions": [
+      [
+        -634,
+        -160
+      ]
+    ],
+    "salt": 112201701,
+    "exclusion_chunks": 6
+  }
+}

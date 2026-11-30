@@ -12,3 +12,7 @@ libs_dev/
 .vscode/
 *.log
 modpack/dist/
+
+# VS Code Java (Eclipse JDT) build output, Python cache
+bin/
+__pycache__/

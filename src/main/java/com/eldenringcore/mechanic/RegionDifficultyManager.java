@@ -96,9 +96,9 @@ public class RegionDifficultyManager {
         // Region 3 — Caelid
         register(CAELID,
                 "eldenring_core:caelid",
-                "terralith:scarlet_mountains",
-                "terralith:red_oasis",
-                "terralith:painted_mountains",
+                "biomesoplenty:wasteland",
+                "biomesoplenty:dead_forest",
+                "biomesoplenty:wasteland_steppe",
                 "terralith:cave/fungal_caves");
 
         // Region 4 — Altus Plateau / Leyndell
@@ -130,7 +130,7 @@ public class RegionDifficultyManager {
                 "eldenring_core:haligtree",
                 "terralith:sakura_grove",
                 "regions_unexplored:magnolia_woodland",
-                "biomesoplenty:snowblossom_grove",
+                "terralith:lavender_forest",
                 "regions_unexplored:prismachasm");
     }
 

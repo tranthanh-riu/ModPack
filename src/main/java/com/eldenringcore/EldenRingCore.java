@@ -46,6 +46,8 @@ public class EldenRingCore {
         ModWorldgen.BIOME_SOURCES.register(modEventBus);
         ModWorldgen.STRUCTURE_PLACEMENTS.register(modEventBus);
         ModWorldgen.DENSITY_FUNCTION_TYPES.register(modEventBus);
+        ModWorldgen.STRUCTURE_TYPES.register(modEventBus);
+        ModWorldgen.STRUCTURE_PIECES.register(modEventBus);
         ModAttributes.ATTRIBUTES.register(modEventBus);
         modEventBus.addListener(ModAttributes::addToPlayer);
 

@@ -1,0 +1,19 @@
+{
+  "structures": [
+    {
+      "structure": "eldenring_core:landmark/haligtree_sacred",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "eldenring_core:fixed",
+    "positions": [
+      [
+        0,
+        -2450
+      ]
+    ],
+    "salt": 68576265,
+    "exclusion_chunks": 8
+  }
+}

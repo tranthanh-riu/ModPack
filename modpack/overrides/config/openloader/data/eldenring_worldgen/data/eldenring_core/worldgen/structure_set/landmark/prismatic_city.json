@@ -1,0 +1,19 @@
+{
+  "structures": [
+    {
+      "structure": "eldenring_core:landmark/prismatic_city",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "eldenring_core:fixed",
+    "positions": [
+      [
+        100,
+        -1150
+      ]
+    ],
+    "salt": 259077185,
+    "exclusion_chunks": 15
+  }
+}
