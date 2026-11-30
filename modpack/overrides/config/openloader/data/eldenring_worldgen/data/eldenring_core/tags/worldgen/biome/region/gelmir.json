@@ -2,8 +2,8 @@
   "replace": true,
   "values": [
     "terralith:volcanic_crater",
-    "terralith:volcanic_peaks",
-    "terralith:basalt_cliffs",
-    "terralith:cave/mantle_caves"
+    "biomesoplenty:volcano",
+    "biomesoplenty:volcanic_plains",
+    "regions_unexplored:scorching_caves"
   ]
 }

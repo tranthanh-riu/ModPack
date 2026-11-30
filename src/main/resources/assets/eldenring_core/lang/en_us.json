@@ -106,5 +106,11 @@
   "eldenring_core.controls.all_keys": "All keys…",
   "eldenring_core.controls.hint": "Click a key box, then press the new key or mouse button",
   "eldenring_core.controls.hint_waiting": "Press a key · Esc: cancel · Backspace: unbind",
-  "eldenring_core.controls.conflict": "Same key as:"
+  "eldenring_core.controls.conflict": "Same key as:",
+  "eldenring_core.hazard.heat": "Heat",
+  "eldenring_core.hazard.cold": "Cold",
+  "eldenring_core.hazard.rot": "Scarlet Rot",
+  "attribute.name.eldenring_core.hazard_heat": "Heat",
+  "attribute.name.eldenring_core.hazard_cold": "Cold",
+  "attribute.name.eldenring_core.hazard_rot": "Scarlet Rot build-up"
 }

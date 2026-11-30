@@ -82,7 +82,8 @@ public class RegionDifficultyManager {
                 "terralith:highlands",
                 "terralith:forested_highlands",
                 "terralith:blooming_plateau",
-                "terralith:white_cliffs");
+                "terralith:white_cliffs",
+                "terralith:cave/deep_caves");
 
         // Region 2 — Liurnia of the Lakes
         register(LIURNIA,
@@ -96,15 +97,15 @@ public class RegionDifficultyManager {
         register(CAELID,
                 "eldenring_core:caelid",
                 "terralith:scarlet_mountains",
-                "terralith:ashen_savanna",
                 "terralith:red_oasis",
+                "terralith:painted_mountains",
                 "terralith:cave/fungal_caves");
 
         // Region 4 — Altus Plateau / Leyndell
         register(ALTUS,
                 "eldenring_core:altus_plateau",
+                "regions_unexplored:golden_boreal_taiga",
                 "terralith:yellowstone",
-                "terralith:birch_taiga",
                 "terralith:haze_mountain",
                 "terralith:cave/underground_jungle");
 
@@ -112,15 +113,15 @@ public class RegionDifficultyManager {
         register(MT_GELMIR,
                 "eldenring_core:mt_gelmir",
                 "terralith:volcanic_crater",
-                "terralith:volcanic_peaks",
-                "terralith:basalt_cliffs",
-                "terralith:cave/mantle_caves");
+                "biomesoplenty:volcano",
+                "biomesoplenty:volcanic_plains",
+                "regions_unexplored:scorching_caves");
 
         // Region 6 — Mountaintops of the Giants
         register(MOUNTAINTOPS,
                 "eldenring_core:mountaintops",
-                "terralith:wintry_lowlands",
                 "terralith:frozen_cliffs",
+                "regions_unexplored:icy_heights",
                 "terralith:ice_marsh",
                 "terralith:cave/frostfire_caves");
 
@@ -128,8 +129,9 @@ public class RegionDifficultyManager {
         register(HALIGTREE,
                 "eldenring_core:haligtree",
                 "terralith:sakura_grove",
-                "terralith:amethyst_rainforest",
-                "terralith:snowy_cherry_grove");
+                "regions_unexplored:magnolia_woodland",
+                "biomesoplenty:snowblossom_grove",
+                "regions_unexplored:prismachasm");
     }
 
     private static void register(RegionProfile profile, String... biomeIds) {

@@ -2,7 +2,7 @@
   "replace": true,
   "values": [
     "terralith:sakura_grove",
-    "terralith:amethyst_rainforest",
-    "terralith:snowy_cherry_grove"
+    "regions_unexplored:magnolia_woodland",
+    "biomesoplenty:snowblossom_grove"
   ]
 }

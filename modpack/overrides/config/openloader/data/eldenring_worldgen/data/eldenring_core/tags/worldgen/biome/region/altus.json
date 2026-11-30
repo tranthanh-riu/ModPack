@@ -1,8 +1,8 @@
 {
   "replace": true,
   "values": [
+    "regions_unexplored:golden_boreal_taiga",
     "terralith:yellowstone",
-    "terralith:birch_taiga",
     "terralith:haze_mountain",
     "terralith:cave/underground_jungle"
   ]

@@ -1,6 +1,6 @@
 {
     "name": "Elden Ring Core",
-    "version": "0.1.0",
+    "version": "0.2.0",
     "minecraft": "1.20.1",
     "forge": "47.4.4",
     "mods": [
@@ -666,6 +666,58 @@
             "size": 101393,
             "client": "required",
             "server": "unsupported"
+        },
+        {
+            "slug": "terrablender",
+            "project_id": "kkmrDlKT",
+            "version": "3.0.1.11",
+            "version_id": "IfcgopfA",
+            "file": "TerraBlender-forge-1.20.1-3.0.1.11.jar",
+            "url": "https://cdn.modrinth.com/data/kkmrDlKT/versions/IfcgopfA/TerraBlender-forge-1.20.1-3.0.1.11.jar",
+            "sha1": "ee0e4263fe48320ee6a79939be7299497f695744",
+            "sha512": "a784082052e229167f52f01a4ec5d0a7d94a27f2832f5df6918a99f5b680818c8d7c0116fd4897cdff044e9d2bc3129a13ba1454d1cd3ec9d851260d8c2c97fc",
+            "size": 107575,
+            "client": "required",
+            "server": "required"
+        },
+        {
+            "slug": "glitchcore",
+            "project_id": "s3dmwKy5",
+            "version": "0.0.1.1",
+            "version_id": "pYPZ5MNI",
+            "file": "GlitchCore-forge-1.20.1-0.0.1.1.jar",
+            "url": "https://cdn.modrinth.com/data/s3dmwKy5/versions/pYPZ5MNI/GlitchCore-forge-1.20.1-0.0.1.1.jar",
+            "sha1": "bba0b08fe76b28b35243fee53f99d54a18153b53",
+            "sha512": "f4d9ec11b9604f59552cbecf4099600e7adef993cff37af0badac29505bd47aa9615acd140ee808b51754b048c2d61e2f942f656ff391df1e080cbffdfec5112",
+            "size": 87551,
+            "client": "required",
+            "server": "required"
+        },
+        {
+            "slug": "biomes-o-plenty",
+            "project_id": "HXF82T3G",
+            "version": "19.0.0.96",
+            "version_id": "jxUqRzSD",
+            "file": "BiomesOPlenty-forge-1.20.1-19.0.0.96.jar",
+            "url": "https://cdn.modrinth.com/data/HXF82T3G/versions/jxUqRzSD/BiomesOPlenty-forge-1.20.1-19.0.0.96.jar",
+            "sha1": "f6ffd20b9825c4a69d93af7caed701a60bf804b5",
+            "sha512": "d23b4526f80ed88b9253b4cb28f9f2675744dcabfee9e19f3e33f5870b84b7fa1e3104ff1201d0b4408d6a8354195cbedee1ed42100c9778e1ffd32ddab5e55e",
+            "size": 22381010,
+            "client": "required",
+            "server": "required"
+        },
+        {
+            "slug": "regions-unexplored",
+            "project_id": "Tkikq67H",
+            "version": "F-0.5.6+1.20.1",
+            "version_id": "XTrgsfIB",
+            "file": "RegionsUnexploredForge-0.5.6+1.20.1.jar",
+            "url": "https://cdn.modrinth.com/data/Tkikq67H/versions/XTrgsfIB/RegionsUnexploredForge-0.5.6%2B1.20.1.jar",
+            "sha1": "990b4b9492a8fd7cd150598e3e02a466efa913fb",
+            "sha512": "49a271bcea07975736dc40eb33af75ee0e36b7262d51be0f19a4b8aae5a2421532664a18111c309d5b8b897fe38f5ffd84bff19d8e654cf7b9b4b0bd20a07443",
+            "size": 5726781,
+            "client": "required",
+            "server": "required"
         }
     ],
     "resourcepacks": [

@@ -106,5 +106,11 @@
   "eldenring_core.controls.all_keys": "Tất cả phím…",
   "eldenring_core.controls.hint": "Bấm vào ô phím rồi nhấn phím hoặc nút chuột mới",
   "eldenring_core.controls.hint_waiting": "Nhấn phím mới · Esc: hủy · Backspace: bỏ gán",
-  "eldenring_core.controls.conflict": "Trùng phím với:"
+  "eldenring_core.controls.conflict": "Trùng phím với:",
+  "eldenring_core.hazard.heat": "Nóng",
+  "eldenring_core.hazard.cold": "Lạnh",
+  "eldenring_core.hazard.rot": "Thối đỏ",
+  "attribute.name.eldenring_core.hazard_heat": "Độ nóng",
+  "attribute.name.eldenring_core.hazard_cold": "Độ lạnh",
+  "attribute.name.eldenring_core.hazard_rot": "Tích tụ Thối đỏ"
 }

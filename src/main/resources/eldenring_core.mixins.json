@@ -10,7 +10,10 @@
     "ChunkMapSeedMixin",
     "StructurePlacementExclusionMixin"
   ],
-  "client": [],
+  "client": [
+    "client.ClientLevelNightMixin",
+    "client.LevelRendererNightMixin"
+  ],
   "injectors": {
     "defaultRequire": 1
   }

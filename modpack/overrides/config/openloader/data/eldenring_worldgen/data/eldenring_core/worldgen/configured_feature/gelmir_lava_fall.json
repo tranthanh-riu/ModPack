@@ -1,0 +1,32 @@
+{
+  "type": "minecraft:spring_feature",
+  "config": {
+    "state": {
+      "Name": "minecraft:lava",
+      "Properties": {
+        "level": "0"
+      }
+    },
+    "requires_block_below": true,
+    "rock_count": 4,
+    "hole_count": 1,
+    "valid_blocks": [
+      "minecraft:stone",
+      "minecraft:basalt",
+      "minecraft:smooth_basalt",
+      "minecraft:blackstone",
+      "minecraft:deepslate",
+      "minecraft:tuff",
+      "minecraft:andesite",
+      "minecraft:granite",
+      "minecraft:diorite",
+      "minecraft:magma_block",
+      "minecraft:calcite",
+      "minecraft:netherrack",
+      "minecraft:cobblestone",
+      "minecraft:gravel",
+      "minecraft:coarse_dirt",
+      "minecraft:dirt"
+    ]
+  }
+}

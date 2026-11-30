@@ -5,7 +5,9 @@ import com.eldenringcore.combat.ExternalWeaponFilter;
 import com.eldenringcore.combat.StatusBuildupManager;
 import com.eldenringcore.config.EldenRingConfig;
 import com.eldenringcore.mechanic.EldenStoryCommand;
+import com.eldenringcore.mechanic.EnvironmentHazardManager;
 import com.eldenringcore.mechanic.RegionDifficultyManager;
+import com.eldenringcore.registry.ModAttributes;
 import com.eldenringcore.registry.ModBlockEntities;
 import com.eldenringcore.registry.ModBlocks;
 import com.eldenringcore.registry.ModCreativeTabs;
@@ -44,12 +46,15 @@ public class EldenRingCore {
         ModWorldgen.BIOME_SOURCES.register(modEventBus);
         ModWorldgen.STRUCTURE_PLACEMENTS.register(modEventBus);
         ModWorldgen.DENSITY_FUNCTION_TYPES.register(modEventBus);
+        ModAttributes.ATTRIBUTES.register(modEventBus);
+        modEventBus.addListener(ModAttributes::addToPlayer);
 
         modEventBus.addListener(this::registerAttributes);
         modEventBus.addListener(EventPriority.LOWEST, ExternalWeaponFilter::onBuildCreativeTabContents);
 
         MinecraftForge.EVENT_BUS.register(new StatusBuildupManager());
         MinecraftForge.EVENT_BUS.register(new RegionDifficultyManager());
+        MinecraftForge.EVENT_BUS.register(new EnvironmentHazardManager());
         MinecraftForge.EVENT_BUS.addListener((RegisterCommandsEvent event) -> EldenStoryCommand.register(event.getDispatcher()));
         MinecraftForge.EVENT_BUS.addListener((LivingDropsEvent event) -> ExternalWeaponFilter.onLivingDrops(event));
 

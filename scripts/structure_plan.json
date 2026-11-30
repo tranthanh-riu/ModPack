@@ -16,7 +16,7 @@
         "terralith:blooming_plateau",
         "terralith:white_cliffs"
       ],
-      "cave": "terralith:cave/crystal_caves",
+      "cave": "terralith:cave/deep_caves",
       "pad_y": 78
     },
     "liurnia": {
@@ -48,8 +48,8 @@
       ],
       "biomes": [
         "terralith:scarlet_mountains",
-        "terralith:ashen_savanna",
-        "terralith:red_oasis"
+        "terralith:red_oasis",
+        "terralith:painted_mountains"
       ],
       "cave": "terralith:cave/fungal_caves",
       "pad_y": 76
@@ -64,8 +64,8 @@
         800
       ],
       "biomes": [
+        "regions_unexplored:golden_boreal_taiga",
         "terralith:yellowstone",
-        "terralith:birch_taiga",
         "terralith:haze_mountain"
       ],
       "cave": "terralith:cave/underground_jungle",
@@ -82,10 +82,10 @@
       ],
       "biomes": [
         "terralith:volcanic_crater",
-        "terralith:volcanic_peaks",
-        "terralith:basalt_cliffs"
+        "biomesoplenty:volcano",
+        "biomesoplenty:volcanic_plains"
       ],
-      "cave": "terralith:cave/mantle_caves",
+      "cave": "regions_unexplored:scorching_caves",
       "pad_y": 110
     },
     "giants": {
@@ -98,8 +98,8 @@
         820
       ],
       "biomes": [
-        "terralith:wintry_lowlands",
         "terralith:frozen_cliffs",
+        "regions_unexplored:icy_heights",
         "terralith:ice_marsh"
       ],
       "cave": "terralith:cave/frostfire_caves",
@@ -116,10 +116,10 @@
       ],
       "biomes": [
         "terralith:sakura_grove",
-        "terralith:amethyst_rainforest",
-        "terralith:snowy_cherry_grove"
+        "regions_unexplored:magnolia_woodland",
+        "biomesoplenty:snowblossom_grove"
       ],
-      "cave": "terralith:cave/underground_jungle",
+      "cave": "regions_unexplored:prismachasm",
       "pad_y": 92
     },
     "ocean": {
@@ -261,7 +261,8 @@
         -496
       ],
       "terrain": "surface",
-      "pad_radius": 30
+      "pad_radius": 30,
+      "biome": "terralith:moonlight_grove"
     },
     {
       "id": "dungeons_arise:monastery",
@@ -559,13 +560,13 @@
     },
     {
       "id": "valhelsia_structures:spawner_room",
-      "region": "gelmir",
+      "region": "altus",
       "kind": "dungeon",
+      "terrain": "underground",
       "pos": [
-        -1136,
-        -1880
-      ],
-      "terrain": "underground"
+        -610,
+        -1598
+      ]
     },
     {
       "id": "cataclysm:frosted_prison",
@@ -577,7 +578,8 @@
         -1450
       ],
       "terrain": "surface",
-      "pad_radius": 117
+      "pad_radius": 117,
+      "biome": "terralith:frozen_cliffs"
     },
     {
       "id": "mowziesmobs:frostmaw_spawn",
@@ -612,7 +614,8 @@
         994,
         -1866
       ],
-      "terrain": "sky"
+      "terrain": "sky",
+      "biome": "terralith:frozen_cliffs"
     },
     {
       "id": "cataclysm:abandoned_spire",
@@ -775,7 +778,8 @@
         -2198
       ],
       "terrain": "surface",
-      "pad_radius": 98
+      "pad_radius": 98,
+      "biome": "terralith:sakura_grove"
     },
     {
       "id": "minecraft:mansion",
@@ -835,7 +839,7 @@
       "haligtree"
     ],
     "bettermineshafts:mineshaft_dripstone": [
-      "gelmir"
+      "altus"
     ],
     "betterwitchhuts:witch_hut": [
       "liurnia"
@@ -953,8 +957,7 @@
       "caelid"
     ],
     "explorify:guide_post_warm": [
-      "caelid",
-      "gelmir"
+      "caelid"
     ],
     "explorify:guide_post_cold": [
       "giants"
@@ -1091,8 +1094,7 @@
       "caelid"
     ],
     "structory_towers:ancient_temple": [
-      "caelid",
-      "gelmir"
+      "caelid"
     ],
     "structory_towers:engineer_tower": [
       "altus"
@@ -1126,8 +1128,7 @@
       "altus"
     ],
     "terralith:rubble_mountain": [
-      "altus",
-      "gelmir"
+      "altus"
     ],
     "terralith:rubble_mesa": [
       "caelid"
@@ -1227,6 +1228,288 @@
       "start_height": {
         "absolute": -30
       }
+    }
+  },
+  "_readme_biome_effects": "biome_effects: ghi đè màu trời/sương/nước/cỏ/lá và hạt bay của biome Terralith (chỉ ảnh hưởng hiển thị).",
+  "biome_effects": {
+    "terralith:scarlet_mountains": {
+      "sky_color": 8005142,
+      "fog_color": 9057310,
+      "water_color": 8002068,
+      "water_fog_color": 4853258,
+      "grass_color": 10631716,
+      "foliage_color": 11878442,
+      "particle": {
+        "options": {
+          "type": "minecraft:crimson_spore"
+        },
+        "probability": 0.012
+      }
+    },
+    "terralith:red_oasis": {
+      "sky_color": 8005142,
+      "fog_color": 9057310,
+      "water_color": 8002068,
+      "water_fog_color": 4853258,
+      "grass_color": 10631716,
+      "foliage_color": 11878442,
+      "particle": {
+        "options": {
+          "type": "minecraft:crimson_spore"
+        },
+        "probability": 0.012
+      }
+    },
+    "terralith:painted_mountains": {
+      "sky_color": 8005142,
+      "fog_color": 9057310,
+      "water_color": 8002068,
+      "water_fog_color": 4853258,
+      "grass_color": 10631716,
+      "foliage_color": 11878442,
+      "particle": {
+        "options": {
+          "type": "minecraft:crimson_spore"
+        },
+        "probability": 0.012
+      }
+    },
+    "terralith:volcanic_crater": {
+      "sky_color": 2827555,
+      "fog_color": 4009769,
+      "water_color": 3877408,
+      "water_fog_color": 1970700,
+      "grass_color": 4864558,
+      "foliage_color": 4075044,
+      "particle": {
+        "options": {
+          "type": "minecraft:white_ash"
+        },
+        "probability": 0.06
+      }
+    },
+    "biomesoplenty:volcano": {
+      "sky_color": 2827555,
+      "fog_color": 4009769,
+      "water_color": 3877408,
+      "water_fog_color": 1970700,
+      "grass_color": 4864558,
+      "foliage_color": 4075044,
+      "particle": {
+        "options": {
+          "type": "minecraft:white_ash"
+        },
+        "probability": 0.06
+      }
+    },
+    "biomesoplenty:volcanic_plains": {
+      "sky_color": 2827555,
+      "fog_color": 4009769,
+      "water_color": 3877408,
+      "water_fog_color": 1970700,
+      "grass_color": 4864558,
+      "foliage_color": 4075044,
+      "particle": {
+        "options": {
+          "type": "minecraft:white_ash"
+        },
+        "probability": 0.06
+      }
+    },
+    "terralith:moonlight_valley": {
+      "sky_color": 1911381,
+      "fog_color": 4874127,
+      "water_color": 3824282,
+      "water_fog_color": 1846350
+    },
+    "terralith:orchid_swamp": {
+      "sky_color": 1911381,
+      "fog_color": 4874127,
+      "water_color": 3824282,
+      "water_fog_color": 1846350
+    },
+    "terralith:moonlight_grove": {
+      "sky_color": 1911381,
+      "fog_color": 4874127,
+      "water_color": 3824282,
+      "water_fog_color": 1846350
+    },
+    "regions_unexplored:golden_boreal_taiga": {
+      "sky_color": 14264660,
+      "fog_color": 15251554,
+      "grass_color": 13214266,
+      "foliage_color": 14260779
+    },
+    "terralith:yellowstone": {
+      "sky_color": 14264660,
+      "fog_color": 15251554,
+      "grass_color": 13214266,
+      "foliage_color": 14260779
+    },
+    "terralith:haze_mountain": {
+      "sky_color": 14264660,
+      "fog_color": 15251554,
+      "grass_color": 13214266,
+      "foliage_color": 14260779
+    },
+    "terralith:frozen_cliffs": {
+      "sky_color": 3817290,
+      "fog_color": 11121343,
+      "particle": {
+        "options": {
+          "type": "minecraft:snowflake"
+        },
+        "probability": 0.02
+      }
+    },
+    "regions_unexplored:icy_heights": {
+      "sky_color": 3817290,
+      "fog_color": 11121343,
+      "particle": {
+        "options": {
+          "type": "minecraft:snowflake"
+        },
+        "probability": 0.02
+      }
+    },
+    "terralith:ice_marsh": {
+      "sky_color": 3817290,
+      "fog_color": 11121343,
+      "particle": {
+        "options": {
+          "type": "minecraft:snowflake"
+        },
+        "probability": 0.02
+      }
+    }
+  },
+  "_readme_features": "features + biome_features_add: feature riêng thêm vào biome (bước 1 = hồ, bước 8 = mạch nước/dung nham chảy).",
+  "features": {
+    "eldenring_core:gelmir_lava_fall": {
+      "configured": {
+        "type": "minecraft:spring_feature",
+        "config": {
+          "state": {
+            "Name": "minecraft:lava",
+            "Properties": {
+              "level": "0"
+            }
+          },
+          "requires_block_below": true,
+          "rock_count": 4,
+          "hole_count": 1,
+          "valid_blocks": [
+            "minecraft:stone",
+            "minecraft:basalt",
+            "minecraft:smooth_basalt",
+            "minecraft:blackstone",
+            "minecraft:deepslate",
+            "minecraft:tuff",
+            "minecraft:andesite",
+            "minecraft:granite",
+            "minecraft:diorite",
+            "minecraft:magma_block",
+            "minecraft:calcite",
+            "minecraft:netherrack",
+            "minecraft:cobblestone",
+            "minecraft:gravel",
+            "minecraft:coarse_dirt",
+            "minecraft:dirt"
+          ]
+        }
+      },
+      "placed": {
+        "placement": [
+          {
+            "type": "minecraft:count",
+            "count": 48
+          },
+          {
+            "type": "minecraft:in_square"
+          },
+          {
+            "type": "minecraft:height_range",
+            "height": {
+              "type": "minecraft:uniform",
+              "min_inclusive": {
+                "absolute": 70
+              },
+              "max_inclusive": {
+                "absolute": 280
+              }
+            }
+          },
+          {
+            "type": "minecraft:biome"
+          }
+        ]
+      }
+    },
+    "eldenring_core:gelmir_lava_lake": {
+      "configured": {
+        "type": "minecraft:lake",
+        "config": {
+          "fluid": {
+            "type": "minecraft:simple_state_provider",
+            "state": {
+              "Name": "minecraft:lava",
+              "Properties": {
+                "level": "0"
+              }
+            }
+          },
+          "barrier": {
+            "type": "minecraft:simple_state_provider",
+            "state": {
+              "Name": "minecraft:blackstone"
+            }
+          }
+        }
+      },
+      "placed": {
+        "placement": [
+          {
+            "type": "minecraft:rarity_filter",
+            "chance": 5
+          },
+          {
+            "type": "minecraft:in_square"
+          },
+          {
+            "type": "minecraft:heightmap",
+            "heightmap": "WORLD_SURFACE_WG"
+          },
+          {
+            "type": "minecraft:biome"
+          }
+        ]
+      }
+    }
+  },
+  "biome_features_add": {
+    "terralith:volcanic_crater": {
+      "1": [
+        "eldenring_core:gelmir_lava_lake"
+      ],
+      "8": [
+        "eldenring_core:gelmir_lava_fall"
+      ]
+    },
+    "biomesoplenty:volcano": {
+      "1": [
+        "eldenring_core:gelmir_lava_lake"
+      ],
+      "8": [
+        "eldenring_core:gelmir_lava_fall"
+      ]
+    },
+    "biomesoplenty:volcanic_plains": {
+      "1": [
+        "eldenring_core:gelmir_lava_lake"
+      ],
+      "8": [
+        "eldenring_core:gelmir_lava_fall"
+      ]
     }
   }
 }

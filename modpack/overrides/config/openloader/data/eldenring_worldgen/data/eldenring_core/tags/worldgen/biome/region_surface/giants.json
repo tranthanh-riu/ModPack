@@ -1,8 +1,8 @@
 {
   "replace": true,
   "values": [
-    "terralith:wintry_lowlands",
     "terralith:frozen_cliffs",
+    "regions_unexplored:icy_heights",
     "terralith:ice_marsh"
   ]
 }

@@ -155,6 +155,9 @@ def load_jars():
         for n in z.namelist():
             if n == "data/minecraft/worldgen/noise_settings/overworld.json":
                 TERRALITH_NOISE = sj(z.read(n))
+            bm = re.match(r"data/([^/]+)/worldgen/biome/(.+)\.json$", n)
+            if bm:
+                MOD_BIOMES[f"{bm.group(1)}:{bm.group(2)}"] = sj(z.read(n))
             mm = re.match(r"data/([^/]+)/worldgen/(structure|structure_set)/(.+)\.json$", n)
             if mm:
                 d = sj(z.read(n))
@@ -164,6 +167,7 @@ def load_jars():
 
 
 TERRALITH_NOISE = None
+MOD_BIOMES = {}  # every biome JSON found in the pinned jars
 
 
 def data_path(kind, rid):
@@ -229,8 +233,10 @@ def main():
         terrain = u.get("terrain", "surface")
         if terrain not in ("surface", "underground") or "pad_y" not in regions.get(u["region"], {}):
             continue
-        pad = {"x": u["pos"][0], "z": u["pos"][1], "y": regions[u["region"]]["pad_y"],
-               "radius": u.get("pad_radius", 48 if terrain == "surface" else 24), "blend": 48}
+        # "y" is only the lowest allowed level (sea level 63 + 3): the pad takes the terrain's own
+        # height at the landmark in game, so it never becomes a mesa or a pit.
+        pad = {"x": u["pos"][0], "z": u["pos"][1], "y": 66,
+               "radius": u.get("pad_radius", 48 if terrain == "surface" else 24)}
         if terrain == "underground":
             pad["depth"] = 24
         pads.append(pad)
@@ -240,12 +246,59 @@ def main():
                                "base": TERRALITH_NOISE["noise_router"]["final_density"], "pads": pads}
     # Aquifers and surface rules read the preliminary surface from initial_density_without_jaggedness
     # (threshold ~0.39). Pad it too, or the aquifer still sees the old mountain/sea floor and floods
-    # the flattened ground with water. +5 puts the 0.39 crossing at the pad height.
+    # the flattened ground with water. lift 5 puts the 0.39 crossing at the pad level.
     router["initial_density_without_jaggedness"] = {
         "type": "eldenring_core:terrain_pads",
         "base": TERRALITH_NOISE["noise_router"]["initial_density_without_jaggedness"],
-        "pads": [dict(p, y=p["y"] + 5) for p in pads]}
+        "pads": pads, "threshold": 0.390625, "lift": 5}
     out[data_path("worldgen/noise_settings", "eldenring_core:lands_between")] = noise
+    # Biome patches: the land around each landmark gets one biome of its region (plan field
+    # "biome", default = the region's first biome), so the structure sits in a matching scene.
+    dim_path = data_path("dimension", "eldenring_core:lands_between")
+    dim = json.load(open(dim_path, encoding="utf-8"))
+    patches = []
+    for u in plan["unique"]:
+        reg = regions.get(u["region"], {})
+        if not reg.get("biomes") or u.get("terrain", "surface") not in ("surface", "underground"):
+            continue
+        biome = u.get("biome", reg["biomes"][0])
+        if biome not in reg["biomes"]:
+            raise SystemExit(f"{u['id']}: biome {biome} không thuộc vùng {u['region']}")
+        radius = (u.get("pad_radius", 48) if u.get("terrain", "surface") == "surface" else 24) + 48 + 24
+        patches.append({"x": u["pos"][0], "z": u["pos"][1], "radius": radius, "biome": biome})
+    dim["generator"]["biome_source"]["patches"] = patches
+    # Region biome layout (main / sub1 / sub2 / cave) comes from the plan too.
+    for name, reg in regions.items():
+        for b in list(reg.get("biomes", [])) + ([reg["cave"]] if reg.get("cave") else []):
+            if not b.startswith("minecraft:") and b not in MOD_BIOMES:
+                raise SystemExit(f"Vùng {name}: không có biome {b} trong các jar (thiếu mod?)")
+    dim_keys = {"limgrave": "limgrave", "liurnia": "liurnia", "caelid": "caelid", "altus": "altus_plateau",
+                "gelmir": "mt_gelmir", "giants": "mountaintops", "haligtree": "haligtree"}
+    for name, key in dim_keys.items():
+        reg = regions[name]
+        dim["generator"]["biome_source"][key] = {"main": reg["biomes"][0], "sub1": reg["biomes"][1],
+                                                 "sub2": reg["biomes"][2], "cave": reg["cave"]}
+    # Biome overrides: a copy of the mod's biome with "effects" merged (atmosphere, display only)
+    # and extra placed features appended per generation step (e.g. Gelmir lava falls).
+    effects_all = plan.get("biome_effects", {})
+    features_add = plan.get("biome_features_add", {})
+    for biome in sorted(set(effects_all) | set(features_add)):
+        if biome not in MOD_BIOMES:
+            raise SystemExit(f"biome override: không có biome {biome} trong các jar")
+        b = json.loads(json.dumps(MOD_BIOMES[biome]))
+        b["effects"].update(effects_all.get(biome, {}))
+        for step, ids in features_add.get(biome, {}).items():
+            steps = b.setdefault("features", [])
+            while len(steps) <= int(step):
+                steps.append([])
+            steps[int(step)] = list(steps[int(step)]) + [i for i in ids if i not in steps[int(step)]]
+        out[data_path("worldgen/biome", biome)] = b
+    for fid, f in plan.get("features", {}).items():
+        out[data_path("worldgen/configured_feature", fid)] = f["configured"]
+        out[data_path("worldgen/placed_feature", fid)] = dict(f["placed"], feature=fid)
+    log.append(f"  {len(effects_all)} biome đổi màu/không khí, {len(features_add)} biome thêm feature")
+    out[dim_path] = dim
+    log.append(f"  {len(patches)} vùng biome quanh công trình cố định")
     n_under = sum(1 for p in pads if "depth" in p)
     log.append(f"  {len(pads) - n_under} nền đất cho công trình trên mặt đất, {n_under} nền nông phía trên công trình ngầm")
 

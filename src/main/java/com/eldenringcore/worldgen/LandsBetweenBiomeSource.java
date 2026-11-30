@@ -7,6 +7,7 @@ import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.biome.BiomeSource;
 import net.minecraft.world.level.biome.Climate;
 
+import java.util.List;
 import java.util.stream.Stream;
 
 /**
@@ -44,6 +45,19 @@ public class LandsBetweenBiomeSource extends BiomeSource {
         }
     }
 
+    /**
+     * A circle of one biome around a fixed landmark, so the land around each unique structure has a
+     * single fitting look. Applied above the cave layer only; patches win over the region layout.
+     */
+    public record BiomePatch(int x, int z, int radius, Holder<Biome> biome) {
+        public static final Codec<BiomePatch> CODEC = RecordCodecBuilder.create(inst -> inst.group(
+                Codec.INT.fieldOf("x").forGetter(BiomePatch::x),
+                Codec.INT.fieldOf("z").forGetter(BiomePatch::z),
+                Codec.INT.fieldOf("radius").forGetter(BiomePatch::radius),
+                Biome.CODEC.fieldOf("biome").forGetter(BiomePatch::biome)
+        ).apply(inst, BiomePatch::new));
+    }
+
     public static final Codec<LandsBetweenBiomeSource> CODEC = RecordCodecBuilder.create(instance -> instance.group(
             RegionBiomes.CODEC.fieldOf("limgrave").forGetter(s -> s.limgrave),
             RegionBiomes.CODEC.fieldOf("liurnia").forGetter(s -> s.liurnia),
@@ -53,7 +67,8 @@ public class LandsBetweenBiomeSource extends BiomeSource {
             RegionBiomes.CODEC.fieldOf("mountaintops").forGetter(s -> s.mountaintops),
             RegionBiomes.CODEC.fieldOf("haligtree").forGetter(s -> s.haligtree),
             Biome.CODEC.fieldOf("coast").forGetter(s -> s.coast),
-            Biome.CODEC.fieldOf("ocean").forGetter(s -> s.ocean)
+            Biome.CODEC.fieldOf("ocean").forGetter(s -> s.ocean),
+            BiomePatch.CODEC.listOf().optionalFieldOf("patches", List.of()).forGetter(s -> s.patches)
     ).apply(instance, LandsBetweenBiomeSource::new));
 
     private final RegionBiomes limgrave;
@@ -65,10 +80,12 @@ public class LandsBetweenBiomeSource extends BiomeSource {
     private final RegionBiomes haligtree;
     private final Holder<Biome> coast;
     private final Holder<Biome> ocean;
+    private final List<BiomePatch> patches;
 
     public LandsBetweenBiomeSource(RegionBiomes limgrave, RegionBiomes liurnia, RegionBiomes caelid,
                                    RegionBiomes altusPlateau, RegionBiomes mtGelmir, RegionBiomes mountaintops,
-                                   RegionBiomes haligtree, Holder<Biome> coast, Holder<Biome> ocean) {
+                                   RegionBiomes haligtree, Holder<Biome> coast, Holder<Biome> ocean,
+                                   List<BiomePatch> patches) {
         this.limgrave = limgrave;
         this.liurnia = liurnia;
         this.caelid = caelid;
@@ -78,6 +95,7 @@ public class LandsBetweenBiomeSource extends BiomeSource {
         this.haligtree = haligtree;
         this.coast = coast;
         this.ocean = ocean;
+        this.patches = List.copyOf(patches);
     }
 
     @Override
@@ -95,7 +113,8 @@ public class LandsBetweenBiomeSource extends BiomeSource {
                 mtGelmir.stream(),
                 mountaintops.stream(),
                 haligtree.stream(),
-                Stream.of(coast, ocean)
+                Stream.of(coast, ocean),
+                patches.stream().map(BiomePatch::biome)
         ).flatMap(s -> s);
     }
 
@@ -107,6 +126,18 @@ public class LandsBetweenBiomeSource extends BiomeSource {
         double bx = wrapTile(quartX * 4.0, 8192.0);
         double bz = wrapTile(quartZ * 4.0, 8192.0);
         int blockY = quartY * 4;
+
+        if (blockY >= 32 && !this.patches.isEmpty()) {
+            int rawX = quartX * 4;
+            int rawZ = quartZ * 4;
+            for (BiomePatch patch : this.patches) {
+                long dx = rawX - patch.x();
+                long dz = rawZ - patch.z();
+                if (dx * dx + dz * dz <= (long) patch.radius() * patch.radius()) {
+                    return patch.biome();
+                }
+            }
+        }
 
         // Smooth organic coastline warp
         double warpX = Math.sin(bz * 0.0028) * 140.0 + Math.cos(bz * 0.0072) * 55.0;
