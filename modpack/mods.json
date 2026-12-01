@@ -1,6 +1,6 @@
 {
     "name": "Elden Ring Core",
-    "version": "0.3.0",
+    "version": "0.3.1",
     "minecraft": "1.20.1",
     "forge": "47.4.4",
     "mods": [
@@ -934,6 +934,19 @@
             "sha1": "a52918a500ff421180a1cbd1a0cabee712134ec4",
             "sha512": "cf67f2050cafa00f0bee42e6d7bef77fdb808ac4f71742f7b4d6d5c1e6ffb49561a5a252f332d2b78a9767bdb5faa284611790dba303fbdc736ae36d794f61c7",
             "size": 580602,
+            "client": "required",
+            "server": "required"
+        },
+        {
+            "slug": "packet-fixer",
+            "project_id": "c7m1mi73",
+            "version": "3.3.2",
+            "version_id": "9F4NGhGR",
+            "file": "packetfixer-3.3.2-1.18-1.20.4-merged.jar",
+            "url": "https://cdn.modrinth.com/data/c7m1mi73/versions/9F4NGhGR/packetfixer-3.3.2-1.18-1.20.4-merged.jar",
+            "sha1": "79ebc5e66a5ee3ce92afb340e693d506e97361a0",
+            "sha512": "916501acefab2a33f7b5438375dec0c3d523975d82c807c98496227c107c1efd57c95d9e1501d657513324a9ad617eb8ef7e963921263389af896da55dc707a9",
+            "size": 188661,
             "client": "required",
             "server": "required"
         }
