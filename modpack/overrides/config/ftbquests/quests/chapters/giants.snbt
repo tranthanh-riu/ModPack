@@ -3,20 +3,20 @@
 	group: ""
 	order_index: 5
 	filename: "giants"
-	title: "Mountaintops of the Giants"
+	title: "{\"translate\": \"eldenring_quests.chapter.giants\"}"
 	icon: "eldenring_core:bolt_of_gransax"
 	default_quest_shape: ""
 	default_hide_dependency_lines: false
 	quests: [
 		{
 			id: "56909BA3B6B824C8"
-			title: "Đặt chân tới Mountaintops of the Giants"
+			title: "{\"translate\": \"eldenring_quests.giants.arrive\"}"
 			x: 0.0d
 			y: 0.0d
 			description: [
-				"Đỉnh núi băng giá, bão tuyết và lò rèn của Fire Giant."
+				"{\"translate\": \"eldenring_quests.giants.blurb\"}"
 				""
-				"Mục tiêu: đi tới vùng này."
+				"{\"translate\": \"eldenring_quests.goal.arrive\"}"
 			]
 			dependencies: [
 				"175E831D04661438"
@@ -40,12 +40,12 @@
 		}
 		{
 			id: "401051ED8CAA8217"
-			title: "Khám phá Lò rèn của Người khổng lồ"
+			title: "{\"translate\": \"eldenring_quests.giants.landmark\"}"
 			x: 2.5d
 			y: 0.0d
 			description: [
-				"Công trình chính của vùng, tọa độ khoảng X 3920, Z -4896."
-				"Bên trong có nhiều rương loot."
+				"{\"translate\": \"eldenring_quests.giants.landmark.d1\"}"
+				"{\"translate\": \"eldenring_quests.landmark.loot\"}"
 			]
 			dependencies: [
 				"56909BA3B6B824C8"
@@ -76,12 +76,12 @@
 		}
 		{
 			id: "4B447DEB1C860B3D"
-			title: "Hạ Fire Giant"
+			title: "{\"translate\": \"eldenring_quests.giants.boss\"}"
 			x: 5.0d
 			y: 0.0d
 			description: [
-				"Boss chính của Mountaintops of the Giants. Đấu trường ở X 3920, Z -4787."
-				"Phần thưởng có 1 Great Rune (mắt End). Hạ boss này để mở vùng tiếp theo."
+				"{\"translate\": \"eldenring_quests.giants.boss.d1\"}"
+				"{\"translate\": \"eldenring_quests.boss.unlock\"}"
 			]
 			dependencies: [
 				"401051ED8CAA8217"
@@ -90,7 +90,7 @@
 				{
 					id: "0D3E533F67296291"
 					type: "kill"
-					entity: "eldenring_core:fire_giant"
+					entity: "cataclysm:maledictus"
 					value: 1
 				}
 			]
@@ -133,11 +133,11 @@
 		}
 		{
 			id: "60FD6FCBFFBC1926"
-			title: "Hạ Maledictus"
+			title: "{\"translate\": \"eldenring_quests.giants.side.cataclysm.frosted_prison\"}"
 			x: -1.0d
 			y: 2.5d
 			description: [
-				"Boss phụ (không bắt buộc), trên mặt đất, khoảng X 3479, Z -4446. Phần thưởng có 1 Great Rune (mắt End)."
+				"{\"translate\": \"eldenring_quests.giants.side.cataclysm.frosted_prison.d\"}"
 			]
 			dependencies: [
 				"56909BA3B6B824C8"
@@ -180,11 +180,11 @@
 		}
 		{
 			id: "28859E8B32BF71D8"
-			title: "Hạ Frostmaw"
+			title: "{\"translate\": \"eldenring_quests.giants.side.mowziesmobs.frostmaw_spawn\"}"
 			x: 0.5d
 			y: 2.5d
 			description: [
-				"Boss phụ (không bắt buộc), trên mặt đất, khoảng X 3911, Z -5526."
+				"{\"translate\": \"eldenring_quests.giants.side.mowziesmobs.frostmaw_spawn.d\"}"
 			]
 			dependencies: [
 				"56909BA3B6B824C8"
@@ -218,11 +218,11 @@
 		}
 		{
 			id: "6534759547A73711"
-			title: "Hạ Tongbi, the Sculptor"
+			title: "{\"translate\": \"eldenring_quests.giants.side.mowziesmobs.monastery\"}"
 			x: 2.0d
 			y: 2.5d
 			description: [
-				"Boss phụ (không bắt buộc), trên mặt đất, khoảng X 4535, Z -4758."
+				"{\"translate\": \"eldenring_quests.giants.side.mowziesmobs.monastery.d\"}"
 			]
 			dependencies: [
 				"56909BA3B6B824C8"
@@ -256,11 +256,11 @@
 		}
 		{
 			id: "4E0F6A6016506B75"
-			title: "Hạ Scylla"
+			title: "{\"translate\": \"eldenring_quests.giants.side.cataclysm.acropolis\"}"
 			x: 3.5d
 			y: 2.5d
 			description: [
-				"Boss phụ (không bắt buộc), trên mặt đất, khoảng X 3311, Z -5070. Phần thưởng có 1 Great Rune (mắt End)."
+				"{\"translate\": \"eldenring_quests.giants.side.cataclysm.acropolis.d\"}"
 			]
 			dependencies: [
 				"56909BA3B6B824C8"
@@ -303,11 +303,11 @@
 		}
 		{
 			id: "0A5813A40A4C80F6"
-			title: "Hạ Aptrgangr"
+			title: "{\"translate\": \"eldenring_quests.giants.side.cataclysm.abandoned_spire\"}"
 			x: 5.0d
 			y: 2.5d
 			description: [
-				"Boss phụ (không bắt buộc), trên mặt đất, khoảng X 4103, Z -4278."
+				"{\"translate\": \"eldenring_quests.giants.side.cataclysm.abandoned_spire.d\"}"
 			]
 			dependencies: [
 				"56909BA3B6B824C8"
@@ -341,11 +341,11 @@
 		}
 		{
 			id: "3A49B81C429D8909"
-			title: "Khám phá Abandoned Temple"
+			title: "{\"translate\": \"eldenring_quests.giants.side.cataclysm.abandoned_temple\"}"
 			x: 6.5d
 			y: 2.5d
 			description: [
-				"Dungeon phụ (không bắt buộc), trên mặt đất, khoảng X 4535, Z -5406."
+				"{\"translate\": \"eldenring_quests.giants.side.cataclysm.abandoned_temple.d\"}"
 			]
 			dependencies: [
 				"56909BA3B6B824C8"
@@ -378,11 +378,11 @@
 		}
 		{
 			id: "7E4BD5DBD00B8E0D"
-			title: "Khám phá Abandoned Village"
+			title: "{\"translate\": \"eldenring_quests.giants.side.cataclysm.abandoned_village\"}"
 			x: -1.0d
 			y: 4.0d
 			description: [
-				"Dungeon phụ (không bắt buộc), trên mặt đất, khoảng X 2855, Z -4614."
+				"{\"translate\": \"eldenring_quests.giants.side.cataclysm.abandoned_village.d\"}"
 			]
 			dependencies: [
 				"56909BA3B6B824C8"
@@ -415,11 +415,11 @@
 		}
 		{
 			id: "04E66A6553DBCFAF"
-			title: "Hạ Skor, the Yeti"
+			title: "{\"translate\": \"eldenring_quests.giants.side.block_factorys_bosses.yeti_hideout\"}"
 			x: 0.5d
 			y: 4.0d
 			description: [
-				"Boss phụ (không bắt buộc), trên mặt đất, khoảng X 4175, Z -5214."
+				"{\"translate\": \"eldenring_quests.giants.side.block_factorys_bosses.yeti_hideout.d\"}"
 			]
 			dependencies: [
 				"56909BA3B6B824C8"
@@ -453,11 +453,11 @@
 		}
 		{
 			id: "7675048D629F711D"
-			title: "Hạ Ice Sentinel"
+			title: "{\"translate\": \"eldenring_quests.giants.side.ember_and_icicle.cryos_technomantic_vault\"}"
 			x: 2.0d
 			y: 4.0d
 			description: [
-				"Boss phụ (không bắt buộc), trên mặt đất, khoảng X 3239, Z -4038."
+				"{\"translate\": \"eldenring_quests.giants.side.ember_and_icicle.cryos_technomantic_vault.d\"}"
 			]
 			dependencies: [
 				"56909BA3B6B824C8"

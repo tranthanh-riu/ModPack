@@ -1,6 +1,6 @@
 {
     "name": "Elden Ring Core",
-    "version": "0.3.1",
+    "version": "0.4.0",
     "minecraft": "1.20.1",
     "forge": "47.4.4",
     "mods": [
@@ -999,6 +999,19 @@
             "sha1": "f91a62466de6e9b3a1166a1e88a837668cbb6eae",
             "sha512": "650dde1ff953fc8fa2c45e53a2ea47fbadc246caa16d1054acec964283fa191eab3c8044c6e074edfb2986ab3045607f541f2a62ba50791ab8f41a8a88f46ab8",
             "size": 1089534,
+            "client": "required",
+            "server": "required"
+        },
+        {
+            "slug": "waystones",
+            "project_id": "LOpKHB2A",
+            "version": "14.1.21+forge-1.20.1",
+            "version_id": "Y0IgdaoP",
+            "file": "waystones-forge-1.20.1-14.1.21.jar",
+            "url": "https://cdn.modrinth.com/data/LOpKHB2A/versions/Y0IgdaoP/waystones-forge-1.20.1-14.1.21.jar",
+            "sha1": "61952fb248a9689fe46d5ffb223fcc41e31fef1a",
+            "sha512": "3798eef2f81c2f6066d9dc2dc22bbe9d1c4b62d5aa494c592ffe67ee7f4fb8021361505b3c0b1358d4f9af27e50b1f12d29afb3b4b0b362b5ab227e8be171047",
+            "size": 536782,
             "client": "required",
             "server": "required"
         }

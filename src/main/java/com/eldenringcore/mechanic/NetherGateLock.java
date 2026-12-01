@@ -52,7 +52,7 @@ public final class NetherGateLock {
         for (Player player : dead.level().players()) {
             if (player.distanceToSqr(dead) <= SHARE_RADIUS * SHARE_RADIUS && !isUnlocked(player)) {
                 data(player).putBoolean(TAG, true);
-                player.sendSystemMessage(Component.literal("Cánh cổng địa ngục đã thức tỉnh. Giờ bạn có thể vào Nether.")
+                player.sendSystemMessage(Component.translatable("message.eldenring_core.nether_unlocked")
                         .withStyle(ChatFormatting.RED));
             }
         }
@@ -67,7 +67,7 @@ public final class NetherGateLock {
             return;
         }
         event.setCanceled(true);
-        player.displayClientMessage(Component.literal("Cánh cổng địa ngục còn ngủ yên — hạ Morgott ở Altus Plateau trước.")
+        player.displayClientMessage(Component.translatable("message.eldenring_core.nether_locked")
                 .withStyle(ChatFormatting.DARK_RED), true);
     }
 }

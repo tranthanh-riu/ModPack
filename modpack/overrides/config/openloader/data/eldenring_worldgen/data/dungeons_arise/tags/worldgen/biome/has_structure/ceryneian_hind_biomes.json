@@ -1,6 +1,10 @@
 {
   "replace": true,
   "values": [
-    "#eldenring_core:region_surface/altus"
+    "#eldenring_core:region_surface/altus",
+    "minecraft:desert",
+    "terralith:desert_oasis",
+    "terralith:desert_spires",
+    "terralith:sandstone_valley"
   ]
 }

@@ -1,6 +1,8 @@
 {
   "replace": true,
   "values": [
-    "#eldenring_core:region/caelid"
+    "#eldenring_core:region/caelid",
+    "minecraft:mushroom_fields",
+    "terralith:mirage_isles"
   ]
 }

@@ -1,6 +1,7 @@
 {
   "replace": true,
   "values": [
-    "#eldenring_core:region_surface/giants"
+    "#eldenring_core:region_surface/giants",
+    "terralith:snowy_cherry_grove"
   ]
 }

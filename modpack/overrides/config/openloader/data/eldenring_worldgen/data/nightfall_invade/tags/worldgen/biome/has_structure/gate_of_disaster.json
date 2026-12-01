@@ -1,6 +1,8 @@
 {
   "replace": true,
   "values": [
-    "#eldenring_core:region/limgrave"
+    "#eldenring_core:region/limgrave",
+    "minecraft:badlands",
+    "minecraft:desert"
   ]
 }

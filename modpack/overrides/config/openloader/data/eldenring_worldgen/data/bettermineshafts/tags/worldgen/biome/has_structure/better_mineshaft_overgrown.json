@@ -2,6 +2,31 @@
   "replace": true,
   "values": [
     "#eldenring_core:region/liurnia",
-    "#eldenring_core:region/haligtree"
+    "#eldenring_core:region/haligtree",
+    "minecraft:birch_forest",
+    "minecraft:dark_forest",
+    "minecraft:flower_forest",
+    "minecraft:forest",
+    "minecraft:grove",
+    "minecraft:old_growth_birch_forest",
+    "terralith:alpine_grove",
+    "terralith:birch_taiga",
+    "terralith:cloud_forest",
+    "terralith:lavender_valley",
+    "terralith:lush_valley",
+    "terralith:mirage_isles",
+    "terralith:sakura_valley",
+    "terralith:shield",
+    "terralith:siberian_grove",
+    "terralith:siberian_taiga",
+    "terralith:skylands_autumn",
+    "terralith:skylands_spring",
+    "terralith:snowy_cherry_grove",
+    "terralith:snowy_maple_forest",
+    "terralith:snowy_shield",
+    "terralith:temperate_highlands",
+    "terralith:wintry_forest",
+    "terralith:wintry_lowlands",
+    "terralith:yosemite_lowlands"
   ]
 }

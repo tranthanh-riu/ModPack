@@ -1,6 +1,17 @@
 {
   "replace": true,
   "values": [
-    "#eldenring_core:region/caelid"
+    "#eldenring_core:region/caelid",
+    "minecraft:savanna",
+    "minecraft:savanna_plateau",
+    "terralith:arid_highlands",
+    "terralith:ashen_savanna",
+    "terralith:brushland",
+    "terralith:fractured_savanna",
+    "terralith:hot_shrubland",
+    "terralith:sakura_valley",
+    "terralith:savanna_badlands",
+    "terralith:savanna_slopes",
+    "terralith:shrubland"
   ]
 }

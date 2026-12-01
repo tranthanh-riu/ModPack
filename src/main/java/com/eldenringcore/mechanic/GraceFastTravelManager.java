@@ -94,22 +94,22 @@ public class GraceFastTravelManager extends SavedData {
     public void sendFastTravelMenu(ServerPlayer player) {
         player.sendSystemMessage(Component.literal("--- SITE OF GRACE FAST TRAVEL ---").withStyle(ChatFormatting.GOLD, ChatFormatting.BOLD));
         if (this.graces.isEmpty()) {
-            player.sendSystemMessage(Component.literal("Chưa khám phá điểm Site of Grace nào.").withStyle(ChatFormatting.GRAY));
+            player.sendSystemMessage(Component.translatable("message.eldenring_core.grace.none").withStyle(ChatFormatting.GRAY));
             return;
         }
         for (int i = 0; i < this.graces.size(); i++) {
             GracePoint gp = this.graces.get(i);
             int idx = i + 1;
-            Component line = Component.literal(" [" + idx + "] " + gp.name() + " ")
+            Component line = Component.literal(" [" + idx + "] ").append(Component.translatable(gp.name())).append(" ")
                     .withStyle(ChatFormatting.YELLOW)
-                    .append(Component.literal("[Dịch chuyển]")
+                    .append(Component.translatable("message.eldenring_core.grace.travel")
                             .withStyle(style -> style
                                     .withColor(ChatFormatting.GOLD)
                                     .withBold(true)
                                     .withUnderlined(true)
                                     .withClickEvent(new ClickEvent(ClickEvent.Action.RUN_COMMAND, "/eldenstory tp " + idx))
                                     .withHoverEvent(new HoverEvent(HoverEvent.Action.SHOW_TEXT,
-                                            Component.literal("Bấm để dịch chuyển tới " + gp.name())))));
+                                            Component.translatable("message.eldenring_core.grace.travel_hover", Component.translatable(gp.name()))))));
             player.sendSystemMessage(line);
         }
     }
@@ -137,7 +137,7 @@ public class GraceFastTravelManager extends SavedData {
         player.teleportTo(targetLevel, gp.pos().getX() + 0.5, y, gp.pos().getZ() + 0.5, player.getYRot(), player.getXRot());
         targetLevel.sendParticles(ParticleTypes.END_ROD, gp.pos().getX() + 0.5, y + 0.5, gp.pos().getZ() + 0.5, 35, 0.5, 1.0, 0.5, 0.05);
         player.playSound(SoundEvents.BEACON_ACTIVATE, 1.2f, 1.3f);
-        player.sendSystemMessage(Component.literal("Đã dịch chuyển tới " + gp.name()).withStyle(ChatFormatting.GOLD));
+        player.sendSystemMessage(Component.translatable("message.eldenring_core.grace.travelled", Component.translatable(gp.name())).withStyle(ChatFormatting.GOLD));
         return true;
     }
 }

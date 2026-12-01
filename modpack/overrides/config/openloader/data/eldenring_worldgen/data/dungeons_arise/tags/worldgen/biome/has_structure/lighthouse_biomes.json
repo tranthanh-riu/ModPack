@@ -1,6 +1,10 @@
 {
   "replace": true,
   "values": [
-    "#eldenring_core:region_surface/liurnia"
+    "#eldenring_core:region_surface/liurnia",
+    "minecraft:beach",
+    "minecraft:plains",
+    "minecraft:snowy_beach",
+    "terralith:gravel_beach"
   ]
 }

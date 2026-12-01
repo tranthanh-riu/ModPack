@@ -108,10 +108,10 @@ public class LandsBetweenBuilder {
         graces.registerGrace(new BlockPos(ox, baseY + 1, oz + 209), "Ch.4 — Leyndell Royal Capital (Morgott)");
 
         buildThemedArena(level, ox - 80, baseY, oz + 225, Blocks.MAGMA_BLOCK, Blocks.BLACKSTONE, "eldenring_core:rykard");
-        graces.registerGrace(new BlockPos(ox - 80, baseY + 1, oz + 209), "Ch.4 (Phụ) — Volcano Manor (Rykard)");
+        graces.registerGrace(new BlockPos(ox - 80, baseY + 1, oz + 209), "Ch.4 (Side) — Volcano Manor (Rykard)");
 
         buildThemedArena(level, ox + 80, baseY, oz + 225, Blocks.CRIMSON_NYLIUM, Blocks.POLISHED_BLACKSTONE, "eldenring_core:mohg");
-        graces.registerGrace(new BlockPos(ox + 80, baseY + 1, oz + 209), "Ch.4 (Phụ) — Mohgwyn Palace (Mohg)");
+        graces.registerGrace(new BlockPos(ox + 80, baseY + 1, oz + 209), "Ch.4 (Side) — Mohgwyn Palace (Mohg)");
 
         // Ch.5: Mountaintops of the Giants (Fire Giant)
         buildThemedArena(level, ox, baseY, oz + 295, Blocks.SNOW_BLOCK, Blocks.PACKED_ICE, "eldenring_core:fire_giant");
@@ -122,14 +122,14 @@ public class LandsBetweenBuilder {
         graces.registerGrace(new BlockPos(ox - 60, baseY + 21, oz + 349), "Ch.6 — Crumbling Farum Azula (Maliketh)");
 
         buildThemedArena(level, ox + 60, baseY, oz + 365, Blocks.OAK_WOOD, Blocks.CRIMSON_HYPHAE, "eldenring_core:malenia");
-        graces.registerGrace(new BlockPos(ox + 60, baseY + 1, oz + 349), "Ch.6 (Bí mật) — Haligtree Roots (Malenia)");
+        graces.registerGrace(new BlockPos(ox + 60, baseY + 1, oz + 349), "Ch.6 (Secret) — Haligtree Roots (Malenia)");
 
         // Ch.7: Ashen Capital (Godfrey) -> Erdtree Core (Radagon / Elden Beast)
         buildThemedArena(level, ox, baseY, oz + 435, Blocks.GRAY_CONCRETE_POWDER, Blocks.GOLD_BLOCK, "eldenring_core:godfrey");
         graces.registerGrace(new BlockPos(ox, baseY + 1, oz + 419), "Ch.7 — Ashen Capital Throne (Godfrey)");
 
         buildThemedArena(level, ox, baseY, oz + 505, Blocks.QUARTZ_BLOCK, Blocks.GLOWSTONE, "eldenring_core:radagon");
-        graces.registerGrace(new BlockPos(ox, baseY + 1, oz + 489), "Ch.7 (Cuối) — Inside the Erdtree (Radagon/Elden Beast)");
+        graces.registerGrace(new BlockPos(ox, baseY + 1, oz + 489), "Ch.7 (Final) — Inside the Erdtree (Radagon/Elden Beast)");
     }
 
     private static void buildThemedArena(ServerLevel level, int cx, int baseY, int cz, Block floor, Block trim, String bossId) {

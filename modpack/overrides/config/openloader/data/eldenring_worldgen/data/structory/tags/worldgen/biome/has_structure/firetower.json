@@ -2,6 +2,9 @@
   "replace": true,
   "values": [
     "#eldenring_core:region_surface/limgrave",
-    "#eldenring_core:region_surface/haligtree"
+    "#eldenring_core:region_surface/haligtree",
+    "terralith:lush_valley",
+    "terralith:shield",
+    "terralith:siberian_taiga"
   ]
 }

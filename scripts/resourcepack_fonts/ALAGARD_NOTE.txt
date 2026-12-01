@@ -1,0 +1,3 @@
+alagard.ttf: "Alagard" pixel font by Hewett Tsoi (Pix3M), taken from Frozy's "Alagard Font" resource pack
+(CurseForge project 899655), the font DawnCraft uses. alagard_vi.ttf = the same font with Vietnamese letters
+and a few punctuation marks added by scripts/gen_alagard_vi.py. Check the font's terms before any public release.

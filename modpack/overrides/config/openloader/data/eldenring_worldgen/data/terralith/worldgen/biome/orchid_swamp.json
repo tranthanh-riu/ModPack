@@ -94,7 +94,10 @@
       "minecraft:red_mushroom_normal",
       "minecraft:patch_sugar_cane_swamp",
       "minecraft:patch_pumpkin",
-      "minecraft:seagrass_swamp"
+      "minecraft:seagrass_swamp",
+      "eldenring_core:minor_erdtree",
+      "eldenring_core:ruins_liurnia",
+      "eldenring_core:liurnia_glintstone"
     ],
     [
       "minecraft:freeze_top_layer"

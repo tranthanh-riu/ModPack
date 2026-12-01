@@ -3,12 +3,12 @@
   "regions": {
     "limgrave": {
       "center": [
-        -1408,
-        3360
+        -2112,
+        5040
       ],
       "radius": [
-        1575,
-        1275
+        2598,
+        2103
       ],
       "biomes": [
         "terralith:highlands",
@@ -21,12 +21,12 @@
     },
     "liurnia": {
       "center": [
-        -3632,
-        -704
+        -5440,
+        -1056
       ],
       "radius": [
-        1425,
-        1425
+        2351,
+        2351
       ],
       "biomes": [
         "terralith:moonlight_valley",
@@ -39,12 +39,12 @@
     },
     "caelid": {
       "center": [
-        3216,
-        2656
+        4832,
+        3984
       ],
       "radius": [
-        1425,
-        1200
+        2351,
+        1980
       ],
       "biomes": [
         "biomesoplenty:wasteland",
@@ -56,12 +56,12 @@
     },
     "altus": {
       "center": [
-        288,
-        -3216
+        432,
+        -4832
       ],
       "radius": [
-        1425,
-        1200
+        2351,
+        1980
       ],
       "biomes": [
         "regions_unexplored:golden_boreal_taiga",
@@ -73,12 +73,12 @@
     },
     "gelmir": {
       "center": [
-        -3632,
-        -4480
+        -5440,
+        -6720
       ],
       "radius": [
-        1170,
-        1020
+        1930,
+        1683
       ],
       "biomes": [
         "terralith:volcanic_crater",
@@ -91,12 +91,12 @@
     },
     "giants": {
       "center": [
-        3920,
-        -4896
+        5888,
+        -7344
       ],
       "radius": [
-        1425,
-        1230
+        2351,
+        2029
       ],
       "biomes": [
         "terralith:frozen_cliffs",
@@ -109,11 +109,11 @@
     "haligtree": {
       "center": [
         0,
-        -6864
+        -10304
       ],
       "radius": [
-        1020,
-        870
+        1683,
+        1435
       ],
       "biomes": [
         "terralith:sakura_grove",
@@ -135,11 +135,11 @@
       "region": "limgrave",
       "kind": "boss",
       "boss": "Ferrous Wroughtnaut",
+      "terrain": "underground",
       "pos": [
-        -1591,
-        2757
-      ],
-      "terrain": "underground"
+        -2256,
+        4362
+      ]
     },
     {
       "id": "born_in_chaos_v1:dark_tower_forest",
@@ -147,8 +147,8 @@
       "kind": "mini",
       "boss": "Supreme Bonescaller",
       "pos": [
-        -1927,
-        3717
+        -2968,
+        5629
       ],
       "terrain": "surface",
       "pad_radius": 24
@@ -159,8 +159,8 @@
       "kind": "mini",
       "boss": "Door Knight",
       "pos": [
-        -1207,
-        3957
+        -1780,
+        6025
       ],
       "terrain": "surface",
       "pad_radius": 19
@@ -170,8 +170,8 @@
       "region": "limgrave",
       "kind": "dungeon",
       "pos": [
-        -847,
-        3069
+        -1186,
+        4560
       ],
       "terrain": "surface",
       "pad_radius": 45
@@ -181,8 +181,8 @@
       "region": "limgrave",
       "kind": "dungeon",
       "pos": [
-        -631,
-        3669
+        -830,
+        5550
       ],
       "terrain": "underground"
     },
@@ -191,8 +191,8 @@
       "region": "limgrave",
       "kind": "dungeon",
       "pos": [
-        -1039,
-        2445
+        -1503,
+        3530
       ],
       "terrain": "underground"
     },
@@ -201,8 +201,8 @@
       "region": "limgrave",
       "kind": "dungeon",
       "pos": [
-        -1735,
-        4317
+        -2652,
+        6619
       ],
       "terrain": "surface",
       "pad_radius": 43
@@ -212,8 +212,8 @@
       "region": "limgrave",
       "kind": "dungeon",
       "pos": [
-        -2359,
-        4173
+        -3681,
+        6381
       ],
       "terrain": "underground"
     },
@@ -223,8 +223,8 @@
       "kind": "boss",
       "boss": "Night Lich",
       "pos": [
-        -3953,
-        -161
+        -5970,
+        -160
       ],
       "terrain": "surface",
       "pad_radius": 30
@@ -235,8 +235,8 @@
       "kind": "boss",
       "boss": "Ender Guardian",
       "pos": [
-        -3089,
-        -1025
+        -4544,
+        -1586
       ],
       "terrain": "surface",
       "pad_radius": 78
@@ -248,8 +248,8 @@
       "kind": "boss",
       "boss": "Leviathan",
       "pos": [
-        -5294,
-        -704
+        -8182,
+        -1056
       ],
       "terrain": "water"
     },
@@ -258,8 +258,8 @@
       "region": "liurnia",
       "kind": "dungeon",
       "pos": [
-        -4145,
-        -1073
+        -6286,
+        -1665
       ],
       "terrain": "surface",
       "pad_radius": 30,
@@ -270,8 +270,8 @@
       "region": "liurnia",
       "kind": "dungeon",
       "pos": [
-        -3185,
-        -257
+        -4702,
+        -318
       ],
       "terrain": "surface",
       "pad_radius": 111
@@ -281,8 +281,8 @@
       "region": "liurnia",
       "kind": "dungeon",
       "pos": [
-        -3593,
-        -1409
+        -5376,
+        -2219
       ],
       "terrain": "surface",
       "pad_radius": 108
@@ -292,8 +292,8 @@
       "region": "liurnia",
       "kind": "dungeon",
       "pos": [
-        -4481,
-        -521
+        -6841,
+        -754
       ],
       "terrain": "underground"
     },
@@ -304,9 +304,10 @@
       "boss": "Ancient Remnant",
       "terrain": "surface",
       "pos": [
-        3303,
-        2032
-      ]
+        4976,
+        2954
+      ],
+      "exclusion_chunks": 9
     },
     {
       "id": "mowziesmobs:umvuthana_grove",
@@ -314,8 +315,8 @@
       "kind": "boss",
       "boss": "Umvuthi",
       "pos": [
-        3303,
-        3280
+        4976,
+        5014
       ],
       "terrain": "surface",
       "pad_radius": 48
@@ -326,8 +327,8 @@
       "kind": "mini",
       "boss": "Wadjet",
       "pos": [
-        2655,
-        2368
+        3906,
+        3509
       ],
       "terrain": "surface",
       "pad_radius": 40
@@ -338,8 +339,8 @@
       "kind": "mini",
       "boss": "Wadjet",
       "pos": [
-        3831,
-        2512
+        5847,
+        3746
       ],
       "terrain": "surface",
       "pad_radius": 40
@@ -349,8 +350,8 @@
       "region": "caelid",
       "kind": "dungeon",
       "pos": [
-        2703,
-        3040
+        3986,
+        4618
       ],
       "terrain": "underground"
     },
@@ -359,8 +360,8 @@
       "region": "caelid",
       "kind": "dungeon",
       "pos": [
-        3927,
-        3136
+        6005,
+        4776
       ],
       "terrain": "surface",
       "pad_radius": 49
@@ -369,19 +370,19 @@
       "id": "dungeons_enhanced:deep_crypt",
       "region": "caelid",
       "kind": "dungeon",
+      "terrain": "underground",
       "pos": [
-        2799,
-        3664
-      ],
-      "terrain": "underground"
+        4625,
+        4372
+      ]
     },
     {
       "id": "graveyard:crypt",
       "region": "caelid",
       "kind": "dungeon",
       "pos": [
-        2127,
-        2728
+        3035,
+        4103
       ],
       "terrain": "underground"
     },
@@ -389,11 +390,11 @@
       "id": "betterdungeons:zombie_dungeon",
       "region": "caelid",
       "kind": "dungeon",
+      "terrain": "underground",
       "pos": [
-        2103,
-        2056
-      ],
-      "terrain": "underground"
+        4321,
+        3988
+      ]
     },
     {
       "id": "cataclysm:ancient_factory",
@@ -401,8 +402,8 @@
       "kind": "boss",
       "boss": "The Harbinger",
       "pos": [
-        375,
-        -3840
+        576,
+        -5862
       ],
       "terrain": "underground"
     },
@@ -412,8 +413,8 @@
       "kind": "dungeon",
       "terrain": "surface",
       "pos": [
-        375,
-        -2592
+        576,
+        -3802
       ]
     },
     {
@@ -422,8 +423,8 @@
       "kind": "landmark",
       "terrain": "surface",
       "pos": [
-        -1408,
-        3360
+        -2112,
+        5040
       ],
       "pad_radius": 100
     },
@@ -433,8 +434,8 @@
       "kind": "landmark",
       "terrain": "surface",
       "pos": [
-        -3632,
-        -704
+        -5440,
+        -1056
       ],
       "pad_radius": 105
     },
@@ -443,8 +444,8 @@
       "region": "altus",
       "kind": "dungeon",
       "pos": [
-        -225,
-        -2832
+        -414,
+        -4198
       ],
       "terrain": "surface",
       "pad_radius": 121
@@ -454,8 +455,8 @@
       "region": "altus",
       "kind": "dungeon",
       "pos": [
-        999,
-        -2736
+        1605,
+        -4040
       ],
       "terrain": "sky"
     },
@@ -464,8 +465,8 @@
       "region": "altus",
       "kind": "dungeon",
       "pos": [
-        -177,
-        -4152
+        -335,
+        -6376
       ],
       "terrain": "surface",
       "pad_radius": 107
@@ -475,8 +476,8 @@
       "region": "altus",
       "kind": "dungeon",
       "pos": [
-        -801,
-        -3144
+        -1365,
+        -4713
       ],
       "terrain": "underground"
     },
@@ -486,8 +487,8 @@
       "kind": "boss",
       "boss": "Ignis",
       "pos": [
-        -3482,
-        -3868
+        -5192,
+        -5710
       ],
       "terrain": "underground"
     },
@@ -497,8 +498,8 @@
       "kind": "boss",
       "boss": "Netherite Monstrosity",
       "pos": [
-        -3002,
-        -4492
+        -4400,
+        -6740
       ],
       "terrain": "surface",
       "pad_radius": 63
@@ -509,8 +510,8 @@
       "kind": "boss",
       "boss": "Nether Gauntlet",
       "pos": [
-        -3914,
-        -5044
+        -5905,
+        -7651
       ],
       "terrain": "underground"
     },
@@ -520,8 +521,8 @@
       "kind": "boss",
       "boss": "Obsidilith",
       "pos": [
-        -4250,
-        -4348
+        -6460,
+        -6502
       ],
       "terrain": "sky"
     },
@@ -529,22 +530,22 @@
       "id": "dungeons_arise:foundry",
       "region": "gelmir",
       "kind": "dungeon",
+      "terrain": "underground",
       "pos": [
-        -4538,
-        -4924
-      ],
-      "terrain": "underground"
+        -6446,
+        -7215
+      ]
     },
     {
       "id": "dungeons_arise:scorched_mines",
       "region": "gelmir",
       "kind": "dungeon",
-      "pos": [
-        -2906,
-        -3916
-      ],
       "terrain": "surface",
-      "pad_radius": 138
+      "pad_radius": 138,
+      "pos": [
+        -5402,
+        -7139
+      ]
     },
     {
       "id": "dungeons_enhanced:black_citadel",
@@ -552,8 +553,8 @@
       "kind": "dungeon",
       "terrain": "surface",
       "pos": [
-        -4058,
-        -3820
+        -6143,
+        -5631
       ]
     },
     {
@@ -562,8 +563,8 @@
       "kind": "dungeon",
       "terrain": "underground",
       "pos": [
-        -777,
-        -3888
+        225,
+        -4412
       ]
     },
     {
@@ -573,8 +574,8 @@
       "boss": "Maledictus",
       "terrain": "surface",
       "pos": [
-        3479,
-        -4446
+        5160,
+        -6602
       ]
     },
     {
@@ -583,8 +584,8 @@
       "kind": "boss",
       "boss": "Frostmaw",
       "pos": [
-        3911,
-        -5526
+        5873,
+        -8384
       ],
       "terrain": "surface",
       "pad_radius": 16
@@ -595,8 +596,8 @@
       "kind": "boss",
       "boss": "The Sculptor",
       "pos": [
-        4535,
-        -4758
+        6903,
+        -7116
       ],
       "terrain": "surface",
       "pad_radius": 96
@@ -607,8 +608,8 @@
       "kind": "boss",
       "boss": "Scylla",
       "pos": [
-        3311,
-        -5070
+        4883,
+        -7631
       ],
       "terrain": "sky",
       "biome": "terralith:frozen_cliffs"
@@ -619,8 +620,8 @@
       "kind": "mini",
       "boss": "Aptrgangr",
       "pos": [
-        4103,
-        -4278
+        6190,
+        -6324
       ],
       "terrain": "surface",
       "pad_radius": 40
@@ -631,8 +632,8 @@
       "kind": "mini",
       "boss": "Aptrgangr",
       "pos": [
-        4535,
-        -5406
+        6903,
+        -8186
       ],
       "terrain": "surface",
       "pad_radius": 40
@@ -643,8 +644,8 @@
       "kind": "mini",
       "boss": "Aptrgangr",
       "pos": [
-        2855,
-        -4614
+        4131,
+        -6879
       ],
       "terrain": "surface",
       "pad_radius": 40
@@ -654,8 +655,8 @@
       "region": "giants",
       "kind": "dungeon",
       "pos": [
-        3647,
-        -3822
+        5438,
+        -5572
       ],
       "terrain": "surface",
       "pad_radius": 37
@@ -665,8 +666,8 @@
       "region": "giants",
       "kind": "dungeon",
       "pos": [
-        2735,
-        -5190
+        3933,
+        -7829
       ],
       "terrain": "surface",
       "pad_radius": 31
@@ -676,8 +677,8 @@
       "region": "giants",
       "kind": "dungeon",
       "pos": [
-        3383,
-        -5574
+        5002,
+        -8463
       ],
       "terrain": "sky"
     },
@@ -685,39 +686,39 @@
       "id": "dungeons_arise:heavenly_conqueror",
       "region": "giants",
       "kind": "dungeon",
+      "terrain": "sky",
       "pos": [
-        4679,
-        -5910
-      ],
-      "terrain": "sky"
+        5857,
+        -7789
+      ]
     },
     {
       "id": "dungeons_arise:heavenly_rider",
       "region": "giants",
       "kind": "dungeon",
+      "terrain": "sky",
       "pos": [
-        5015,
-        -5526
-      ],
-      "terrain": "sky"
+        5393,
+        -7469
+      ]
     },
     {
       "id": "terralith:underground/frosted_dungeon",
       "region": "giants",
       "kind": "dungeon",
+      "terrain": "underground",
       "pos": [
-        4151,
-        -3798
-      ],
-      "terrain": "underground"
+        6273,
+        -6909
+      ]
     },
     {
       "id": "valhelsia_structures:deep_spawner_room",
       "region": "giants",
       "kind": "dungeon",
       "pos": [
-        4583,
-        -4302
+        6982,
+        -6364
       ],
       "terrain": "underground"
     },
@@ -727,8 +728,8 @@
       "kind": "boss",
       "boss": "Void Blossom",
       "pos": [
-        -612,
-        -7014
+        -1010,
+        -10552
       ],
       "terrain": "underground"
     },
@@ -738,8 +739,8 @@
       "kind": "boss",
       "boss": "Lich",
       "pos": [
-        -12,
-        -7494
+        -20,
+        -11344
       ],
       "terrain": "sky"
     },
@@ -749,8 +750,8 @@
       "kind": "mini",
       "boss": "Amethyst Crab",
       "pos": [
-        612,
-        -7014
+        1010,
+        -10552
       ],
       "terrain": "underground"
     },
@@ -759,8 +760,8 @@
       "region": "haligtree",
       "kind": "dungeon",
       "pos": [
-        -420,
-        -6390
+        -693,
+        -9522
       ],
       "terrain": "surface",
       "pad_radius": 18
@@ -771,28 +772,28 @@
       "kind": "dungeon",
       "terrain": "surface",
       "pos": [
-        372,
-        -6486
+        614,
+        -9680
       ]
     },
     {
       "id": "minecraft:mansion",
       "region": "haligtree",
       "kind": "dungeon",
-      "pos": [
-        540,
-        -7590
-      ],
       "terrain": "surface",
-      "pad_radius": 59
+      "pad_radius": 59,
+      "pos": [
+        301,
+        -10011
+      ]
     },
     {
       "id": "betterdungeons:spider_dungeon",
       "region": "haligtree",
       "kind": "dungeon",
       "pos": [
-        876,
-        -6630
+        1445,
+        -9918
       ],
       "terrain": "underground"
     },
@@ -803,8 +804,8 @@
       "boss": "Azazel",
       "terrain": "underground",
       "pos": [
-        -3386,
-        -4900
+        -5034,
+        -7413
       ]
     },
     {
@@ -814,8 +815,8 @@
       "boss": "True Azazel",
       "terrain": "underground",
       "pos": [
-        -4754,
-        -4468
+        -5802,
+        -7011
       ]
     },
     {
@@ -825,8 +826,8 @@
       "boss": "Hadean Enforcer",
       "terrain": "underground",
       "pos": [
-        3687,
-        3760
+        5089,
+        3492
       ]
     },
     {
@@ -836,8 +837,8 @@
       "boss": "Kenji the Blade Master",
       "terrain": "surface",
       "pos": [
-        -36,
-        -6462
+        -59,
+        -9641
       ]
     },
     {
@@ -847,8 +848,8 @@
       "boss": "Bosses'Rise Dragon",
       "terrain": "surface",
       "pos": [
-        -4145,
-        -1721
+        -6286,
+        -2734
       ]
     },
     {
@@ -859,8 +860,8 @@
       "terrain": "water",
       "near": "limgrave",
       "pos": [
-        -3286,
-        3360
+        -5211,
+        5040
       ]
     },
     {
@@ -870,8 +871,8 @@
       "boss": "Yeti",
       "terrain": "surface",
       "pos": [
-        4175,
-        -5214
+        6309,
+        -7869
       ]
     },
     {
@@ -881,8 +882,8 @@
       "boss": "Sandworm",
       "terrain": "surface",
       "pos": [
-        2823,
-        1888
+        4184,
+        2717
       ]
     },
     {
@@ -891,9 +892,10 @@
       "kind": "boss",
       "boss": "Underworld Knight",
       "terrain": "underground",
+      "exclusion_chunks": 11,
       "pos": [
-        -3266,
-        -3460
+        -6010,
+        -6643
       ]
     },
     {
@@ -903,8 +905,8 @@
       "boss": "Cryos",
       "terrain": "surface",
       "pos": [
-        3239,
-        -4038
+        4764,
+        -5928
       ]
     },
     {
@@ -914,8 +916,8 @@
       "boss": "Emberbound",
       "terrain": "surface",
       "pos": [
-        -3314,
-        -4228
+        -4915,
+        -6304
       ]
     },
     {
@@ -925,8 +927,8 @@
       "boss": "Nightfall Invade",
       "terrain": "surface",
       "pos": [
-        -2695,
-        2973
+        -4236,
+        4401
       ],
       "pad_radius": 220
     },
@@ -937,9 +939,11 @@
       "boss": "Nightfall Invade",
       "terrain": "surface",
       "pos": [
-        -2479,
-        3573
-      ]
+        -3879,
+        5391
+      ],
+      "pad_radius": 96,
+      "pad_max_y": 80
     }
   ],
   "minor": {
@@ -1632,7 +1636,7 @@
       }
     }
   },
-  "_readme_features": "features + biome_features_add: feature riêng thêm vào biome (bước 1 = hồ, bước 8 = mạch nước/dung nham chảy).",
+  "_readme_features": "features + biome_features_add: feature riêng thêm vào biome (bước 1 = hồ, 8 = mạch nước/dung nham, 9 = cây/trang trí). Điểm nhấn: Minor Erdtree (lá phong vàng + shroomlight), cột đá đổ nát theo vùng, tinh thể glintstone (Liurnia), nấm thối khổng lồ (Caelid).",
   "features": {
     "eldenring_core:gelmir_lava_fall": {
       "configured": {
@@ -1811,22 +1815,836 @@
           }
         ]
       }
+    },
+    "eldenring_core:minor_erdtree": {
+      "configured": {
+        "type": "minecraft:tree",
+        "config": {
+          "ignore_vines": true,
+          "force_dirt": true,
+          "dirt_provider": {
+            "type": "minecraft:simple_state_provider",
+            "state": {
+              "Name": "minecraft:dirt"
+            }
+          },
+          "trunk_provider": {
+            "type": "minecraft:simple_state_provider",
+            "state": {
+              "Name": "minecraft:dark_oak_log",
+              "Properties": {
+                "axis": "y"
+              }
+            }
+          },
+          "trunk_placer": {
+            "type": "minecraft:fancy_trunk_placer",
+            "base_height": 22,
+            "height_rand_a": 6,
+            "height_rand_b": 0
+          },
+          "foliage_provider": {
+            "type": "minecraft:weighted_state_provider",
+            "entries": [
+              {
+                "weight": 14,
+                "data": {
+                  "Name": "biomesoplenty:yellow_maple_leaves",
+                  "Properties": {
+                    "distance": "7",
+                    "persistent": "true",
+                    "waterlogged": "false"
+                  }
+                }
+              },
+              {
+                "weight": 1,
+                "data": {
+                  "Name": "minecraft:shroomlight"
+                }
+              }
+            ]
+          },
+          "foliage_placer": {
+            "type": "minecraft:fancy_foliage_placer",
+            "radius": 3,
+            "offset": 4,
+            "height": 5
+          },
+          "minimum_size": {
+            "type": "minecraft:two_layers_feature_size",
+            "limit": 0,
+            "lower_size": 0,
+            "upper_size": 0,
+            "min_clipped_height": 4
+          },
+          "decorators": []
+        }
+      },
+      "placed": {
+        "placement": [
+          {
+            "type": "minecraft:rarity_filter",
+            "chance": 56
+          },
+          {
+            "type": "minecraft:in_square"
+          },
+          {
+            "type": "minecraft:heightmap",
+            "heightmap": "OCEAN_FLOOR"
+          },
+          {
+            "type": "minecraft:surface_water_depth_filter",
+            "max_water_depth": 0
+          },
+          {
+            "type": "minecraft:block_predicate_filter",
+            "predicate": {
+              "type": "minecraft:solid",
+              "offset": [
+                0,
+                -1,
+                0
+              ]
+            }
+          },
+          {
+            "type": "minecraft:biome"
+          }
+        ]
+      }
+    },
+    "eldenring_core:minor_erdtree_red": {
+      "configured": {
+        "type": "minecraft:tree",
+        "config": {
+          "ignore_vines": true,
+          "force_dirt": true,
+          "dirt_provider": {
+            "type": "minecraft:simple_state_provider",
+            "state": {
+              "Name": "minecraft:dirt"
+            }
+          },
+          "trunk_provider": {
+            "type": "minecraft:simple_state_provider",
+            "state": {
+              "Name": "minecraft:dark_oak_log",
+              "Properties": {
+                "axis": "y"
+              }
+            }
+          },
+          "trunk_placer": {
+            "type": "minecraft:fancy_trunk_placer",
+            "base_height": 22,
+            "height_rand_a": 6,
+            "height_rand_b": 0
+          },
+          "foliage_provider": {
+            "type": "minecraft:weighted_state_provider",
+            "entries": [
+              {
+                "weight": 14,
+                "data": {
+                  "Name": "biomesoplenty:red_maple_leaves",
+                  "Properties": {
+                    "distance": "7",
+                    "persistent": "true",
+                    "waterlogged": "false"
+                  }
+                }
+              },
+              {
+                "weight": 1,
+                "data": {
+                  "Name": "minecraft:shroomlight"
+                }
+              }
+            ]
+          },
+          "foliage_placer": {
+            "type": "minecraft:fancy_foliage_placer",
+            "radius": 3,
+            "offset": 4,
+            "height": 5
+          },
+          "minimum_size": {
+            "type": "minecraft:two_layers_feature_size",
+            "limit": 0,
+            "lower_size": 0,
+            "upper_size": 0,
+            "min_clipped_height": 4
+          },
+          "decorators": []
+        }
+      },
+      "placed": {
+        "placement": [
+          {
+            "type": "minecraft:rarity_filter",
+            "chance": 56
+          },
+          {
+            "type": "minecraft:in_square"
+          },
+          {
+            "type": "minecraft:heightmap",
+            "heightmap": "OCEAN_FLOOR"
+          },
+          {
+            "type": "minecraft:surface_water_depth_filter",
+            "max_water_depth": 0
+          },
+          {
+            "type": "minecraft:block_predicate_filter",
+            "predicate": {
+              "type": "minecraft:solid",
+              "offset": [
+                0,
+                -1,
+                0
+              ]
+            }
+          },
+          {
+            "type": "minecraft:biome"
+          }
+        ]
+      }
+    },
+    "eldenring_core:ruins_limgrave": {
+      "configured": {
+        "type": "minecraft:block_column",
+        "config": {
+          "direction": "up",
+          "prioritize_tip": false,
+          "allowed_placement": {
+            "type": "minecraft:matching_blocks",
+            "blocks": "minecraft:air"
+          },
+          "layers": [
+            {
+              "height": {
+                "type": "minecraft:uniform",
+                "value": {
+                  "min_inclusive": 2,
+                  "max_inclusive": 6
+                }
+              },
+              "provider": {
+                "type": "minecraft:weighted_state_provider",
+                "entries": [
+                  {
+                    "weight": 4,
+                    "data": {
+                      "Name": "minecraft:stone_bricks"
+                    }
+                  },
+                  {
+                    "weight": 4,
+                    "data": {
+                      "Name": "minecraft:mossy_stone_bricks"
+                    }
+                  },
+                  {
+                    "weight": 3,
+                    "data": {
+                      "Name": "minecraft:cracked_stone_bricks"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "height": {
+                "type": "minecraft:uniform",
+                "value": {
+                  "min_inclusive": 0,
+                  "max_inclusive": 1
+                }
+              },
+              "provider": {
+                "type": "minecraft:simple_state_provider",
+                "state": {
+                  "Name": "minecraft:chiseled_stone_bricks"
+                }
+              }
+            }
+          ]
+        }
+      },
+      "placed": {
+        "placement": [
+          {
+            "type": "minecraft:rarity_filter",
+            "chance": 5
+          },
+          {
+            "type": "minecraft:count",
+            "count": 4
+          },
+          {
+            "type": "minecraft:in_square"
+          },
+          {
+            "type": "minecraft:heightmap",
+            "heightmap": "WORLD_SURFACE_WG"
+          },
+          {
+            "type": "minecraft:block_predicate_filter",
+            "predicate": {
+              "type": "minecraft:solid",
+              "offset": [
+                0,
+                -1,
+                0
+              ]
+            }
+          },
+          {
+            "type": "minecraft:biome"
+          }
+        ]
+      }
+    },
+    "eldenring_core:ruins_liurnia": {
+      "configured": {
+        "type": "minecraft:block_column",
+        "config": {
+          "direction": "up",
+          "prioritize_tip": false,
+          "allowed_placement": {
+            "type": "minecraft:matching_blocks",
+            "blocks": "minecraft:air"
+          },
+          "layers": [
+            {
+              "height": {
+                "type": "minecraft:uniform",
+                "value": {
+                  "min_inclusive": 2,
+                  "max_inclusive": 6
+                }
+              },
+              "provider": {
+                "type": "minecraft:weighted_state_provider",
+                "entries": [
+                  {
+                    "weight": 5,
+                    "data": {
+                      "Name": "minecraft:mossy_stone_bricks"
+                    }
+                  },
+                  {
+                    "weight": 3,
+                    "data": {
+                      "Name": "minecraft:mossy_cobblestone"
+                    }
+                  },
+                  {
+                    "weight": 2,
+                    "data": {
+                      "Name": "minecraft:cracked_stone_bricks"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "height": {
+                "type": "minecraft:uniform",
+                "value": {
+                  "min_inclusive": 0,
+                  "max_inclusive": 1
+                }
+              },
+              "provider": {
+                "type": "minecraft:simple_state_provider",
+                "state": {
+                  "Name": "minecraft:mossy_stone_brick_wall"
+                }
+              }
+            }
+          ]
+        }
+      },
+      "placed": {
+        "placement": [
+          {
+            "type": "minecraft:rarity_filter",
+            "chance": 5
+          },
+          {
+            "type": "minecraft:count",
+            "count": 4
+          },
+          {
+            "type": "minecraft:in_square"
+          },
+          {
+            "type": "minecraft:heightmap",
+            "heightmap": "WORLD_SURFACE_WG"
+          },
+          {
+            "type": "minecraft:block_predicate_filter",
+            "predicate": {
+              "type": "minecraft:solid",
+              "offset": [
+                0,
+                -1,
+                0
+              ]
+            }
+          },
+          {
+            "type": "minecraft:biome"
+          }
+        ]
+      }
+    },
+    "eldenring_core:ruins_altus": {
+      "configured": {
+        "type": "minecraft:block_column",
+        "config": {
+          "direction": "up",
+          "prioritize_tip": false,
+          "allowed_placement": {
+            "type": "minecraft:matching_blocks",
+            "blocks": "minecraft:air"
+          },
+          "layers": [
+            {
+              "height": {
+                "type": "minecraft:uniform",
+                "value": {
+                  "min_inclusive": 2,
+                  "max_inclusive": 6
+                }
+              },
+              "provider": {
+                "type": "minecraft:weighted_state_provider",
+                "entries": [
+                  {
+                    "weight": 4,
+                    "data": {
+                      "Name": "minecraft:smooth_sandstone"
+                    }
+                  },
+                  {
+                    "weight": 3,
+                    "data": {
+                      "Name": "minecraft:cut_sandstone"
+                    }
+                  },
+                  {
+                    "weight": 1,
+                    "data": {
+                      "Name": "minecraft:chiseled_sandstone"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "height": {
+                "type": "minecraft:uniform",
+                "value": {
+                  "min_inclusive": 0,
+                  "max_inclusive": 1
+                }
+              },
+              "provider": {
+                "type": "minecraft:simple_state_provider",
+                "state": {
+                  "Name": "minecraft:gold_block"
+                }
+              }
+            }
+          ]
+        }
+      },
+      "placed": {
+        "placement": [
+          {
+            "type": "minecraft:rarity_filter",
+            "chance": 5
+          },
+          {
+            "type": "minecraft:count",
+            "count": 4
+          },
+          {
+            "type": "minecraft:in_square"
+          },
+          {
+            "type": "minecraft:heightmap",
+            "heightmap": "WORLD_SURFACE_WG"
+          },
+          {
+            "type": "minecraft:block_predicate_filter",
+            "predicate": {
+              "type": "minecraft:solid",
+              "offset": [
+                0,
+                -1,
+                0
+              ]
+            }
+          },
+          {
+            "type": "minecraft:biome"
+          }
+        ]
+      }
+    },
+    "eldenring_core:ruins_caelid": {
+      "configured": {
+        "type": "minecraft:block_column",
+        "config": {
+          "direction": "up",
+          "prioritize_tip": false,
+          "allowed_placement": {
+            "type": "minecraft:matching_blocks",
+            "blocks": "minecraft:air"
+          },
+          "layers": [
+            {
+              "height": {
+                "type": "minecraft:uniform",
+                "value": {
+                  "min_inclusive": 2,
+                  "max_inclusive": 6
+                }
+              },
+              "provider": {
+                "type": "minecraft:weighted_state_provider",
+                "entries": [
+                  {
+                    "weight": 4,
+                    "data": {
+                      "Name": "minecraft:red_sandstone"
+                    }
+                  },
+                  {
+                    "weight": 3,
+                    "data": {
+                      "Name": "minecraft:cut_red_sandstone"
+                    }
+                  },
+                  {
+                    "weight": 2,
+                    "data": {
+                      "Name": "minecraft:terracotta"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "height": {
+                "type": "minecraft:uniform",
+                "value": {
+                  "min_inclusive": 0,
+                  "max_inclusive": 1
+                }
+              },
+              "provider": {
+                "type": "minecraft:simple_state_provider",
+                "state": {
+                  "Name": "minecraft:chiseled_red_sandstone"
+                }
+              }
+            }
+          ]
+        }
+      },
+      "placed": {
+        "placement": [
+          {
+            "type": "minecraft:rarity_filter",
+            "chance": 5
+          },
+          {
+            "type": "minecraft:count",
+            "count": 4
+          },
+          {
+            "type": "minecraft:in_square"
+          },
+          {
+            "type": "minecraft:heightmap",
+            "heightmap": "WORLD_SURFACE_WG"
+          },
+          {
+            "type": "minecraft:block_predicate_filter",
+            "predicate": {
+              "type": "minecraft:solid",
+              "offset": [
+                0,
+                -1,
+                0
+              ]
+            }
+          },
+          {
+            "type": "minecraft:biome"
+          }
+        ]
+      }
+    },
+    "eldenring_core:ruins_haligtree": {
+      "configured": {
+        "type": "minecraft:block_column",
+        "config": {
+          "direction": "up",
+          "prioritize_tip": false,
+          "allowed_placement": {
+            "type": "minecraft:matching_blocks",
+            "blocks": "minecraft:air"
+          },
+          "layers": [
+            {
+              "height": {
+                "type": "minecraft:uniform",
+                "value": {
+                  "min_inclusive": 2,
+                  "max_inclusive": 6
+                }
+              },
+              "provider": {
+                "type": "minecraft:weighted_state_provider",
+                "entries": [
+                  {
+                    "weight": 4,
+                    "data": {
+                      "Name": "minecraft:quartz_bricks"
+                    }
+                  },
+                  {
+                    "weight": 3,
+                    "data": {
+                      "Name": "minecraft:smooth_quartz"
+                    }
+                  },
+                  {
+                    "weight": 2,
+                    "data": {
+                      "Name": "minecraft:quartz_pillar"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "height": {
+                "type": "minecraft:uniform",
+                "value": {
+                  "min_inclusive": 0,
+                  "max_inclusive": 1
+                }
+              },
+              "provider": {
+                "type": "minecraft:simple_state_provider",
+                "state": {
+                  "Name": "minecraft:chiseled_quartz_block"
+                }
+              }
+            }
+          ]
+        }
+      },
+      "placed": {
+        "placement": [
+          {
+            "type": "minecraft:rarity_filter",
+            "chance": 5
+          },
+          {
+            "type": "minecraft:count",
+            "count": 4
+          },
+          {
+            "type": "minecraft:in_square"
+          },
+          {
+            "type": "minecraft:heightmap",
+            "heightmap": "WORLD_SURFACE_WG"
+          },
+          {
+            "type": "minecraft:block_predicate_filter",
+            "predicate": {
+              "type": "minecraft:solid",
+              "offset": [
+                0,
+                -1,
+                0
+              ]
+            }
+          },
+          {
+            "type": "minecraft:biome"
+          }
+        ]
+      }
+    },
+    "eldenring_core:liurnia_glintstone": {
+      "configured": {
+        "type": "minecraft:block_column",
+        "config": {
+          "direction": "up",
+          "prioritize_tip": true,
+          "allowed_placement": {
+            "type": "minecraft:matching_blocks",
+            "blocks": "minecraft:air"
+          },
+          "layers": [
+            {
+              "height": {
+                "type": "minecraft:uniform",
+                "value": {
+                  "min_inclusive": 1,
+                  "max_inclusive": 3
+                }
+              },
+              "provider": {
+                "type": "minecraft:simple_state_provider",
+                "state": {
+                  "Name": "minecraft:amethyst_block"
+                }
+              }
+            },
+            {
+              "height": 1,
+              "provider": {
+                "type": "minecraft:simple_state_provider",
+                "state": {
+                  "Name": "minecraft:amethyst_cluster",
+                  "Properties": {
+                    "facing": "up",
+                    "waterlogged": "false"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      },
+      "placed": {
+        "placement": [
+          {
+            "type": "minecraft:rarity_filter",
+            "chance": 4
+          },
+          {
+            "type": "minecraft:count",
+            "count": 3
+          },
+          {
+            "type": "minecraft:in_square"
+          },
+          {
+            "type": "minecraft:heightmap",
+            "heightmap": "WORLD_SURFACE_WG"
+          },
+          {
+            "type": "minecraft:block_predicate_filter",
+            "predicate": {
+              "type": "minecraft:solid",
+              "offset": [
+                0,
+                -1,
+                0
+              ]
+            }
+          },
+          {
+            "type": "minecraft:biome"
+          }
+        ]
+      }
+    },
+    "eldenring_core:caelid_rot_mushroom": {
+      "configured": {
+        "type": "minecraft:huge_red_mushroom",
+        "config": {
+          "cap_provider": {
+            "type": "minecraft:simple_state_provider",
+            "state": {
+              "Name": "minecraft:red_mushroom_block",
+              "Properties": {
+                "down": "false"
+              }
+            }
+          },
+          "stem_provider": {
+            "type": "minecraft:simple_state_provider",
+            "state": {
+              "Name": "minecraft:mushroom_stem",
+              "Properties": {
+                "up": "false",
+                "down": "false"
+              }
+            }
+          },
+          "foliage_radius": 3
+        }
+      },
+      "placed": {
+        "placement": [
+          {
+            "type": "minecraft:rarity_filter",
+            "chance": 10
+          },
+          {
+            "type": "minecraft:in_square"
+          },
+          {
+            "type": "minecraft:heightmap",
+            "heightmap": "WORLD_SURFACE_WG"
+          },
+          {
+            "type": "minecraft:block_predicate_filter",
+            "predicate": {
+              "type": "minecraft:solid",
+              "offset": [
+                0,
+                -1,
+                0
+              ]
+            }
+          },
+          {
+            "type": "minecraft:biome"
+          }
+        ]
+      }
     }
   },
   "biome_features_add": {
     "terralith:volcanic_crater": {
       "8": [
         "eldenring_core:gelmir_lava_fall"
+      ],
+      "9": [
+        "eldenring_core:minor_erdtree_red"
       ]
     },
     "biomesoplenty:volcano": {
       "8": [
         "eldenring_core:gelmir_lava_fall"
+      ],
+      "9": [
+        "eldenring_core:minor_erdtree_red"
       ]
     },
     "biomesoplenty:volcanic_plains": {
       "8": [
         "eldenring_core:gelmir_lava_fall"
+      ],
+      "9": [
+        "eldenring_core:minor_erdtree_red"
       ]
     },
     "terralith:frozen_cliffs": {
@@ -1837,7 +2655,8 @@
         "eldenring_core:giants_remains"
       ],
       "9": [
-        "eldenring_core:giants_ice_spike"
+        "eldenring_core:giants_ice_spike",
+        "eldenring_core:minor_erdtree"
       ]
     },
     "regions_unexplored:icy_heights": {
@@ -1848,7 +2667,8 @@
         "eldenring_core:giants_remains"
       ],
       "9": [
-        "eldenring_core:giants_ice_spike"
+        "eldenring_core:giants_ice_spike",
+        "eldenring_core:minor_erdtree"
       ]
     },
     "terralith:ice_marsh": {
@@ -1859,7 +2679,112 @@
         "eldenring_core:giants_remains"
       ],
       "9": [
-        "eldenring_core:giants_ice_spike"
+        "eldenring_core:giants_ice_spike",
+        "eldenring_core:minor_erdtree"
+      ]
+    },
+    "terralith:highlands": {
+      "9": [
+        "eldenring_core:minor_erdtree",
+        "eldenring_core:ruins_limgrave"
+      ]
+    },
+    "terralith:forested_highlands": {
+      "9": [
+        "eldenring_core:minor_erdtree",
+        "eldenring_core:ruins_limgrave"
+      ]
+    },
+    "terralith:blooming_plateau": {
+      "9": [
+        "eldenring_core:minor_erdtree",
+        "eldenring_core:ruins_limgrave"
+      ]
+    },
+    "terralith:white_cliffs": {
+      "9": [
+        "eldenring_core:minor_erdtree",
+        "eldenring_core:ruins_limgrave",
+        "eldenring_core:ruins_liurnia",
+        "eldenring_core:liurnia_glintstone"
+      ]
+    },
+    "terralith:moonlight_valley": {
+      "9": [
+        "eldenring_core:minor_erdtree",
+        "eldenring_core:ruins_liurnia",
+        "eldenring_core:liurnia_glintstone"
+      ]
+    },
+    "terralith:orchid_swamp": {
+      "9": [
+        "eldenring_core:minor_erdtree",
+        "eldenring_core:ruins_liurnia",
+        "eldenring_core:liurnia_glintstone"
+      ]
+    },
+    "terralith:moonlight_grove": {
+      "9": [
+        "eldenring_core:minor_erdtree",
+        "eldenring_core:ruins_liurnia",
+        "eldenring_core:liurnia_glintstone"
+      ]
+    },
+    "biomesoplenty:wasteland": {
+      "9": [
+        "eldenring_core:minor_erdtree",
+        "eldenring_core:ruins_caelid",
+        "eldenring_core:caelid_rot_mushroom"
+      ]
+    },
+    "biomesoplenty:dead_forest": {
+      "9": [
+        "eldenring_core:minor_erdtree",
+        "eldenring_core:ruins_caelid",
+        "eldenring_core:caelid_rot_mushroom"
+      ]
+    },
+    "biomesoplenty:wasteland_steppe": {
+      "9": [
+        "eldenring_core:minor_erdtree",
+        "eldenring_core:ruins_caelid",
+        "eldenring_core:caelid_rot_mushroom"
+      ]
+    },
+    "regions_unexplored:golden_boreal_taiga": {
+      "9": [
+        "eldenring_core:minor_erdtree",
+        "eldenring_core:ruins_altus"
+      ]
+    },
+    "terralith:yellowstone": {
+      "9": [
+        "eldenring_core:minor_erdtree",
+        "eldenring_core:ruins_altus"
+      ]
+    },
+    "terralith:haze_mountain": {
+      "9": [
+        "eldenring_core:minor_erdtree",
+        "eldenring_core:ruins_altus"
+      ]
+    },
+    "terralith:sakura_grove": {
+      "9": [
+        "eldenring_core:minor_erdtree",
+        "eldenring_core:ruins_haligtree"
+      ]
+    },
+    "regions_unexplored:magnolia_woodland": {
+      "9": [
+        "eldenring_core:minor_erdtree",
+        "eldenring_core:ruins_haligtree"
+      ]
+    },
+    "terralith:lavender_forest": {
+      "9": [
+        "eldenring_core:minor_erdtree",
+        "eldenring_core:ruins_haligtree"
       ]
     }
   },
@@ -1868,10 +2793,10 @@
     {
       "region": "limgrave",
       "structure": "dungeons_arise:keep_kayra",
-      "boss": "eldenring_core:godrick",
+      "boss": "eldenring_core:margit",
       "arena": [
-        -1408,
-        3520
+        -2112,
+        5200
       ],
       "floor": "minecraft:mossy_stone_bricks",
       "trim": "minecraft:stone_brick_wall"
@@ -1881,8 +2806,8 @@
       "structure": "dungeons_arise:thornborn_towers",
       "boss": "eldenring_core:rennala",
       "arena": [
-        -3632,
-        -539
+        -5440,
+        -891
       ],
       "floor": "minecraft:dark_prismarine",
       "trim": "minecraft:blue_stained_glass"
@@ -1892,8 +2817,8 @@
       "structure": "eldenring_core:landmark/dragon_kings_fort",
       "boss": "eldenring_core:radahn",
       "arena": [
-        3216,
-        2876
+        4832,
+        4204
       ],
       "floor": "minecraft:red_sandstone",
       "trim": "minecraft:red_nether_bricks"
@@ -1903,8 +2828,8 @@
       "structure": "eldenring_core:landmark/leyndell_cathedral",
       "boss": "eldenring_core:morgott",
       "arena": [
-        288,
-        -3050
+        432,
+        -4666
       ],
       "floor": "minecraft:smooth_sandstone",
       "trim": "minecraft:gold_block"
@@ -1912,10 +2837,10 @@
     {
       "region": "gelmir",
       "structure": "eldenring_core:landmark/volcano_manor",
-      "boss": "eldenring_core:rykard",
+      "boss": "cataclysm:ignis",
       "arena": [
-        -3632,
-        -4368
+        -5440,
+        -6608
       ],
       "floor": "minecraft:magma_block",
       "trim": "minecraft:blackstone"
@@ -1923,10 +2848,10 @@
     {
       "region": "giants",
       "structure": "eldenring_core:landmark/giants_forge",
-      "boss": "eldenring_core:fire_giant",
+      "boss": "cataclysm:maledictus",
       "arena": [
-        3920,
-        -4787
+        5888,
+        -7235
       ],
       "floor": "minecraft:packed_ice",
       "trim": "minecraft:blue_ice"
@@ -1937,7 +2862,7 @@
       "boss": "eldenring_core:malenia",
       "arena": [
         0,
-        -6740
+        -10180
       ],
       "floor": "minecraft:calcite",
       "trim": "minecraft:cherry_leaves"
@@ -1947,8 +2872,8 @@
       "structure": "eldenring_core:landmark/leyndell_cathedral",
       "boss": "eldenring_core:radagon",
       "arena": [
-        288,
-        -3388
+        432,
+        -5004
       ],
       "floor": "minecraft:end_stone_bricks",
       "trim": "minecraft:obsidian",
@@ -2095,7 +3020,7 @@
       "minecraft:grass_block": "minecraft:coarse_dirt"
     }
   },
-  "_readme_custom_landmarks": "custom_landmarks: công trình boss chính/phụ dựng từ schematic (scripts/landmark_tiles.py cắt thành ô 16x16). main=true thay công trình mod ở tâm vùng. stair=true: đảo bay, dựng cầu thang xoắn từ mặt đất lên mép đảo.",
+  "_readme_custom_landmarks": "custom_landmarks: công trình boss chính/phụ dựng từ schematic (scripts/landmark_tiles.py cắt thành ô 16x16). main=true thay công trình mod ở tâm vùng. stair=true: đảo bay, dựng cầu thang xoắn từ mặt đất lên mép đảo. boss: boss phụ bên trong (khối điều khiển đấu trường đặt ở khoảng sàn rộng nhất); guards: lính canh lấy theo danh sách quái của biome tại chỗ (trừ creeper, enderman).",
   "custom_landmarks": [
     {
       "id": "dragon_kings_fort",
@@ -2104,10 +3029,11 @@
       "main": true,
       "source": "https://bloxelizer.com/schematics/dragon-king-s-fort",
       "pos": [
-        3216,
-        2656
+        4832,
+        3984
       ],
-      "stair": true
+      "stair": true,
+      "guards": true
     },
     {
       "id": "leyndell_cathedral",
@@ -2116,9 +3042,11 @@
       "main": true,
       "source": "team (abfielder Cologne Cathedral)",
       "pos": [
-        288,
-        -3216
-      ]
+        432,
+        -4832
+      ],
+      "boss": "eldenring_core:godfrey",
+      "guards": true
     },
     {
       "id": "volcano_manor",
@@ -2127,9 +3055,11 @@
       "main": true,
       "source": "team (abfielder Dark Fortress)",
       "pos": [
-        -3632,
-        -4480
-      ]
+        -5440,
+        -6720
+      ],
+      "boss": "eldenring_core:mohg",
+      "guards": true
     },
     {
       "id": "haligtree_sacred",
@@ -2139,7 +3069,7 @@
       "source": "team (abfielder Erdtree)",
       "pos": [
         0,
-        -6864
+        -10304
       ]
     },
     {
@@ -2149,8 +3079,8 @@
       "main": false,
       "source": "bloxelizer.com God Tree (lá rừng/sồi tự nhuộm vàng theo biome Altus)",
       "pos": [
-        -273,
-        -3504
+        -494,
+        -5307
       ]
     },
     {
@@ -2160,9 +3090,10 @@
       "main": true,
       "source": "abfielder.com id=10310 (Curse Hawkwind In-Ground Forge)",
       "pos": [
-        3920,
-        -4896
-      ]
+        5888,
+        -7344
+      ],
+      "guards": true
     },
     {
       "id": "floating_island",
@@ -2172,10 +3103,12 @@
       "lift": 90,
       "source": "bloxelizer.com Mythical Floating Island",
       "pos": [
-        -252,
-        -7182
+        -416,
+        -10829
       ],
-      "stair": true
+      "stair": true,
+      "boss": "eldenring_core:maliketh",
+      "guards": true
     },
     {
       "id": "end_hub",
@@ -2187,7 +3120,8 @@
         0
       ],
       "y": 40,
-      "source": "https://bloxelizer.com/schematics/end-hub"
+      "source": "https://bloxelizer.com/schematics/end-hub",
+      "guards": true
     }
   ],
   "_readme_underground_layers": "underground_layers: <vùng>: đá giữa min_y..max_y đổi thành block (kèm vân đá theo noise [noise, min, max, block]); áp dụng cho biome mặt đất + biome hang của vùng.",
@@ -2262,12 +3196,16 @@
     "endrem"
   ],
   "layout_tile": 65536,
-  "layout_scale_applied": {
-    "radius": 1.5,
-    "centre": 2.8
-  },
-  "_readme_disabled_placed_features": "disabled_placed_features: placed feature tắt hẳn (count 0). minecraft:end_spike: bỏ 10 cột obsidian để End Hub thay đảo chính.",
-  "disabled_placed_features": [
-    "minecraft:end_spike"
-  ]
+  "layout_scale_applied": [
+    {
+      "radius": 1.5,
+      "centre": 2.8
+    },
+    {
+      "radius": 1.65,
+      "centre": 1.5
+    }
+  ],
+  "_readme_disabled_placed_features": "disabled_placed_features: placed feature tắt hẳn (count 0). Trống: giữ 10 cột obsidian + pha lê End cho trận rồng (cột mọc xuyên End Hub).",
+  "disabled_placed_features": []
 }

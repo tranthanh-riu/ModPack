@@ -45,6 +45,7 @@ public class RegionDifficultyManager {
 
     public record RegionProfile(
             String displayName,
+            /** Translation key of the short line under the region title ("Tier IV · The Lava Volcano"). */
             String subtitle,
             ChatFormatting color,
             double hpMult,
@@ -55,25 +56,25 @@ public class RegionDifficultyManager {
     ) {}
 
     private static final RegionProfile LIMGRAVE = new RegionProfile(
-            "LIMGRAVE", "Tier I — Vùng Khởi Đầu (Máu x1.0 | Sát thương x1.0)",
+            "LIMGRAVE", "region.eldenring_core.limgrave.subtitle",
             ChatFormatting.GOLD, 1.0, 1.0, 0.0, false, false);
     private static final RegionProfile LIURNIA = new RegionProfile(
-            "LIURNIA OF THE LAKES", "Tier II — Vùng Đầm Lầy Ánh Trăng (Máu x1.5 | ST x1.35)",
+            "LIURNIA OF THE LAKES", "region.eldenring_core.liurnia.subtitle",
             ChatFormatting.AQUA, 1.5, 1.35, 2.0, false, false);
     private static final RegionProfile CAELID = new RegionProfile(
-            "CAELID", "Tier III — Vùng Đất Đỏ Scarlet Rot (Máu x2.2 | ST x1.75)",
+            "CAELID", "region.eldenring_core.caelid.subtitle",
             ChatFormatting.DARK_RED, 2.2, 1.75, 4.0, false, true);
     private static final RegionProfile ALTUS = new RegionProfile(
-            "ALTUS PLATEAU", "Tier IV — Cao Nguyên Hoàng Kim (Máu x2.6 | ST x2.0)",
+            "ALTUS PLATEAU", "region.eldenring_core.altus.subtitle",
             ChatFormatting.YELLOW, 2.6, 2.0, 6.0, false, false);
     private static final RegionProfile MT_GELMIR = new RegionProfile(
-            "MT. GELMIR", "Tier IV — Núi Lửa Dung Nham (Máu x2.8 | ST x2.1 | Kháng Lửa)",
+            "MT. GELMIR", "region.eldenring_core.gelmir.subtitle",
             ChatFormatting.RED, 2.8, 2.1, 6.0, true, false);
     private static final RegionProfile MOUNTAINTOPS = new RegionProfile(
-            "MOUNTAINTOPS OF THE GIANTS", "Tier V — Đỉnh Núi Người Khổng Lồ (Máu x3.5 | ST x2.5)",
+            "MOUNTAINTOPS OF THE GIANTS", "region.eldenring_core.giants.subtitle",
             ChatFormatting.WHITE, 3.5, 2.5, 10.0, false, false);
     private static final RegionProfile HALIGTREE = new RegionProfile(
-            "MIQUELLA'S HALIGTREE", "Tier VI — Vùng Endgame Khó Nhất (Máu x4.5 | ST x3.0)",
+            "MIQUELLA'S HALIGTREE", "region.eldenring_core.haligtree.subtitle",
             ChatFormatting.LIGHT_PURPLE, 4.5, 3.0, 12.0, false, false);
 
     private static final Map<String, RegionProfile> PROFILES = new HashMap<>();
@@ -196,17 +197,16 @@ public class RegionDifficultyManager {
             player.connection.send(new ClientboundSetTitleTextPacket(
                     Component.literal(profile.displayName()).withStyle(profile.color())
                             .withStyle(s -> s.withFont(HEADING_FONT))));
-            // Short subtitle under the big title ("Tier IV · Núi Lửa Dung Nham"); the multipliers in the
-            // brackets go to the action bar so the subtitle fits small screens.
-            String sub = profile.subtitle();
-            int cut = sub.indexOf(" (");
-            String shortSub = (cut > 0 ? sub.substring(0, cut) : sub).replace(" — ", " · ");
+            // Short subtitle under the big title; the multipliers go to the action bar so it fits small screens.
             player.connection.send(new ClientboundSetSubtitleTextPacket(
-                    Component.literal(shortSub).withStyle(ChatFormatting.GRAY)));
-            if (cut > 0 && sub.endsWith(")")) {
-                player.connection.send(new net.minecraft.network.protocol.game.ClientboundSetActionBarTextPacket(
-                        Component.literal(sub.substring(cut + 2, sub.length() - 1)).withStyle(profile.color())));
+                    Component.translatable(profile.subtitle()).withStyle(ChatFormatting.GRAY)));
+            Component stats = Component.translatable("region.eldenring_core.stats",
+                    String.valueOf(profile.hpMult()), String.valueOf(profile.dmgMult()));
+            if (profile.fireImmuneMobs()) {
+                stats = stats.copy().append(Component.translatable("region.eldenring_core.stats.fire"));
             }
+            player.connection.send(new net.minecraft.network.protocol.game.ClientboundSetActionBarTextPacket(
+                    stats.copy().withStyle(profile.color())));
             player.playSound(SoundEvents.AMBIENT_CAVE.get(), 0.7f, 0.85f);
         }
 

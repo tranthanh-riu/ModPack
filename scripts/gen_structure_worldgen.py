@@ -172,6 +172,11 @@ def load_jars():
                 TERRALITH_NOISE = sj(z.read(n))
             if n == "data/minecraft/dimension/overworld.json" and m["slug"] == "terralith":
                 TERRALITH_BIOMES[:] = [sj(z.read(n))["generator"]["biome_source"]]
+            tg = re.match(r"data/([^/]+)/tags/worldgen/biome/(.+)\.json$", n)
+            if tg:
+                d = sj(z.read(n))
+                if d:
+                    BIOME_TAGS.setdefault(f"{tg.group(1)}:{tg.group(2)}", []).extend(d.get("values", []))
             lm_ = re.match(r"data/([^/]+)/loot_modifiers/(.+)\.json$", n)
             if lm_:
                 MOD_LOOT_MODIFIERS[f"{lm_.group(1)}:{lm_.group(2)}"] = sj(z.read(n))
@@ -190,6 +195,39 @@ TERRALITH_NOISE = None
 TERRALITH_BIOMES = []  # Terralith's overworld multi_noise biome source (its ~95 biomes on its own climate)
 MOD_BIOMES = {}  # every biome JSON found in the pinned jars
 MOD_LOOT_MODIFIERS = {}  # every Forge global loot modifier JSON found in the pinned jars
+BIOME_TAGS = {}  # biome tag id -> values, merged from vanilla and every pinned jar (originals, not our overrides)
+VANILLA_JAR = os.path.expanduser("~/.gradle/caches/forge_gradle/minecraft_repo/versions/1.20.1/client-extra.jar")
+
+
+def load_vanilla_tags():
+    if not os.path.exists(VANILLA_JAR):
+        return
+    z = zipfile.ZipFile(VANILLA_JAR)
+    for n in z.namelist():
+        m = re.match(r"data/minecraft/tags/worldgen/biome/(.+)\.json$", n)
+        if m:
+            BIOME_TAGS.setdefault("minecraft:" + m.group(1), []).extend(json.loads(z.read(n)).get("values", []))
+
+
+def resolve_biomes(entry, seen=None):
+    """Biome ids behind a structure's "biomes" field (id, #tag or list), following nested tags."""
+    seen = seen if seen is not None else set()
+    if isinstance(entry, list):
+        out = set()
+        for e in entry:
+            out |= resolve_biomes(e, seen)
+        return out
+    if isinstance(entry, dict):
+        entry = entry.get("id", "")
+    if not isinstance(entry, str):
+        return set()
+    if entry.startswith("#"):
+        tag = entry[1:]
+        if tag in seen:
+            return set()
+        seen.add(tag)
+        return resolve_biomes(BIOME_TAGS.get(tag, []), seen)
+    return {entry}
 
 
 def data_path(kind, rid):
@@ -283,6 +321,8 @@ def main():
                "radius": u.get("pad_radius", 48 if terrain == "surface" else 24)}
         if terrain == "underground":
             pad["depth"] = 24
+        if "pad_max_y" in u:
+            pad["max_y"] = u["pad_max_y"]
         pads.append(pad)
     for cid, c in custom.items():
         if "y" in c or c.get("lift"):
@@ -370,8 +410,17 @@ def main():
     # instead of carrying the "ocean" biome over dry hills. Plan "wild": false turns it off.
     if plan.get("wild", True):
         # Terralith's own biome list: the terrain here IS Terralith's noise, so its biomes fit the land.
-        dim["generator"]["biome_source"]["wild"] = (TERRALITH_BIOMES[0] if TERRALITH_BIOMES else
-                                                    {"type": "minecraft:multi_noise", "preset": "minecraft:overworld"})
+        # Region biomes are left out so a patch of e.g. moonlight_valley in the wilds does not show the
+        # "LIURNIA" title, change difficulty or grow Liurnia's decorations; the climate neighbours fill in.
+        own = set()
+        for r in regions.values():
+            own |= set(r.get("biomes", [])) | ({r["cave"]} if r.get("cave") else set())
+        own -= set(regions.get("ocean", {}).get("biomes", []))
+        if TERRALITH_BIOMES:
+            src = TERRALITH_BIOMES[0]
+            dim["generator"]["biome_source"]["wild"] = {**src, "biomes": [b for b in src["biomes"] if b["biome"] not in own]}
+        else:
+            dim["generator"]["biome_source"]["wild"] = {"type": "minecraft:multi_noise", "preset": "minecraft:overworld"}
     else:
         dim["generator"]["biome_source"].pop("wild", None)
     # Region biome layout (main / sub1 / sub2 / cave) comes from the plan too.
@@ -445,10 +494,33 @@ def main():
 
     patches = plan.get("json_patch", {})
 
+    # Roaming (plan "roam", default on): besides its fixed spot, every structure that is not a region's
+    # main boss build also spawns at random like in a normal world, in the wild lands between the regions,
+    # but only in biomes its own mod allows (ships in oceans, desert ruins in deserts...).
+    load_vanilla_tags()
+    region_biomes = set()
+    for r in regions.values():
+        region_biomes |= set(r.get("biomes", [])) | ({r["cave"]} if r.get("cave") else set())
+    wild = {b["biome"] for b in (TERRALITH_BIOMES[0]["biomes"] if TERRALITH_BIOMES else [])} - region_biomes
+    main_builds = {lm["structure"] for lm in plan.get("landmarks", [])} |                   {u["id"] for u in plan["unique"] if u.get("kind") == "landmark"}
+    roaming = set()
+    if plan.get("roam", True):
+        roaming = (set(minors) | {sid for sid in uniques if sid not in main_builds and uniques[sid]["region"] != "the_end"})
+
+    def wild_values(sid):
+        if sid not in roaming:
+            return []
+        return sorted(resolve_biomes(structures[sid].get("biomes")) & wild)
+
     stale_tags = set()
+    n_roam = 0
     for sid in sorted(managed):
         st = structures[sid]
         values = target_values(sid)
+        extra = wild_values(sid)
+        if extra:
+            values = values + extra
+            n_roam += 1
         biomes = st.get("biomes")
         exclusive = isinstance(biomes, str) and biomes.startswith("#") and tag_users[biomes] == 1
         # A unique structure gets one attempt, so a random spawn_chance must not veto it.
@@ -482,8 +554,20 @@ def main():
             "structures": [{"structure": sid, "weight": 1}],
             "placement": {"type": "eldenring_core:fixed", "positions": [u["pos"]], "salt": salt,
                           # wide builds (big pad) keep ordinary structures further away than the default 7 chunks
-                          **({"exclusion_chunks": u["pad_radius"] // 16 + 3} if u.get("pad_radius", 0) > 64 else {})}}
+                          **({"exclusion_chunks": u["exclusion_chunks"]} if u.get("exclusion_chunks") else
+                             {"exclusion_chunks": u["pad_radius"] // 16 + 3} if u.get("pad_radius", 0) > 64 else {})}}
         touched.update(member.get(sid, []))
+    for sid in sorted(roaming & set(uniques)):
+        src = next((sets[x] for x in member.get(sid, []) if x in sets and sets[x].get("placement")), None)
+        if not src or not wild_values(sid):
+            continue
+        placement = json.loads(json.dumps(src["placement"]))
+        if placement.get("type") == "eldenring_core:fixed":
+            continue
+        placement["salt"] = (int(placement.get("salt", 0)) + 7919) % 2147483647   # not on the same grid as the mod's
+        out[data_path("worldgen/structure_set", "eldenring_core:roam/" + sid.replace(":", "/"))] = {
+            "structures": [{"structure": sid, "weight": 1}], "placement": placement}
+    log.append(f"  {n_roam} công trình sinh thêm ngẫu nhiên ở vùng hoang dã ({len(wild)} biome hoang dã)")
     for set_id in sorted(touched):
         repo_file = data_path("worldgen/structure_set", set_id)
         base = json.load(open(repo_file, encoding="utf-8")) if os.path.exists(repo_file) and repo_file not in prev_manifest() else sets[set_id]

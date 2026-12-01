@@ -1,0 +1,22 @@
+{
+  "structures": [
+    {
+      "structure": "bosses_of_miracle:dojo_ronin_kenji",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 40,
+    "separation": 12,
+    "salt": 1596650703,
+    "spread_type": "linear",
+    "frequency": 0.85,
+    "frequency_reduction_method": "default",
+    "locate_offset": [
+      0,
+      0,
+      0
+    ]
+  }
+}

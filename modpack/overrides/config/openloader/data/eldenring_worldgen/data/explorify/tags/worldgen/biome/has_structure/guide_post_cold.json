@@ -1,6 +1,11 @@
 {
   "replace": true,
   "values": [
-    "#eldenring_core:region_surface/giants"
+    "#eldenring_core:region_surface/giants",
+    "minecraft:frozen_peaks",
+    "minecraft:grove",
+    "minecraft:jagged_peaks",
+    "minecraft:meadow",
+    "minecraft:snowy_slopes"
   ]
 }

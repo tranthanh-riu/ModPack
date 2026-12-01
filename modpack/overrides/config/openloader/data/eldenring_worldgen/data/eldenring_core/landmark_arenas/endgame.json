@@ -1,7 +1,7 @@
 {
   "boss": "eldenring_core:radagon",
-  "x": 288,
-  "z": -3388,
+  "x": 432,
+  "z": -5004,
   "floor": "minecraft:end_stone_bricks",
   "trim": "minecraft:obsidian",
   "landmark": "eldenring_core:landmark/leyndell_cathedral",

@@ -3,6 +3,9 @@
   "values": [
     "#eldenring_core:region_surface/limgrave",
     "#eldenring_core:region_surface/caelid",
-    "#eldenring_core:region_surface/altus"
+    "#eldenring_core:region_surface/altus",
+    "minecraft:flower_forest",
+    "minecraft:forest",
+    "minecraft:windswept_forest"
   ]
 }

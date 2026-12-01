@@ -1,7 +1,7 @@
 {
-  "boss": "eldenring_core:godrick",
-  "x": -1408,
-  "z": 3520,
+  "boss": "eldenring_core:margit",
+  "x": -2112,
+  "z": 5200,
   "floor": "minecraft:mossy_stone_bricks",
   "trim": "minecraft:stone_brick_wall",
   "landmark": "dungeons_arise:keep_kayra"

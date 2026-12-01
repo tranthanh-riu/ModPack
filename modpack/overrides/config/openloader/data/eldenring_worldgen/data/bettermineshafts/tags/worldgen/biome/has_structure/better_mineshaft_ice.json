@@ -1,6 +1,10 @@
 {
   "replace": true,
   "values": [
-    "#eldenring_core:region/giants"
+    "#eldenring_core:region/giants",
+    "minecraft:frozen_peaks",
+    "minecraft:ice_spikes",
+    "terralith:glacial_chasm",
+    "terralith:skylands_winter"
   ]
 }

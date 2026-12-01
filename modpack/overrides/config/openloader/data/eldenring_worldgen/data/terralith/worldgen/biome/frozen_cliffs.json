@@ -94,7 +94,8 @@
       "minecraft:red_mushroom_normal",
       "minecraft:patch_sugar_cane",
       "minecraft:patch_pumpkin",
-      "eldenring_core:giants_ice_spike"
+      "eldenring_core:giants_ice_spike",
+      "eldenring_core:minor_erdtree"
     ],
     [
       "minecraft:freeze_top_layer"

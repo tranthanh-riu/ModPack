@@ -37,14 +37,16 @@ public record TerrainPadDensity(DensityFunction base, List<Pad> pads, double thr
      * @param depth 0 = the whole column below the level is solid; otherwise the pad only reaches
      *              this many blocks below it and the original terrain (caves) stays deeper down.
      */
-    public record Pad(int x, int z, int y, int radius, int blend, int depth) {
+    public record Pad(int x, int z, int y, int radius, int blend, int depth, int maxY) {
         public static final Codec<Pad> CODEC = RecordCodecBuilder.create(i -> i.group(
                 Codec.INT.fieldOf("x").forGetter(Pad::x),
                 Codec.INT.fieldOf("z").forGetter(Pad::z),
                 Codec.INT.fieldOf("y").forGetter(Pad::y),
                 Codec.INT.fieldOf("radius").forGetter(Pad::radius),
                 Codec.INT.optionalFieldOf("blend", 64).forGetter(Pad::blend),
-                Codec.INT.optionalFieldOf("depth", 0).forGetter(Pad::depth)
+                Codec.INT.optionalFieldOf("depth", 0).forGetter(Pad::depth),
+                // highest allowed level (structures that refuse high ground, e.g. Nightfall's Gate of Disaster)
+                Codec.INT.optionalFieldOf("max_y", Integer.MAX_VALUE).forGetter(Pad::maxY)
         ).apply(i, Pad::new));
 
         /** Largest distance the pad can affect (radius can wobble up to +30%). */
@@ -119,7 +121,7 @@ public record TerrainPadDensity(DensityFunction base, List<Pad> pads, double thr
                 surfaceAt(pad.x(), pad.z() + r), surfaceAt(pad.x(), pad.z() - r)};
         Arrays.sort(samples);
         // Upper-middle sample (2nd highest of 5): the landmark sits on the ground, not in a hollow.
-        int level = Math.max(pad.y(), samples[3]);
+        int level = Math.min(pad.maxY(), Math.max(pad.y(), samples[3]));
         LEVEL_CACHE.put(k, level);
         return level;
     }

@@ -3,20 +3,20 @@
 	group: ""
 	order_index: 0
 	filename: "limgrave"
-	title: "Limgrave"
+	title: "{\"translate\": \"eldenring_quests.chapter.limgrave\"}"
 	icon: "eldenring_core:site_of_grace"
 	default_quest_shape: ""
 	default_hide_dependency_lines: false
 	quests: [
 		{
 			id: "0BC95D3717421AF8"
-			title: "Đặt chân tới Limgrave"
+			title: "{\"translate\": \"eldenring_quests.limgrave.arrive\"}"
 			x: 0.0d
 			y: 0.0d
 			description: [
-				"Vùng khởi đầu. Đồng cỏ xanh, lâu đài Stormveil và Godrick the Grafted."
+				"{\"translate\": \"eldenring_quests.limgrave.blurb\"}"
 				""
-				"Mục tiêu: đi tới vùng này."
+				"{\"translate\": \"eldenring_quests.goal.arrive\"}"
 			]
 			dependencies: [ ]
 			tasks: [
@@ -38,12 +38,12 @@
 		}
 		{
 			id: "1AB1A1CA3B6EEE7D"
-			title: "Khám phá Lâu đài Stormveil (Keep Kayra)"
+			title: "{\"translate\": \"eldenring_quests.limgrave.landmark\"}"
 			x: 2.5d
 			y: 0.0d
 			description: [
-				"Công trình chính của vùng, tọa độ khoảng X -1408, Z 3360."
-				"Bên trong có nhiều rương loot."
+				"{\"translate\": \"eldenring_quests.limgrave.landmark.d1\"}"
+				"{\"translate\": \"eldenring_quests.landmark.loot\"}"
 			]
 			dependencies: [
 				"0BC95D3717421AF8"
@@ -74,12 +74,12 @@
 		}
 		{
 			id: "47B14F54C1932678"
-			title: "Hạ Godrick the Grafted"
+			title: "{\"translate\": \"eldenring_quests.limgrave.boss\"}"
 			x: 5.0d
 			y: 0.0d
 			description: [
-				"Boss chính của Limgrave. Đấu trường ở X -1408, Z 3520."
-				"Phần thưởng có 1 Great Rune (mắt End). Hạ boss này để mở vùng tiếp theo."
+				"{\"translate\": \"eldenring_quests.limgrave.boss.d1\"}"
+				"{\"translate\": \"eldenring_quests.boss.unlock\"}"
 			]
 			dependencies: [
 				"1AB1A1CA3B6EEE7D"
@@ -88,7 +88,7 @@
 				{
 					id: "4CC8C92084994038"
 					type: "kill"
-					entity: "eldenring_core:godrick"
+					entity: "eldenring_core:margit"
 					value: 1
 				}
 			]
@@ -131,11 +131,11 @@
 		}
 		{
 			id: "5FE77806877BABAC"
-			title: "Hạ Ferrous Wroughtnaut"
+			title: "{\"translate\": \"eldenring_quests.limgrave.side.mowziesmobs.wrought_chamber\"}"
 			x: -1.0d
 			y: 2.5d
 			description: [
-				"Boss phụ (không bắt buộc), dưới lòng đất, khoảng X -1591, Z 2757."
+				"{\"translate\": \"eldenring_quests.limgrave.side.mowziesmobs.wrought_chamber.d\"}"
 			]
 			dependencies: [
 				"0BC95D3717421AF8"
@@ -169,11 +169,11 @@
 		}
 		{
 			id: "62A70D6A535322F4"
-			title: "Hạ Supreme Bonescaller"
+			title: "{\"translate\": \"eldenring_quests.limgrave.side.born_in_chaos_v1.dark_tower_forest\"}"
 			x: 0.5d
 			y: 2.5d
 			description: [
-				"Boss phụ (không bắt buộc), trên mặt đất, khoảng X -1927, Z 3717."
+				"{\"translate\": \"eldenring_quests.limgrave.side.born_in_chaos_v1.dark_tower_forest.d\"}"
 			]
 			dependencies: [
 				"0BC95D3717421AF8"
@@ -207,11 +207,11 @@
 		}
 		{
 			id: "2D0B7E1D3BC94353"
-			title: "Hạ Door Knight"
+			title: "{\"translate\": \"eldenring_quests.limgrave.side.born_in_chaos_v1.observation_tower_forest\"}"
 			x: 2.0d
 			y: 2.5d
 			description: [
-				"Boss phụ (không bắt buộc), trên mặt đất, khoảng X -1207, Z 3957."
+				"{\"translate\": \"eldenring_quests.limgrave.side.born_in_chaos_v1.observation_tower_forest.d\"}"
 			]
 			dependencies: [
 				"0BC95D3717421AF8"
@@ -245,11 +245,11 @@
 		}
 		{
 			id: "7A57F10AF26B0055"
-			title: "Hạ Nerakyss, the Kraken"
+			title: "{\"translate\": \"eldenring_quests.limgrave.side.block_factorys_bosses.kraken_ship\"}"
 			x: 3.5d
 			y: 2.5d
 			description: [
-				"Boss phụ (không bắt buộc), trên mặt đất, khoảng X -3286, Z 3360."
+				"{\"translate\": \"eldenring_quests.limgrave.side.block_factorys_bosses.kraken_ship.d\"}"
 			]
 			dependencies: [
 				"0BC95D3717421AF8"
@@ -283,11 +283,11 @@
 		}
 		{
 			id: "1874B33B72C82065"
-			title: "Hạ Arterius, the Last Watcher"
+			title: "{\"translate\": \"eldenring_quests.limgrave.side.nightfall_invade.ancient_church\"}"
 			x: 5.0d
 			y: 2.5d
 			description: [
-				"Boss phụ (không bắt buộc), trên mặt đất, khoảng X -2695, Z 2973."
+				"{\"translate\": \"eldenring_quests.limgrave.side.nightfall_invade.ancient_church.d\"}"
 			]
 			dependencies: [
 				"0BC95D3717421AF8"
@@ -321,11 +321,11 @@
 		}
 		{
 			id: "79503F08A50C8F7D"
-			title: "Hạ Brad, the Scarlet Hunter"
+			title: "{\"translate\": \"eldenring_quests.limgrave.side.nightfall_invade.gate_of_disaster\"}"
 			x: 6.5d
 			y: 2.5d
 			description: [
-				"Boss phụ (không bắt buộc), trên mặt đất, khoảng X -2479, Z 3573."
+				"{\"translate\": \"eldenring_quests.limgrave.side.nightfall_invade.gate_of_disaster.d\"}"
 			]
 			dependencies: [
 				"0BC95D3717421AF8"

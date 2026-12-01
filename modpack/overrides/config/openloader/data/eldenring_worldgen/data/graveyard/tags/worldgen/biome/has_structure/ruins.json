@@ -3,6 +3,7 @@
   "values": [
     "#eldenring_core:region_surface/limgrave",
     "#eldenring_core:region_surface/liurnia",
-    "#eldenring_core:region_surface/altus"
+    "#eldenring_core:region_surface/altus",
+    "minecraft:forest"
   ]
 }

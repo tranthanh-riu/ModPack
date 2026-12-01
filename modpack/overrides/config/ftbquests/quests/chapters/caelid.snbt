@@ -3,20 +3,20 @@
 	group: ""
 	order_index: 2
 	filename: "caelid"
-	title: "Caelid"
+	title: "{\"translate\": \"eldenring_quests.chapter.caelid\"}"
 	icon: "eldenring_core:starscourge_greatsword"
 	default_quest_shape: ""
 	default_hide_dependency_lines: false
 	quests: [
 		{
 			id: "4D8DED7474B430A5"
-			title: "Đặt chân tới Caelid"
+			title: "{\"translate\": \"eldenring_quests.caelid.arrive\"}"
 			x: 0.0d
 			y: 0.0d
 			description: [
-				"Vùng đất đỏ thối rữa vì Scarlet Rot. Radahn chờ ở pháo đài rồng."
+				"{\"translate\": \"eldenring_quests.caelid.blurb\"}"
 				""
-				"Mục tiêu: đi tới vùng này."
+				"{\"translate\": \"eldenring_quests.goal.arrive\"}"
 			]
 			dependencies: [
 				"60C233C2A73DA477"
@@ -40,12 +40,12 @@
 		}
 		{
 			id: "0D9C5825E5CAE0EF"
-			title: "Khám phá Pháo đài Radahn"
+			title: "{\"translate\": \"eldenring_quests.caelid.landmark\"}"
 			x: 2.5d
 			y: 0.0d
 			description: [
-				"Công trình chính của vùng, tọa độ khoảng X 3216, Z 2656."
-				"Bên trong có nhiều rương loot."
+				"{\"translate\": \"eldenring_quests.caelid.landmark.d1\"}"
+				"{\"translate\": \"eldenring_quests.landmark.loot\"}"
 			]
 			dependencies: [
 				"4D8DED7474B430A5"
@@ -76,12 +76,12 @@
 		}
 		{
 			id: "2DFD84CFB415049C"
-			title: "Hạ Starscourge Radahn"
+			title: "{\"translate\": \"eldenring_quests.caelid.boss\"}"
 			x: 5.0d
 			y: 0.0d
 			description: [
-				"Boss chính của Caelid. Đấu trường ở X 3216, Z 2876."
-				"Phần thưởng có 1 Great Rune (mắt End). Hạ boss này để mở vùng tiếp theo."
+				"{\"translate\": \"eldenring_quests.caelid.boss.d1\"}"
+				"{\"translate\": \"eldenring_quests.boss.unlock\"}"
 			]
 			dependencies: [
 				"0D9C5825E5CAE0EF"
@@ -133,11 +133,11 @@
 		}
 		{
 			id: "3B704201273052C2"
-			title: "Hạ Ancient Remnant"
+			title: "{\"translate\": \"eldenring_quests.caelid.side.cataclysm.cursed_pyramid\"}"
 			x: -1.0d
 			y: 2.5d
 			description: [
-				"Boss phụ (không bắt buộc), trên mặt đất, khoảng X 3303, Z 2032."
+				"{\"translate\": \"eldenring_quests.caelid.side.cataclysm.cursed_pyramid.d\"}"
 			]
 			dependencies: [
 				"4D8DED7474B430A5"
@@ -171,11 +171,11 @@
 		}
 		{
 			id: "499D056712211BFC"
-			title: "Hạ Umvuthi, the Sunbird"
+			title: "{\"translate\": \"eldenring_quests.caelid.side.mowziesmobs.umvuthana_grove\"}"
 			x: 0.5d
 			y: 2.5d
 			description: [
-				"Boss phụ (không bắt buộc), trên mặt đất, khoảng X 3303, Z 3280."
+				"{\"translate\": \"eldenring_quests.caelid.side.mowziesmobs.umvuthana_grove.d\"}"
 			]
 			dependencies: [
 				"4D8DED7474B430A5"
@@ -209,11 +209,11 @@
 		}
 		{
 			id: "07593D95A7C994E2"
-			title: "Hạ Wadjet"
+			title: "{\"translate\": \"eldenring_quests.caelid.side.cataclysm.desert_site\"}"
 			x: 2.0d
 			y: 2.5d
 			description: [
-				"Boss phụ (không bắt buộc), trên mặt đất, khoảng X 2655, Z 2368."
+				"{\"translate\": \"eldenring_quests.caelid.side.cataclysm.desert_site.d\"}"
 			]
 			dependencies: [
 				"4D8DED7474B430A5"
@@ -247,11 +247,11 @@
 		}
 		{
 			id: "5B0E0A48D9AD1562"
-			title: "Khám phá Desert Occupied Village"
+			title: "{\"translate\": \"eldenring_quests.caelid.side.cataclysm.desert_occupied_village\"}"
 			x: 3.5d
 			y: 2.5d
 			description: [
-				"Dungeon phụ (không bắt buộc), trên mặt đất, khoảng X 3831, Z 2512."
+				"{\"translate\": \"eldenring_quests.caelid.side.cataclysm.desert_occupied_village.d\"}"
 			]
 			dependencies: [
 				"4D8DED7474B430A5"
@@ -284,11 +284,11 @@
 		}
 		{
 			id: "65B95DA50E1F9525"
-			title: "Hạ Hadean Enforcer"
+			title: "{\"translate\": \"eldenring_quests.caelid.side.hadean_breathe.enforcer_arena\"}"
 			x: 5.0d
 			y: 2.5d
 			description: [
-				"Boss phụ (không bắt buộc), dưới lòng đất, khoảng X 3687, Z 3760."
+				"{\"translate\": \"eldenring_quests.caelid.side.hadean_breathe.enforcer_arena.d\"}"
 			]
 			dependencies: [
 				"4D8DED7474B430A5"
@@ -322,11 +322,11 @@
 		}
 		{
 			id: "37BB5030DEEA4F2A"
-			title: "Hạ Sirok, the Sandworm"
+			title: "{\"translate\": \"eldenring_quests.caelid.side.block_factorys_bosses.sandworm_nest\"}"
 			x: 6.5d
 			y: 2.5d
 			description: [
-				"Boss phụ (không bắt buộc), trên mặt đất, khoảng X 2823, Z 1888."
+				"{\"translate\": \"eldenring_quests.caelid.side.block_factorys_bosses.sandworm_nest.d\"}"
 			]
 			dependencies: [
 				"4D8DED7474B430A5"

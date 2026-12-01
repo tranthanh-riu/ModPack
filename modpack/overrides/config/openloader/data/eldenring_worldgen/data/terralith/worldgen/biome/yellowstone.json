@@ -96,7 +96,9 @@
       "minecraft:red_mushroom_normal",
       "minecraft:patch_sugar_cane",
       "minecraft:patch_pumpkin",
-      "minecraft:patch_berry_common"
+      "minecraft:patch_berry_common",
+      "eldenring_core:minor_erdtree",
+      "eldenring_core:ruins_altus"
     ],
     [
       "minecraft:freeze_top_layer"

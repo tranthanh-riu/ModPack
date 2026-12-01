@@ -1,6 +1,8 @@
 {
   "replace": true,
   "values": [
-    "#eldenring_core:region_surface/haligtree"
+    "#eldenring_core:region_surface/haligtree",
+    "terralith:rocky_jungle",
+    "terralith:sakura_valley"
   ]
 }

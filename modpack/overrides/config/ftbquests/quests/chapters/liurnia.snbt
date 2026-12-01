@@ -3,20 +3,20 @@
 	group: ""
 	order_index: 1
 	filename: "liurnia"
-	title: "Liurnia of the Lakes"
+	title: "{\"translate\": \"eldenring_quests.chapter.liurnia\"}"
 	icon: "eldenring_core:moonveil"
 	default_quest_shape: ""
 	default_hide_dependency_lines: false
 	quests: [
 		{
 			id: "645AC21CB73842BC"
-			title: "Đặt chân tới Liurnia of the Lakes"
+			title: "{\"translate\": \"eldenring_quests.liurnia.arrive\"}"
 			x: 0.0d
 			y: 0.0d
 			description: [
-				"Hồ nước dưới ánh trăng, học viện Raya Lucaria và Rennala."
+				"{\"translate\": \"eldenring_quests.liurnia.blurb\"}"
 				""
-				"Mục tiêu: đi tới vùng này."
+				"{\"translate\": \"eldenring_quests.goal.arrive\"}"
 			]
 			dependencies: [
 				"47B14F54C1932678"
@@ -40,12 +40,12 @@
 		}
 		{
 			id: "15A01D4D46448FDF"
-			title: "Khám phá Học viện Raya Lucaria (Thornborn Towers)"
+			title: "{\"translate\": \"eldenring_quests.liurnia.landmark\"}"
 			x: 2.5d
 			y: 0.0d
 			description: [
-				"Công trình chính của vùng, tọa độ khoảng X -3632, Z -704."
-				"Bên trong có nhiều rương loot."
+				"{\"translate\": \"eldenring_quests.liurnia.landmark.d1\"}"
+				"{\"translate\": \"eldenring_quests.landmark.loot\"}"
 			]
 			dependencies: [
 				"645AC21CB73842BC"
@@ -76,12 +76,12 @@
 		}
 		{
 			id: "60C233C2A73DA477"
-			title: "Hạ Rennala, Queen of the Full Moon"
+			title: "{\"translate\": \"eldenring_quests.liurnia.boss\"}"
 			x: 5.0d
 			y: 0.0d
 			description: [
-				"Boss chính của Liurnia of the Lakes. Đấu trường ở X -3632, Z -539."
-				"Phần thưởng có 1 Great Rune (mắt End). Hạ boss này để mở vùng tiếp theo."
+				"{\"translate\": \"eldenring_quests.liurnia.boss.d1\"}"
+				"{\"translate\": \"eldenring_quests.boss.unlock\"}"
 			]
 			dependencies: [
 				"15A01D4D46448FDF"
@@ -133,11 +133,11 @@
 		}
 		{
 			id: "5A486D552EB4CBA1"
-			title: "Hạ Night Lich"
+			title: "{\"translate\": \"eldenring_quests.liurnia.side.bosses_of_mass_destruction.lich_tower\"}"
 			x: -1.0d
 			y: 2.5d
 			description: [
-				"Boss phụ (không bắt buộc), trên mặt đất, khoảng X -3953, Z -161."
+				"{\"translate\": \"eldenring_quests.liurnia.side.bosses_of_mass_destruction.lich_tower.d\"}"
 			]
 			dependencies: [
 				"645AC21CB73842BC"
@@ -171,11 +171,11 @@
 		}
 		{
 			id: "3733E1615BBFC280"
-			title: "Hạ Ender Guardian"
+			title: "{\"translate\": \"eldenring_quests.liurnia.side.cataclysm.ruined_citadel\"}"
 			x: 0.5d
 			y: 2.5d
 			description: [
-				"Boss phụ (không bắt buộc), trên mặt đất, khoảng X -3089, Z -1025."
+				"{\"translate\": \"eldenring_quests.liurnia.side.cataclysm.ruined_citadel.d\"}"
 			]
 			dependencies: [
 				"645AC21CB73842BC"
@@ -209,11 +209,11 @@
 		}
 		{
 			id: "6214730971165F52"
-			title: "Hạ The Leviathan"
+			title: "{\"translate\": \"eldenring_quests.liurnia.side.cataclysm.sunken_city\"}"
 			x: 2.0d
 			y: 2.5d
 			description: [
-				"Boss phụ (không bắt buộc), trên mặt đất, khoảng X -5294, Z -704. Phần thưởng có 1 Great Rune (mắt End)."
+				"{\"translate\": \"eldenring_quests.liurnia.side.cataclysm.sunken_city.d\"}"
 			]
 			dependencies: [
 				"645AC21CB73842BC"
@@ -256,11 +256,11 @@
 		}
 		{
 			id: "49AF7A602E5F476A"
-			title: "Hạ Ashlord, the Infernal Dragon"
+			title: "{\"translate\": \"eldenring_quests.liurnia.side.block_factorys_bosses.dragon_tower\"}"
 			x: 3.5d
 			y: 2.5d
 			description: [
-				"Boss phụ (không bắt buộc), trên mặt đất, khoảng X -4145, Z -1721."
+				"{\"translate\": \"eldenring_quests.liurnia.side.block_factorys_bosses.dragon_tower.d\"}"
 			]
 			dependencies: [
 				"645AC21CB73842BC"

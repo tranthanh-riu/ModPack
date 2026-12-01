@@ -3,20 +3,20 @@
 	group: ""
 	order_index: 3
 	filename: "altus"
-	title: "Altus Plateau"
+	title: "{\"translate\": \"eldenring_quests.chapter.altus\"}"
 	icon: "eldenring_core:sword_of_night_and_flame"
 	default_quest_shape: ""
 	default_hide_dependency_lines: false
 	quests: [
 		{
 			id: "0F1C73C625DBBBC3"
-			title: "Đặt chân tới Altus Plateau"
+			title: "{\"translate\": \"eldenring_quests.altus.arrive\"}"
 			x: 0.0d
 			y: 0.0d
 			description: [
-				"Cao nguyên hoàng kim và kinh đô Leyndell của Morgott."
+				"{\"translate\": \"eldenring_quests.altus.blurb\"}"
 				""
-				"Mục tiêu: đi tới vùng này."
+				"{\"translate\": \"eldenring_quests.goal.arrive\"}"
 			]
 			dependencies: [
 				"2DFD84CFB415049C"
@@ -40,12 +40,12 @@
 		}
 		{
 			id: "2FCA6AD0600EE61B"
-			title: "Khám phá Kinh đô Leyndell"
+			title: "{\"translate\": \"eldenring_quests.altus.landmark\"}"
 			x: 2.5d
 			y: 0.0d
 			description: [
-				"Công trình chính của vùng, tọa độ khoảng X 288, Z -3216."
-				"Bên trong có nhiều rương loot."
+				"{\"translate\": \"eldenring_quests.altus.landmark.d1\"}"
+				"{\"translate\": \"eldenring_quests.landmark.loot\"}"
 			]
 			dependencies: [
 				"0F1C73C625DBBBC3"
@@ -76,12 +76,12 @@
 		}
 		{
 			id: "5D8E34D50A534AA8"
-			title: "Hạ Morgott, the Omen King"
+			title: "{\"translate\": \"eldenring_quests.altus.boss\"}"
 			x: 5.0d
 			y: 0.0d
 			description: [
-				"Boss chính của Altus Plateau. Đấu trường ở X 288, Z -3050."
-				"Phần thưởng có 1 Great Rune (mắt End). Hạ boss này để mở vùng tiếp theo."
+				"{\"translate\": \"eldenring_quests.altus.boss.d1\"}"
+				"{\"translate\": \"eldenring_quests.boss.unlock\"}"
 			]
 			dependencies: [
 				"2FCA6AD0600EE61B"
@@ -133,11 +133,11 @@
 		}
 		{
 			id: "2F911DBB9D489311"
-			title: "Hạ The Harbinger"
+			title: "{\"translate\": \"eldenring_quests.altus.side.cataclysm.ancient_factory\"}"
 			x: -1.0d
 			y: 2.5d
 			description: [
-				"Boss phụ (không bắt buộc), dưới lòng đất, khoảng X 375, Z -3840. Phần thưởng có 1 Great Rune (mắt End)."
+				"{\"translate\": \"eldenring_quests.altus.side.cataclysm.ancient_factory.d\"}"
 			]
 			dependencies: [
 				"0F1C73C625DBBBC3"

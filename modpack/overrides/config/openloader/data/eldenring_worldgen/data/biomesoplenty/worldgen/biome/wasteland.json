@@ -84,7 +84,10 @@
       "minecraft:glow_lichen",
       "biomesoplenty:trees_wasteland",
       "biomesoplenty:flower_wasteland",
-      "biomesoplenty:wasteland_grass_2"
+      "biomesoplenty:wasteland_grass_2",
+      "eldenring_core:minor_erdtree",
+      "eldenring_core:ruins_caelid",
+      "eldenring_core:caelid_rot_mushroom"
     ],
     [
       "minecraft:freeze_top_layer"

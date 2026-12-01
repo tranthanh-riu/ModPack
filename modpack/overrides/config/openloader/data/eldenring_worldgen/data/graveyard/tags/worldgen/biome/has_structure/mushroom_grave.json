@@ -2,6 +2,16 @@
   "replace": true,
   "values": [
     "#eldenring_core:region_surface/caelid",
-    "#eldenring_core:region_surface/haligtree"
+    "#eldenring_core:region_surface/haligtree",
+    "minecraft:bamboo_jungle",
+    "minecraft:jungle",
+    "minecraft:sparse_jungle",
+    "terralith:amethyst_canyon",
+    "terralith:amethyst_rainforest",
+    "terralith:jungle_mountains",
+    "terralith:mirage_isles",
+    "terralith:rocky_jungle",
+    "terralith:skylands_summer",
+    "terralith:tropical_jungle"
   ]
 }

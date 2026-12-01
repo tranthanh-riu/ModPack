@@ -80,16 +80,17 @@ def generate():
     try:
         for i, u in enumerate(TARGETS, 1):
             x, z = u["pos"]
+            dim = "minecraft:the_end" if u.get("region") == "the_end" else DIM
             r = RADIUS_CHUNKS * 16
             x0, z0, x1, z1 = x - r, z - r, x + r, z + r
-            rcon.command(f"execute in {DIM} run forceload add {x0} {z0} {x1} {z1}")
+            rcon.command(f"execute in {dim} run forceload add {x0} {z0} {x1} {z1}")
             t1 = time.time()
             probes = [(x, z), (x0, z0), (x1, z1), (x0, z1), (x1, z0)]
             while time.time() - t1 < 180:
-                if all("passed" in (rcon.command(f"execute in {DIM} if loaded {px} 0 {pz}") or "").lower() for px, pz in probes):
+                if all("passed" in (rcon.command(f"execute in {dim} if loaded {px} 0 {pz}") or "").lower() for px, pz in probes):
                     break
                 time.sleep(0.5)
-            rcon.command(f"execute in {DIM} run forceload remove all")
+            rcon.command(f"execute in {dim} run forceload remove all")
             print(f"  [{i:2d}/{len(TARGETS)}] {u['id']} ({time.time() - t1:.1f}s)")
         rcon.command("save-all flush")
         time.sleep(3)

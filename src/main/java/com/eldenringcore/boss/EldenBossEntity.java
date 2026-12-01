@@ -61,6 +61,46 @@ public abstract class EldenBossEntity extends Monster implements GeoEntity {
     protected float currentPoise = 100.0f;
     protected int ticksSinceLastHit = 0;
 
+    /** Combo chaining: the move to start right after the current one recovers (see {@link #queueFollowUp}). */
+    private String followUpId = null;
+    /** Delayed effects (blooms, second waves...), run by tick count. */
+    private final List<Object[]> scheduled = new ArrayList<>();
+
+    /** Chain another move straight after this one (skips the approach step if it is in range). */
+    public void queueFollowUp(String moveId) {
+        this.followUpId = moveId;
+    }
+
+    /** Start a move right now (counter attacks, punishes), if it exists. */
+    public void forceMove(String moveId) {
+        for (BossAttackMove move : this.moveset) {
+            if (move.id().equals(moveId)) {
+                this.currentMove = move;
+                this.getNavigation().stop();
+                this.enterState(BossState.TELEGRAPH);
+                return;
+            }
+        }
+    }
+
+    /** Run {@code task} after {@code delayTicks} (only while the boss is alive). */
+    public void schedule(int delayTicks, Runnable task) {
+        this.scheduled.add(new Object[]{this.tickCount + delayTicks, task});
+    }
+
+    /** A warning ring on the ground (fair telegraph for area attacks). */
+    public void groundTelegraph(Vec3 centre, double radius, ParticleOptions particle) {
+        if (!(this.level() instanceof ServerLevel serverLevel)) {
+            return;
+        }
+        int points = (int) Math.max(12, radius * 8);
+        for (int i = 0; i < points; i++) {
+            double a = Math.PI * 2 * i / points;
+            serverLevel.sendParticles(particle, centre.x + Math.cos(a) * radius, centre.y + 0.15, centre.z + Math.sin(a) * radius,
+                    1, 0, 0, 0, 0);
+        }
+    }
+
     protected EldenBossEntity(EntityType<? extends Monster> type, Level level, Component bossTitle, BossEvent.BossBarColor barColor) {
         super(type, level);
         this.bossEvent = new ServerBossEvent(bossTitle, barColor, BossEvent.BossBarOverlay.PROGRESS);
@@ -179,6 +219,19 @@ public abstract class EldenBossEntity extends Monster implements GeoEntity {
         super.customServerAiStep();
         this.bossEvent.setProgress(this.getHealth() / this.getMaxHealth());
 
+        if (!this.scheduled.isEmpty()) {
+            List<Object[]> due = new ArrayList<>();
+            for (Object[] job : this.scheduled) {
+                if ((int) job[0] <= this.tickCount) {
+                    due.add(job);
+                }
+            }
+            this.scheduled.removeAll(due);
+            for (Object[] job : due) {
+                ((Runnable) job[1]).run();
+            }
+        }
+
         this.ticksSinceLastHit++;
         if (this.ticksSinceLastHit > 120 && this.currentPoise < this.maxPoise) {
             this.currentPoise = Math.min(this.maxPoise, this.currentPoise + 1.5f);
@@ -271,8 +324,23 @@ public abstract class EldenBossEntity extends Monster implements GeoEntity {
             case RECOVERY -> {
                 this.getNavigation().stop();
                 int recovery = this.currentMove != null ? this.currentMove.recoveryTicks() : 15;
+                if (this.followUpId != null) {
+                    recovery = Math.min(recovery, 6);   // a combo flows into the next move
+                }
                 if (this.stateTick >= recovery) {
+                    String next = this.followUpId;
+                    this.followUpId = null;
                     this.currentMove = null;
+                    if (next != null && target != null) {
+                        double distSqr = this.distanceToSqr(target);
+                        for (BossAttackMove move : this.moveset) {
+                            if (move.id().equals(next) && move.canUse(this, distSqr)) {
+                                this.currentMove = move;
+                                this.enterState(BossState.TELEGRAPH);
+                                return;
+                            }
+                        }
+                    }
                     this.enterState(BossState.APPROACH);
                 }
             }
@@ -354,6 +422,7 @@ public abstract class EldenBossEntity extends Monster implements GeoEntity {
     }
 
     protected void triggerPhaseTwo() {
+        this.followUpId = null;
         this.phaseTwo = true;
         this.entityData.set(DATA_PHASE_TWO, true);
         this.currentMove = null;

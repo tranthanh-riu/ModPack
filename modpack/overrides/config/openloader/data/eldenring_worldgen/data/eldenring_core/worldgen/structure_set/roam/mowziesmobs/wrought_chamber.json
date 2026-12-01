@@ -1,0 +1,15 @@
+{
+  "structures": [
+    {
+      "structure": "mowziesmobs:wrought_chamber",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "salt": 23225266,
+    "separation": 5,
+    "spacing": 15,
+    "spread_type": "triangular"
+  }
+}

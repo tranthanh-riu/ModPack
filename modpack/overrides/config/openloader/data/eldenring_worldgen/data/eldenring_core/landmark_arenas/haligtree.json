@@ -1,7 +1,7 @@
 {
   "boss": "eldenring_core:malenia",
   "x": 0,
-  "z": -6740,
+  "z": -10180,
   "floor": "minecraft:calcite",
   "trim": "minecraft:cherry_leaves",
   "landmark": "eldenring_core:landmark/haligtree_sacred"

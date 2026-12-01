@@ -81,6 +81,15 @@ public class FixedStructurePlacement extends RandomSpreadStructurePlacement {
         nearUnique = near;
     }
 
+    /** The chunks this placement uses, packed as ChunkPos longs. */
+    public java.util.Set<Long> chunkLongs() {
+        java.util.Set<Long> out = new HashSet<>();
+        for (ChunkPos c : this.chunks) {
+            out.add(c.toLong());
+        }
+        return out;
+    }
+
     /** True when an ordinary structure starting in this chunk would crowd a unique structure. */
     public static boolean isNearUnique(int chunkX, int chunkZ) {
         return nearUnique.contains(ChunkPos.asLong(chunkX, chunkZ));

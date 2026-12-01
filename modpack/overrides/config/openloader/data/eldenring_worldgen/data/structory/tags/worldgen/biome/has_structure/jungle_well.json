@@ -1,6 +1,11 @@
 {
   "replace": true,
   "values": [
-    "#eldenring_core:region_surface/haligtree"
+    "#eldenring_core:region_surface/haligtree",
+    "minecraft:bamboo_jungle",
+    "minecraft:jungle",
+    "minecraft:sparse_jungle",
+    "terralith:amethyst_rainforest",
+    "terralith:rocky_jungle"
   ]
 }

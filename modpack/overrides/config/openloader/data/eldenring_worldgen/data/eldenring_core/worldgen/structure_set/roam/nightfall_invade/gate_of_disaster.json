@@ -1,0 +1,14 @@
+{
+  "structures": [
+    {
+      "structure": "nightfall_invade:gate_of_disaster",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 70,
+    "separation": 45,
+    "salt": 995573
+  }
+}

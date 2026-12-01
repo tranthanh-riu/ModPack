@@ -334,7 +334,68 @@ def find_access(solid, ground):
     return best[1] if best else None
 
 
-def convert(lid, src, known, tables=None, stair=False):
+def stand_cells(solid):
+    """(y, z, x) cells a mob can stand in: solid below, 3 free blocks."""
+    sy = solid.shape[0]
+    ok = np.zeros_like(solid)
+    ok[1:sy - 2] = solid[0:sy - 3] & ~solid[1:sy - 2] & ~solid[2:sy - 1] & ~solid[3:sy]
+    return ok
+
+
+def find_boss_spot(solid, ground):
+    """The roomiest floor of the build for a boss fight: the stand cell with the most stand cells
+    within 10 blocks on the same floor (+-1), a little biased to the middle. [x, y, z] or None."""
+    ok = stand_cells(solid)
+    sy, sz, sx = ok.shape
+    best, best_score = None, -1.0
+    r = 10
+    for y in range(ground, sy - 3):
+        layer = ok[y] | (ok[y - 1] if y > 0 else False) | (ok[y + 1] if y + 1 < sy else False)
+        if layer.sum() < 120:
+            continue
+        cs = np.pad(layer.cumsum(0).cumsum(1), ((1, 0), (1, 0)))
+        zz, xx = np.nonzero(ok[y])
+        if len(zz) == 0:
+            continue
+        z0, z1 = np.clip(zz - r, 0, sz), np.clip(zz + r + 1, 0, sz)
+        x0, x1 = np.clip(xx - r, 0, sx), np.clip(xx + r + 1, 0, sx)
+        room = cs[z1, x1] - cs[z0, x1] - cs[z1, x0] + cs[z0, x0]
+        centre = 1.0 - 0.25 * np.hypot((zz - sz / 2) / sz, (xx - sx / 2) / sx)
+        score = room * centre
+        i = int(np.argmax(score))
+        if score[i] > best_score:
+            best_score, best = score[i], [int(xx[i]), int(y), int(zz[i])]
+    return best
+
+
+def find_guard_spots(solid, count, avoid):
+    """`count` roofed stand cells spread over the build (farthest-point sampling), not on `avoid`."""
+    if count <= 0:
+        return []
+    ok = stand_cells(solid)
+    roofed = np.flip(np.logical_or.accumulate(np.flip(solid, axis=0), axis=0), axis=0)
+    sy = solid.shape[0]
+    cover = np.zeros_like(ok)
+    cover[:sy - 3] = roofed[3:]
+    spots = np.argwhere(ok & cover)
+    if len(spots) == 0:
+        return []
+    rng = np.random.default_rng(len(spots))
+    spots = spots[rng.choice(len(spots), size=min(6000, len(spots)), replace=False)]
+    pts = spots.astype(np.float64)
+    first = int(np.argmin(pts[:, 0]))
+    picked = [first]
+    dist = ((pts - pts[first]) ** 2).sum(axis=1)
+    if avoid:
+        dist = np.minimum(dist, ((pts - np.array([avoid[1], avoid[2], avoid[0]])) ** 2).sum(axis=1))
+    while len(picked) < min(count, len(spots)):
+        nxt = int(np.argmax(dist))
+        picked.append(nxt)
+        dist = np.minimum(dist, ((pts - pts[nxt]) ** 2).sum(axis=1))
+    return [[int(x), int(y), int(z)] for (y, z, x) in spots[picked]]
+
+
+def convert(lid, src, known, tables=None, stair=False, boss=None, guards=False):
     (sx, sy, sz), palette, grid = (read_litematic if src.endswith(".litematic") else read_schem)(src)
     fixed, remapped = [], set()
     for name, props in palette:
@@ -364,6 +425,9 @@ def convert(lid, src, known, tables=None, stair=False):
         elif started or y >= 8:
             break
 
+    # Side boss arena spot and roofed guard spots (plan custom_landmarks "boss" / "guards").
+    boss_spot = find_boss_spot(solid, ground) if boss else None
+    guard_spots = find_guard_spots(solid, min(25, max(4, len(loot) // 2)) if guards else 0, boss_spot)
     out_dir = os.path.join(OUT, lid)
     if os.path.isdir(out_dir):
         shutil.rmtree(out_dir)
@@ -389,10 +453,13 @@ def convert(lid, src, known, tables=None, stair=False):
     with open(os.path.join(out_dir, "index.json"), "w", encoding="utf-8", newline="\n") as f:
         json.dump({"size": [sx, sy, sz], "ground": ground, "tiles": tiles, "loot": loot,
                    "access": find_access(solid, ground) if stair else None,
+                   "boss": (boss_spot + [boss]) if boss and boss_spot else None,
+                   "guards": guard_spots,
                    "source": os.path.basename(src)}, f)
     mb = sum(os.path.getsize(os.path.join(out_dir, n)) for n in os.listdir(out_dir)) / 1e6
     print(f"  {lid:24s} {sx}x{sy}x{sz}  {total:>9,} khối  nền {ground}  {len(tiles)} ô  {mb:5.1f} MB  {len(loot)} rương loot"
-          + (f"  (đổi {len(remapped)} loại khối mới)" if remapped else ""))
+          + (f"  (đổi {len(remapped)} loại khối mới)" if remapped else "")
+          + (f"  boss@{boss_spot}" if boss else "") + (f"  {len(guard_spots)} lính canh" if guards else ""))
     return {"size": [sx, sy, sz], "ground": ground}
 
 
@@ -404,7 +471,7 @@ def main():
         if only and lm["id"] not in only:
             continue
         convert(lm["id"], os.path.join(ROOT, lm["file"]), known, plan.get("landmark_loot", {}).get(lm["region"]),
-                lm.get("stair", False))
+                lm.get("stair", False), lm.get("boss"), lm.get("guards", False))
 
 
 if __name__ == "__main__":

@@ -31,9 +31,10 @@ import java.util.Set;
 @Mixin(ChunkGenerator.class)
 public abstract class ChunkGeneratorExclusionMixin {
 
-    /** Structures placed by {@link FixedStructurePlacement}, per registry access (one per server). */
+    /** Structure -> the chunks its fixed placements use, per registry access (one per server). A structure
+     * that also roams (random spread set) may only start near a unique build at its own fixed chunk. */
     @Unique
-    private static volatile Set<Structure> eldenring$fixedStructures;
+    private static volatile java.util.Map<Structure, java.util.Set<Long>> eldenring$fixedStructures;
     @Unique
     private static volatile RegistryAccess eldenring$fixedFor;
 
@@ -46,26 +47,27 @@ public abstract class ChunkGeneratorExclusionMixin {
                 || !FixedStructurePlacement.isNearUnique(pos.x, pos.z)) {
             return;
         }
-        if (!eldenring$fixed(registries).contains(entry.structure().value())) {
+        java.util.Set<Long> own = eldenring$fixed(registries).get(entry.structure().value());
+        if (own == null || !own.contains(pos.toLong())) {
             cir.setReturnValue(false);
         }
     }
 
     @Unique
-    private static Set<Structure> eldenring$fixed(RegistryAccess registries) {
-        Set<Structure> set = eldenring$fixedStructures;
-        if (set == null || eldenring$fixedFor != registries) {
-            set = Collections.newSetFromMap(new IdentityHashMap<>());
+    private static java.util.Map<Structure, java.util.Set<Long>> eldenring$fixed(RegistryAccess registries) {
+        java.util.Map<Structure, java.util.Set<Long>> map = eldenring$fixedStructures;
+        if (map == null || eldenring$fixedFor != registries) {
+            map = new IdentityHashMap<>();
             for (StructureSet s : registries.registryOrThrow(Registries.STRUCTURE_SET)) {
-                if (s.placement() instanceof FixedStructurePlacement) {
+                if (s.placement() instanceof FixedStructurePlacement fixed) {
                     for (StructureSet.StructureSelectionEntry e : s.structures()) {
-                        set.add(e.structure().value());
+                        map.computeIfAbsent(e.structure().value(), k -> new java.util.HashSet<>()).addAll(fixed.chunkLongs());
                     }
                 }
             }
-            eldenring$fixedStructures = set;
+            eldenring$fixedStructures = map;
             eldenring$fixedFor = registries;
         }
-        return set;
+        return map;
     }
 }

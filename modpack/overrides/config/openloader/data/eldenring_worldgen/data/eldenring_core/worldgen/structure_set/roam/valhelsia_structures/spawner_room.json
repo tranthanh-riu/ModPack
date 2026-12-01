@@ -1,0 +1,15 @@
+{
+  "structures": [
+    {
+      "structure": "valhelsia_structures:spawner_room",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "valhelsia_structures:valhelsia_random_spread",
+    "exclusion_zones": [],
+    "salt": 820854732,
+    "separation": 2,
+    "spacing": 4
+  }
+}

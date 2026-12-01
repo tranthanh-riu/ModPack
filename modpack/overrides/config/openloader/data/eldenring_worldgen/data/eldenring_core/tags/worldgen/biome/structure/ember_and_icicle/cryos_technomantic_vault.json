@@ -1,6 +1,9 @@
 {
   "replace": true,
   "values": [
-    "#eldenring_core:region/giants"
+    "#eldenring_core:region/giants",
+    "minecraft:ice_spikes",
+    "minecraft:snowy_plains",
+    "minecraft:snowy_taiga"
   ]
 }

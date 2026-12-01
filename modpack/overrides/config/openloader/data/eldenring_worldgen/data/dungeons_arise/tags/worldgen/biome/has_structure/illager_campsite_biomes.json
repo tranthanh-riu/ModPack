@@ -2,6 +2,15 @@
   "replace": true,
   "values": [
     "#eldenring_core:region_surface/limgrave",
-    "#eldenring_core:region_surface/altus"
+    "#eldenring_core:region_surface/altus",
+    "minecraft:meadow",
+    "minecraft:plains",
+    "minecraft:sunflower_plains",
+    "minecraft:windswept_forest",
+    "minecraft:windswept_gravelly_hills",
+    "minecraft:windswept_hills",
+    "terralith:cloud_forest",
+    "terralith:fractured_savanna",
+    "terralith:jungle_mountains"
   ]
 }

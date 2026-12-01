@@ -1,0 +1,19 @@
+{
+  "structures": [
+    {
+      "structure": "mowziesmobs:frostmaw_spawn",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "exclusion_zone": {
+      "chunk_count": 10,
+      "other_set": "minecraft:villages"
+    },
+    "salt": 23325497,
+    "separation": 8,
+    "spacing": 25,
+    "spread_type": "triangular"
+  }
+}

@@ -43,7 +43,7 @@ public class LandmarkStructure extends Structure {
 
     /** Size, foundation depth and tile list of a landmark, from its index.json. */
     public record Index(int sx, int sy, int sz, int ground, java.util.Set<Long> tiles, java.util.List<Loot> loot,
-                        int[] access) {
+                        int[] access, int[] bossSpot, String boss, java.util.List<int[]> spawners) {
     }
 
     /** A kept loot chest/barrel, in landmark coordinates (index.json "loot": [[x, y, z, table], ...]). */
@@ -101,8 +101,23 @@ public class LandmarkStructure extends Structure {
                     access[k] = a.get(k).getAsInt();
                 }
             }
+            int[] bossSpot = null;   // "boss": [x, y, z, entity id] - side boss arena inside the build
+            String boss = null;
+            if (o.has("boss") && o.get("boss").isJsonArray()) {
+                JsonArray b = o.getAsJsonArray("boss");
+                bossSpot = new int[]{b.get(0).getAsInt(), b.get(1).getAsInt(), b.get(2).getAsInt()};
+                boss = b.get(3).getAsString();
+            }
+            java.util.List<int[]> spawners = new java.util.ArrayList<>();   // "guards": [[x, y, z], ...]
+            if (o.has("guards") && o.get("guards").isJsonArray()) {
+                o.getAsJsonArray("guards").forEach(e -> {
+                    JsonArray g = e.getAsJsonArray();
+                    spawners.add(new int[]{g.get(0).getAsInt(), g.get(1).getAsInt(), g.get(2).getAsInt()});
+                });
+            }
             return Optional.of(new Index(size.get(0).getAsInt(), size.get(1).getAsInt(), size.get(2).getAsInt(),
-                    o.get("ground").getAsInt(), tiles, java.util.List.copyOf(loot), access));
+                    o.get("ground").getAsInt(), tiles, java.util.List.copyOf(loot), access, bossSpot, boss,
+                    java.util.List.copyOf(spawners)));
         } catch (Exception e) {
             EldenRingCore.LOGGER.error("Bad landmark index {}", loc, e);
             return Optional.empty();

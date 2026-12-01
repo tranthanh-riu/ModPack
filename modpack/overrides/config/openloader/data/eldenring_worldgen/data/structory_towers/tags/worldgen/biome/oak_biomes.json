@@ -1,6 +1,9 @@
 {
   "replace": true,
   "values": [
-    "#eldenring_core:region_surface/limgrave"
+    "#eldenring_core:region_surface/limgrave",
+    "terralith:arid_highlands",
+    "terralith:brushland",
+    "terralith:shrubland"
   ]
 }

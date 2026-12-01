@@ -1,6 +1,15 @@
 {
   "replace": true,
   "values": [
-    "#eldenring_core:region_surface/altus"
+    "#eldenring_core:region_surface/altus",
+    "minecraft:frozen_peaks",
+    "minecraft:jagged_peaks",
+    "minecraft:stony_peaks",
+    "terralith:basalt_cliffs",
+    "terralith:emerald_peaks",
+    "terralith:jungle_mountains",
+    "terralith:rocky_mountains",
+    "terralith:yosemite_cliffs",
+    "terralith:yosemite_lowlands"
   ]
 }

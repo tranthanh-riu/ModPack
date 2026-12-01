@@ -1,6 +1,13 @@
 {
   "replace": true,
   "values": [
-    "#eldenring_core:region_surface/limgrave"
+    "#eldenring_core:region_surface/limgrave",
+    "minecraft:meadow",
+    "minecraft:plains",
+    "minecraft:savanna",
+    "minecraft:sunflower_plains",
+    "terralith:alpine_highlands",
+    "terralith:brushland",
+    "terralith:temperate_highlands"
   ]
 }

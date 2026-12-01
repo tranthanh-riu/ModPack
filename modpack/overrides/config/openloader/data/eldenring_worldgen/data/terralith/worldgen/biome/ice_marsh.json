@@ -104,7 +104,8 @@
       "minecraft:patch_sugar_cane_swamp",
       "minecraft:patch_pumpkin",
       "minecraft:seagrass_swamp",
-      "eldenring_core:giants_ice_spike"
+      "eldenring_core:giants_ice_spike",
+      "eldenring_core:minor_erdtree"
     ],
     [
       "minecraft:freeze_top_layer"

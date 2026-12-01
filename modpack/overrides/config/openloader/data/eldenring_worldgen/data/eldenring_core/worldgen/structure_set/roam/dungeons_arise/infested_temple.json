@@ -1,0 +1,14 @@
+{
+  "structures": [
+    {
+      "structure": "dungeons_arise:infested_temple",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "salt": 88379582,
+    "spacing": 60,
+    "separation": 50,
+    "type": "minecraft:random_spread"
+  }
+}

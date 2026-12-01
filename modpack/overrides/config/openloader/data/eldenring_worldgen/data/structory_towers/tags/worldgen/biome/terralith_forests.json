@@ -1,6 +1,11 @@
 {
   "replace": true,
   "values": [
-    "#eldenring_core:region_surface/liurnia"
+    "#eldenring_core:region_surface/liurnia",
+    "terralith:shield",
+    "terralith:siberian_grove",
+    "terralith:siberian_taiga",
+    "terralith:snowy_maple_forest",
+    "terralith:snowy_shield"
   ]
 }

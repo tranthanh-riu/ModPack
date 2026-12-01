@@ -1,6 +1,9 @@
 {
   "replace": true,
   "values": [
-    "#eldenring_core:region_surface/caelid"
+    "#eldenring_core:region_surface/caelid",
+    "terralith:cloud_forest",
+    "terralith:fractured_savanna",
+    "terralith:jungle_mountains"
   ]
 }

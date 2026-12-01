@@ -1,0 +1,14 @@
+{
+  "structures": [
+    {
+      "structure": "ember_and_icicle:cryos_technomantic_vault",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 150,
+    "separation": 60,
+    "salt": 230546333
+  }
+}

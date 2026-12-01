@@ -4,7 +4,7 @@
 
 Output: modpack/overrides/config/openloader/resources/eldenring_style/ (Open Loader turns it on for
 every player). Everything is generated, do not edit the output by hand:
-  - font      : vanilla pixel font for body text (the Elden serif is in the mod: eldenring_core:elden_heading)
+  - font      : Alagard (DawnCraft's pixel font) + Vietnamese letters (scripts/gen_alagard_vi.py)
   - GUI       : dark charcoal + aged-gold buttons/hotbar (drawn), parchment containers (vanilla
                 textures recoloured so the hard-coded dark title text stays readable), dark menu tile
   - title     : "THE LANDS BETWEEN" logo, panorama from the team concept art (docs/images/regions)
@@ -265,21 +265,32 @@ def build_lava():
 
 # --------------------------------------------------------------------------- font + pack
 def build_font():
-    """Body text stays on Minecraft's own pixel font: a thin serif TTF at 8-10 px blurs and is hard to
-    read (players' feedback), and big modpacks keep the vanilla font for chat/tooltips/menus.
-    The Elden Ring serif lives in the mod itself (eldenring_core:elden_title / elden_heading, Cinzel ->
-    EB Garamond for Vietnamese -> unifont) and is used only for large text the mod draws scaled up:
-    region title on entering a region, boss names, YOU DIED. So this pack no longer touches fonts."""
+    """Game font = Alagard, the pixel font DawnCraft uses (Frozy's "Alagard Font" pack: size 11, shift 0.8,
+    oversample 10), in the Vietnamese-extended build from scripts/gen_alagard_vi.py so the optional
+    Vietnamese language pack does not mix two fonts. Anything Alagard lacks falls back to vanilla."""
+    shutil.copyfile(os.path.join(FONT_DIR, "alagard_vi.ttf"), out_path("assets", "eldenring_style", "font", "alagard_vi.ttf"))
+    write_json({"providers": [
+        {"type": "reference", "id": "minecraft:include/space"},
+        {"type": "ttf", "file": "eldenring_style:alagard_vi.ttf", "shift": [0.0, 0.8], "size": 11.0, "oversample": 10.0},
+        {"type": "reference", "id": "minecraft:include/default"},
+        {"type": "reference", "id": "minecraft:include/unifont"},
+    ]}, "assets", "minecraft", "font", "default.json")
 
 
 def main():
     if os.path.isdir(OUT):  # empty it (the folder itself may be open in a shell/explorer)
         for entry in os.listdir(OUT):
             p = os.path.join(OUT, entry)
+            if entry == "assets":   # keep the quest translations written by scripts/gen_quests.py
+                for sub in os.listdir(p):
+                    if sub != "eldenring_quests":
+                        q = os.path.join(p, sub)
+                        shutil.rmtree(q) if os.path.isdir(q) else os.remove(q)
+                continue
             shutil.rmtree(p) if os.path.isdir(p) else os.remove(p)
     jar = zipfile.ZipFile(CLIENT_JAR)
     write_json({"pack": {"pack_format": 15,
-                         "description": "§6Elden Ring Core§r — giao diện"}}, "pack.mcmeta")
+                         "description": "§6Elden Ring Core§r — giao diện, font"}}, "pack.mcmeta")
     build_font()
     build_widgets(jar)
     n = build_containers(jar)

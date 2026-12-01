@@ -1,6 +1,20 @@
 {
   "replace": true,
   "values": [
-    "#eldenring_core:region/liurnia"
+    "#eldenring_core:region/liurnia",
+    "minecraft:dark_forest",
+    "minecraft:meadow",
+    "minecraft:old_growth_pine_taiga",
+    "minecraft:old_growth_spruce_taiga",
+    "minecraft:plains",
+    "minecraft:savanna",
+    "minecraft:snowy_taiga",
+    "minecraft:sunflower_plains",
+    "minecraft:taiga",
+    "terralith:birch_taiga",
+    "terralith:lush_valley",
+    "terralith:shield",
+    "terralith:wintry_forest",
+    "terralith:yosemite_lowlands"
   ]
 }

@@ -82,7 +82,10 @@
       "minecraft:patch_dead_bush_2",
       "minecraft:patch_pumpkin",
       "biomesoplenty:trees_dead_forest",
-      "biomesoplenty:patch_grass_3"
+      "biomesoplenty:patch_grass_3",
+      "eldenring_core:minor_erdtree",
+      "eldenring_core:ruins_caelid",
+      "eldenring_core:caelid_rot_mushroom"
     ],
     [
       "minecraft:freeze_top_layer"

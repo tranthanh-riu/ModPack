@@ -3,6 +3,20 @@
   "values": [
     "#eldenring_core:region_surface/limgrave",
     "#eldenring_core:region_surface/liurnia",
-    "#eldenring_core:region_surface/caelid"
+    "#eldenring_core:region_surface/caelid",
+    "minecraft:meadow",
+    "minecraft:plains",
+    "minecraft:savanna",
+    "minecraft:sunflower_plains",
+    "terralith:alpine_highlands",
+    "terralith:arid_highlands",
+    "terralith:ashen_savanna",
+    "terralith:brushland",
+    "terralith:fractured_savanna",
+    "terralith:hot_shrubland",
+    "terralith:savanna_badlands",
+    "terralith:savanna_slopes",
+    "terralith:shrubland",
+    "terralith:temperate_highlands"
   ]
 }

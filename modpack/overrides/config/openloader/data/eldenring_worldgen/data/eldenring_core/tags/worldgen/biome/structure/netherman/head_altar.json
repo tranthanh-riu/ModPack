@@ -1,6 +1,9 @@
 {
   "replace": true,
   "values": [
-    "#eldenring_core:region_surface/gelmir"
+    "#eldenring_core:region_surface/gelmir",
+    "minecraft:old_growth_pine_taiga",
+    "minecraft:old_growth_spruce_taiga",
+    "minecraft:taiga"
   ]
 }

@@ -84,30 +84,17 @@ public class StoryProgressionManager extends SavedData {
         return 1; // Limgrave -> Stormveil Bridge (Margit)
     }
 
-    public String getChapterTitle(int ch) {
-        return switch (ch) {
-            case 1 -> "Chương 1: Limgrave — Bước Chân Đầu Tiên (The First Step)";
-            case 2 -> "Chương 2: Lâu Đài Stormveil — Cổng Sương Vàng";
-            case 3 -> "Chương 3: Liurnia & Caelid — Tìm Đủ 2 Great Runes";
-            case 4 -> "Chương 4: Kinh Thành Leyndell — Dưới Gốc Cây Erdtree";
-            case 5 -> "Chương 5: Đỉnh Núi Người Khổng Lồ — Đốt Cây Erdtree";
-            case 6 -> "Chương 6: Crumbling Farum Azula — Giải Phóng Destined Death";
-            case 7 -> "Chương 7: Thủ Đô Tro Tàn & Lõi Erdtree — Trận Chiến Cuối";
-            default -> "KẾT THÚC: BẠN ĐÃ LÊN NGÔI ELDEN LORD!";
-        };
+    /** Chapter title (story.eldenring_core.chapter.1..7, 8 = the end). */
+    public Component chapterTitle(int ch) {
+        return Component.translatable("story.eldenring_core.chapter." + Math.max(1, Math.min(ch, 8)));
     }
 
-    public String getCurrentObjective() {
-        return switch (getCurrentChapter()) {
-            case 1 -> "Đi theo tia sáng Grace từ The First Step → Church of Elleh → vượt Cầu Stormveil đánh bại Margit, the Fell Omen (tùy chọn: thử sức với Tree Sentinel).";
-            case 2 -> "Tiến sâu vào Lâu đài Stormveil, hạ gục Godrick the Grafted để đoạt Great Rune đầu tiên.";
-            case 3 -> "Thu thập đủ 2 Great Runes (hiện có " + getGreatRuneCount() + "/2): đánh bại Rennala (Liurnia) hoặc Starscourge Radahn (Caelid) để phá phong ấn Leyndell.";
-            case 4 -> "Phong ấn Leyndell đã mở! Tiến vào Kinh thành Hoàng kim hạ Morgott, the Omen King (nhánh phụ: Rykard, Mohg).";
-            case 5 -> "Gai Erdtree chặn lối! Tiến lên phương Bắc hạ Fire Giant để đốt cây Erdtree tại Forge of the Giants.";
-            case 6 -> "Erdtree bốc cháy! Tại Crumbling Farum Azula, hạ Beast Clergyman / Maliketh (nhánh bí mật: thách đấu Malenia tại Haligtree).";
-            case 7 -> "Trở về Thủ đô Tro tàn, hạ Godfrey / Hoarah Loux rồi bước vào lõi Erdtree đánh Radagon & Elden Beast!";
-            default -> "Tất cả Đại Boss cốt truyện chính đã bị khuất phục. Bạn là Elden Lord của The Lands Between!";
-        };
+    /** Current objective (story.eldenring_core.objective.N; chapter 3 shows the Great Rune count). */
+    public Component currentObjective() {
+        int ch = Math.max(1, Math.min(getCurrentChapter(), 8));
+        return ch == 3
+                ? Component.translatable("story.eldenring_core.objective.3", getGreatRuneCount())
+                : Component.translatable("story.eldenring_core.objective." + ch);
     }
 
     public void recordBossDefeated(ServerLevel level, String bossId) {
@@ -119,13 +106,12 @@ public class StoryProgressionManager extends SavedData {
         int newChapter = getCurrentChapter();
         for (ServerPlayer p : level.getServer().getPlayerList().getPlayers()) {
             if (GREAT_RUNE_BEARERS.contains(bossId)) {
-                p.sendSystemMessage(Component.literal("[Elden Ring] Đã đoạt Great Rune của " + bossId.toUpperCase()
-                        + "! (Tổng Great Runes: " + getGreatRuneCount() + ")").withStyle(ChatFormatting.GOLD, ChatFormatting.BOLD));
+                p.sendSystemMessage(Component.translatable("story.eldenring_core.great_rune", bossId.toUpperCase(), getGreatRuneCount()).withStyle(ChatFormatting.GOLD, ChatFormatting.BOLD));
             }
             if (newChapter > prevChapter) {
                 p.sendSystemMessage(Component.literal("=========================================").withStyle(ChatFormatting.YELLOW));
-                p.sendSystemMessage(Component.literal(getChapterTitle(newChapter)).withStyle(ChatFormatting.GOLD, ChatFormatting.BOLD));
-                p.sendSystemMessage(Component.literal("Mục tiêu: " + getCurrentObjective()).withStyle(ChatFormatting.WHITE));
+                p.sendSystemMessage(chapterTitle(newChapter).copy().withStyle(ChatFormatting.GOLD, ChatFormatting.BOLD));
+                p.sendSystemMessage(Component.translatable("story.eldenring_core.objective_line", currentObjective()).withStyle(ChatFormatting.WHITE));
                 p.sendSystemMessage(Component.literal("=========================================").withStyle(ChatFormatting.YELLOW));
             }
         }

@@ -51,446 +51,446 @@
       "ocean": "minecraft:deep_ocean",
       "patches": [
         {
-          "x": -1591,
-          "z": 2757,
+          "x": -2256,
+          "z": 4362,
           "radius": 96,
           "biome": "terralith:highlands"
         },
         {
-          "x": -1927,
-          "z": 3717,
+          "x": -2968,
+          "z": 5629,
           "radius": 96,
           "biome": "terralith:highlands"
         },
         {
-          "x": -1207,
-          "z": 3957,
+          "x": -1780,
+          "z": 6025,
           "radius": 91,
           "biome": "terralith:highlands"
         },
         {
-          "x": -847,
-          "z": 3069,
+          "x": -1186,
+          "z": 4560,
           "radius": 117,
           "biome": "terralith:highlands"
         },
         {
-          "x": -631,
-          "z": 3669,
+          "x": -830,
+          "z": 5550,
           "radius": 96,
           "biome": "terralith:highlands"
         },
         {
-          "x": -1039,
-          "z": 2445,
+          "x": -1503,
+          "z": 3530,
           "radius": 96,
           "biome": "terralith:highlands"
         },
         {
-          "x": -1735,
-          "z": 4317,
+          "x": -2652,
+          "z": 6619,
           "radius": 115,
           "biome": "terralith:highlands"
         },
         {
-          "x": -2359,
-          "z": 4173,
+          "x": -3681,
+          "z": 6381,
           "radius": 96,
           "biome": "terralith:highlands"
         },
         {
-          "x": -3953,
-          "z": -161,
+          "x": -5970,
+          "z": -160,
           "radius": 102,
           "biome": "terralith:moonlight_valley"
         },
         {
-          "x": -3089,
-          "z": -1025,
+          "x": -4544,
+          "z": -1586,
           "radius": 150,
           "biome": "terralith:moonlight_valley"
         },
         {
-          "x": -5294,
-          "z": -704,
+          "x": -8182,
+          "z": -1056,
           "radius": 96,
           "biome": "minecraft:deep_ocean"
         },
         {
-          "x": -4145,
-          "z": -1073,
+          "x": -6286,
+          "z": -1665,
           "radius": 102,
           "biome": "terralith:moonlight_grove"
         },
         {
-          "x": -3185,
-          "z": -257,
+          "x": -4702,
+          "z": -318,
           "radius": 183,
           "biome": "terralith:moonlight_valley"
         },
         {
-          "x": -3593,
-          "z": -1409,
+          "x": -5376,
+          "z": -2219,
           "radius": 180,
           "biome": "terralith:moonlight_valley"
         },
         {
-          "x": -4481,
-          "z": -521,
+          "x": -6841,
+          "z": -754,
           "radius": 96,
           "biome": "terralith:moonlight_valley"
         },
         {
-          "x": 3303,
-          "z": 2032,
+          "x": 4976,
+          "z": 2954,
           "radius": 120,
           "biome": "biomesoplenty:wasteland"
         },
         {
-          "x": 3303,
-          "z": 3280,
+          "x": 4976,
+          "z": 5014,
           "radius": 120,
           "biome": "biomesoplenty:wasteland"
         },
         {
-          "x": 2655,
-          "z": 2368,
+          "x": 3906,
+          "z": 3509,
           "radius": 112,
           "biome": "biomesoplenty:wasteland"
         },
         {
-          "x": 3831,
-          "z": 2512,
+          "x": 5847,
+          "z": 3746,
           "radius": 112,
           "biome": "biomesoplenty:wasteland"
         },
         {
-          "x": 2703,
-          "z": 3040,
+          "x": 3986,
+          "z": 4618,
           "radius": 96,
           "biome": "biomesoplenty:wasteland"
         },
         {
-          "x": 3927,
-          "z": 3136,
+          "x": 6005,
+          "z": 4776,
           "radius": 121,
           "biome": "biomesoplenty:wasteland"
         },
         {
-          "x": 2799,
-          "z": 3664,
+          "x": 4625,
+          "z": 4372,
           "radius": 96,
           "biome": "biomesoplenty:wasteland"
         },
         {
-          "x": 2127,
-          "z": 2728,
+          "x": 3035,
+          "z": 4103,
           "radius": 96,
           "biome": "biomesoplenty:wasteland"
         },
         {
-          "x": 2103,
-          "z": 2056,
+          "x": 4321,
+          "z": 3988,
           "radius": 96,
           "biome": "biomesoplenty:wasteland"
         },
         {
-          "x": 375,
-          "z": -3840,
+          "x": 576,
+          "z": -5862,
           "radius": 96,
           "biome": "regions_unexplored:golden_boreal_taiga"
         },
         {
-          "x": 375,
-          "z": -2592,
+          "x": 576,
+          "z": -3802,
           "radius": 120,
           "biome": "regions_unexplored:golden_boreal_taiga"
         },
         {
-          "x": -1408,
-          "z": 3360,
+          "x": -2112,
+          "z": 5040,
           "radius": 172,
           "biome": "terralith:highlands"
         },
         {
-          "x": -3632,
-          "z": -704,
+          "x": -5440,
+          "z": -1056,
           "radius": 177,
           "biome": "terralith:moonlight_valley"
         },
         {
-          "x": -225,
-          "z": -2832,
+          "x": -414,
+          "z": -4198,
           "radius": 193,
           "biome": "regions_unexplored:golden_boreal_taiga"
         },
         {
-          "x": -177,
-          "z": -4152,
+          "x": -335,
+          "z": -6376,
           "radius": 179,
           "biome": "regions_unexplored:golden_boreal_taiga"
         },
         {
-          "x": -801,
-          "z": -3144,
+          "x": -1365,
+          "z": -4713,
           "radius": 96,
           "biome": "regions_unexplored:golden_boreal_taiga"
         },
         {
-          "x": -3482,
-          "z": -3868,
+          "x": -5192,
+          "z": -5710,
           "radius": 96,
           "biome": "terralith:volcanic_crater"
         },
         {
-          "x": -3002,
-          "z": -4492,
+          "x": -4400,
+          "z": -6740,
           "radius": 135,
           "biome": "terralith:volcanic_crater"
         },
         {
-          "x": -3914,
-          "z": -5044,
+          "x": -5905,
+          "z": -7651,
           "radius": 96,
           "biome": "terralith:volcanic_crater"
         },
         {
-          "x": -4538,
-          "z": -4924,
+          "x": -6446,
+          "z": -7215,
           "radius": 96,
           "biome": "terralith:volcanic_crater"
         },
         {
-          "x": -2906,
-          "z": -3916,
+          "x": -5402,
+          "z": -7139,
           "radius": 210,
           "biome": "terralith:volcanic_crater"
         },
         {
-          "x": -4058,
-          "z": -3820,
+          "x": -6143,
+          "z": -5631,
           "radius": 120,
           "biome": "terralith:volcanic_crater"
         },
         {
-          "x": -777,
-          "z": -3888,
+          "x": 225,
+          "z": -4412,
           "radius": 96,
           "biome": "regions_unexplored:golden_boreal_taiga"
         },
         {
-          "x": 3479,
-          "z": -4446,
+          "x": 5160,
+          "z": -6602,
           "radius": 120,
           "biome": "terralith:frozen_cliffs"
         },
         {
-          "x": 3911,
-          "z": -5526,
+          "x": 5873,
+          "z": -8384,
           "radius": 88,
           "biome": "terralith:frozen_cliffs"
         },
         {
-          "x": 4535,
-          "z": -4758,
+          "x": 6903,
+          "z": -7116,
           "radius": 168,
           "biome": "terralith:frozen_cliffs"
         },
         {
-          "x": 4103,
-          "z": -4278,
+          "x": 6190,
+          "z": -6324,
           "radius": 112,
           "biome": "terralith:frozen_cliffs"
         },
         {
-          "x": 4535,
-          "z": -5406,
+          "x": 6903,
+          "z": -8186,
           "radius": 112,
           "biome": "terralith:frozen_cliffs"
         },
         {
-          "x": 2855,
-          "z": -4614,
+          "x": 4131,
+          "z": -6879,
           "radius": 112,
           "biome": "terralith:frozen_cliffs"
         },
         {
-          "x": 3647,
-          "z": -3822,
+          "x": 5438,
+          "z": -5572,
           "radius": 109,
           "biome": "terralith:frozen_cliffs"
         },
         {
-          "x": 2735,
-          "z": -5190,
+          "x": 3933,
+          "z": -7829,
           "radius": 103,
           "biome": "terralith:frozen_cliffs"
         },
         {
-          "x": 4151,
-          "z": -3798,
+          "x": 6273,
+          "z": -6909,
           "radius": 96,
           "biome": "terralith:frozen_cliffs"
         },
         {
-          "x": 4583,
-          "z": -4302,
+          "x": 6982,
+          "z": -6364,
           "radius": 96,
           "biome": "terralith:frozen_cliffs"
         },
         {
-          "x": -612,
-          "z": -7014,
+          "x": -1010,
+          "z": -10552,
           "radius": 96,
           "biome": "terralith:sakura_grove"
         },
         {
-          "x": 612,
-          "z": -7014,
+          "x": 1010,
+          "z": -10552,
           "radius": 96,
           "biome": "terralith:sakura_grove"
         },
         {
-          "x": -420,
-          "z": -6390,
+          "x": -693,
+          "z": -9522,
           "radius": 90,
           "biome": "terralith:sakura_grove"
         },
         {
-          "x": 372,
-          "z": -6486,
+          "x": 614,
+          "z": -9680,
           "radius": 120,
           "biome": "terralith:sakura_grove"
         },
         {
-          "x": 540,
-          "z": -7590,
+          "x": 301,
+          "z": -10011,
           "radius": 131,
           "biome": "terralith:sakura_grove"
         },
         {
-          "x": 876,
-          "z": -6630,
+          "x": 1445,
+          "z": -9918,
           "radius": 96,
           "biome": "terralith:sakura_grove"
         },
         {
-          "x": -3386,
-          "z": -4900,
+          "x": -5034,
+          "z": -7413,
           "radius": 96,
           "biome": "terralith:volcanic_crater"
         },
         {
-          "x": -4754,
-          "z": -4468,
+          "x": -5802,
+          "z": -7011,
           "radius": 96,
           "biome": "terralith:volcanic_crater"
         },
         {
-          "x": 3687,
-          "z": 3760,
+          "x": 5089,
+          "z": 3492,
           "radius": 96,
           "biome": "biomesoplenty:wasteland"
         },
         {
-          "x": -36,
-          "z": -6462,
+          "x": -59,
+          "z": -9641,
           "radius": 120,
           "biome": "terralith:sakura_grove"
         },
         {
-          "x": -4145,
-          "z": -1721,
+          "x": -6286,
+          "z": -2734,
           "radius": 120,
           "biome": "terralith:moonlight_valley"
         },
         {
-          "x": -3286,
-          "z": 3360,
+          "x": -5211,
+          "z": 5040,
           "radius": 96,
           "biome": "minecraft:deep_ocean"
         },
         {
-          "x": 4175,
-          "z": -5214,
+          "x": 6309,
+          "z": -7869,
           "radius": 120,
           "biome": "terralith:frozen_cliffs"
         },
         {
-          "x": 2823,
-          "z": 1888,
+          "x": 4184,
+          "z": 2717,
           "radius": 120,
           "biome": "biomesoplenty:wasteland"
         },
         {
-          "x": -3266,
-          "z": -3460,
+          "x": -6010,
+          "z": -6643,
           "radius": 96,
           "biome": "terralith:volcanic_crater"
         },
         {
-          "x": 3239,
-          "z": -4038,
+          "x": 4764,
+          "z": -5928,
           "radius": 120,
           "biome": "terralith:frozen_cliffs"
         },
         {
-          "x": -3314,
-          "z": -4228,
+          "x": -4915,
+          "z": -6304,
           "radius": 120,
           "biome": "terralith:volcanic_crater"
         },
         {
-          "x": -2695,
-          "z": 2973,
+          "x": -4236,
+          "z": 4401,
           "radius": 292,
           "biome": "terralith:highlands"
         },
         {
-          "x": -2479,
-          "z": 3573,
-          "radius": 120,
+          "x": -3879,
+          "z": 5391,
+          "radius": 168,
           "biome": "terralith:highlands"
         },
         {
-          "x": 3216,
-          "z": 2656,
+          "x": 4832,
+          "z": 3984,
           "radius": 268,
           "biome": "biomesoplenty:wasteland"
         },
         {
-          "x": 288,
-          "z": -3216,
+          "x": 432,
+          "z": -4832,
           "radius": 166,
           "biome": "regions_unexplored:golden_boreal_taiga"
         },
         {
-          "x": -3632,
-          "z": -4480,
+          "x": -5440,
+          "z": -6720,
           "radius": 112,
           "biome": "terralith:volcanic_crater"
         },
         {
           "x": 0,
-          "z": -6864,
+          "z": -10304,
           "radius": 131,
           "biome": "terralith:sakura_grove"
         },
         {
-          "x": -273,
-          "z": -3504,
+          "x": -494,
+          "z": -5307,
           "radius": 140,
           "biome": "regions_unexplored:golden_boreal_taiga"
         },
         {
-          "x": 3920,
-          "z": -4896,
+          "x": 5888,
+          "z": -7344,
           "radius": 109,
           "biome": "terralith:frozen_cliffs"
         },
         {
-          "x": -252,
-          "z": -7182,
+          "x": -416,
+          "z": -10829,
           "radius": 188,
           "biome": "terralith:sakura_grove"
         }
@@ -1639,66 +1639,6 @@
             }
           },
           {
-            "biome": "terralith:frozen_cliffs",
-            "parameters": {
-              "continentalness": [
-                -0.2,
-                -0.11
-              ],
-              "depth": [
-                -0.005,
-                0
-              ],
-              "erosion": [
-                -1,
-                -0.375
-              ],
-              "humidity": [
-                -1,
-                1
-              ],
-              "offset": 0,
-              "temperature": [
-                -1.0047858741932016,
-                -0.45
-              ],
-              "weirdness": [
-                -1,
-                -0.56666666
-              ]
-            }
-          },
-          {
-            "biome": "terralith:white_cliffs",
-            "parameters": {
-              "continentalness": [
-                -0.2,
-                -0.11
-              ],
-              "depth": [
-                -0.005,
-                0
-              ],
-              "erosion": [
-                -1,
-                -0.375
-              ],
-              "humidity": [
-                -1,
-                0.5650000000000001
-              ],
-              "offset": 0,
-              "temperature": [
-                -0.45,
-                -0.155
-              ],
-              "weirdness": [
-                -1,
-                -0.56666666
-              ]
-            }
-          },
-          {
             "biome": "minecraft:stony_shore",
             "parameters": {
               "continentalness": [
@@ -1999,36 +1939,6 @@
             }
           },
           {
-            "biome": "terralith:ice_marsh",
-            "parameters": {
-              "continentalness": [
-                -0.2,
-                0.03
-              ],
-              "depth": [
-                -0.005,
-                0
-              ],
-              "erosion": [
-                -0.2225,
-                0.05
-              ],
-              "humidity": [
-                0.1,
-                1
-              ],
-              "offset": 0,
-              "temperature": [
-                -0.7273929370966008,
-                -0.45
-              ],
-              "weirdness": [
-                -1,
-                -0.26666668
-              ]
-            }
-          },
-          {
             "biome": "terralith:cold_shrubland",
             "parameters": {
               "continentalness": [
@@ -2179,36 +2089,6 @@
             }
           },
           {
-            "biome": "terralith:moonlight_grove",
-            "parameters": {
-              "continentalness": [
-                -0.2,
-                0.62
-              ],
-              "depth": [
-                -0.005,
-                0
-              ],
-              "erosion": [
-                -0.2225,
-                0.05
-              ],
-              "humidity": [
-                0.5650000000000001,
-                1
-              ],
-              "offset": 0,
-              "temperature": [
-                -0.45,
-                -0.155
-              ],
-              "weirdness": [
-                -1,
-                -0.26666668
-              ]
-            }
-          },
-          {
             "biome": "terralith:shrubland",
             "parameters": {
               "continentalness": [
@@ -2346,36 +2226,6 @@
               "humidity": [
                 0.3,
                 0.5650000000000001
-              ],
-              "offset": 0,
-              "temperature": [
-                -0.155,
-                0.2
-              ],
-              "weirdness": [
-                -1,
-                -0.26666668
-              ]
-            }
-          },
-          {
-            "biome": "terralith:sakura_grove",
-            "parameters": {
-              "continentalness": [
-                -0.2,
-                0.62
-              ],
-              "depth": [
-                -0.005,
-                0
-              ],
-              "erosion": [
-                -0.2225,
-                0.05
-              ],
-              "humidity": [
-                0.5650000000000001,
-                1
               ],
               "offset": 0,
               "temperature": [
@@ -3049,36 +2899,6 @@
             }
           },
           {
-            "biome": "terralith:volcanic_crater",
-            "parameters": {
-              "continentalness": [
-                -0.11,
-                1
-              ],
-              "depth": [
-                -0.005,
-                0
-              ],
-              "erosion": [
-                -1,
-                -0.375
-              ],
-              "humidity": [
-                -1,
-                1
-              ],
-              "offset": 0,
-              "temperature": [
-                0.2,
-                0.55
-              ],
-              "weirdness": [
-                -1,
-                -0.7666667
-              ]
-            }
-          },
-          {
             "biome": "terralith:painted_mountains",
             "parameters": {
               "continentalness": [
@@ -3289,36 +3109,6 @@
             }
           },
           {
-            "biome": "terralith:moonlight_grove",
-            "parameters": {
-              "continentalness": [
-                -0.11,
-                0.03
-              ],
-              "depth": [
-                -0.005,
-                0
-              ],
-              "erosion": [
-                -0.78,
-                0.4
-              ],
-              "humidity": [
-                0.5650000000000001,
-                1
-              ],
-              "offset": 0,
-              "temperature": [
-                -0.45,
-                -0.155
-              ],
-              "weirdness": [
-                -1,
-                -0.7666667
-              ]
-            }
-          },
-          {
             "biome": "terralith:shrubland",
             "parameters": {
               "continentalness": [
@@ -3499,36 +3289,6 @@
             }
           },
           {
-            "biome": "terralith:sakura_grove",
-            "parameters": {
-              "continentalness": [
-                -0.11,
-                0.03
-              ],
-              "depth": [
-                -0.005,
-                0
-              ],
-              "erosion": [
-                -0.78,
-                0.4
-              ],
-              "humidity": [
-                0.5650000000000001,
-                1
-              ],
-              "offset": 0,
-              "temperature": [
-                -0.155,
-                0.2
-              ],
-              "weirdness": [
-                -1,
-                -0.7666667
-              ]
-            }
-          },
-          {
             "biome": "minecraft:eroded_badlands",
             "parameters": {
               "continentalness": [
@@ -3671,36 +3431,6 @@
               "temperature": [
                 -1.0047858741932016,
                 -0.7273929370966008
-              ],
-              "weirdness": [
-                -1,
-                -0.05
-              ]
-            }
-          },
-          {
-            "biome": "terralith:ice_marsh",
-            "parameters": {
-              "continentalness": [
-                -0.11,
-                0.03
-              ],
-              "depth": [
-                -0.005,
-                0
-              ],
-              "erosion": [
-                -0.375,
-                0.05
-              ],
-              "humidity": [
-                0.1,
-                1
-              ],
-              "offset": 0,
-              "temperature": [
-                -0.7273929370966008,
-                -0.45
               ],
               "weirdness": [
                 -1,
@@ -4849,66 +4579,6 @@
             }
           },
           {
-            "biome": "terralith:ice_marsh",
-            "parameters": {
-              "continentalness": [
-                -0.11,
-                0.03
-              ],
-              "depth": [
-                -0.005,
-                0
-              ],
-              "erosion": [
-                0.5650000000000001,
-                1
-              ],
-              "humidity": [
-                -1,
-                1
-              ],
-              "offset": 0,
-              "temperature": [
-                -1.0047858741932016,
-                -0.45
-              ],
-              "weirdness": [
-                -1,
-                1
-              ]
-            }
-          },
-          {
-            "biome": "terralith:orchid_swamp",
-            "parameters": {
-              "continentalness": [
-                -0.11,
-                0.03
-              ],
-              "depth": [
-                -0.005,
-                0
-              ],
-              "erosion": [
-                0.5650000000000001,
-                1
-              ],
-              "humidity": [
-                -1,
-                -0.1
-              ],
-              "offset": 0,
-              "temperature": [
-                -0.45,
-                0.2
-              ],
-              "weirdness": [
-                -1,
-                1
-              ]
-            }
-          },
-          {
             "biome": "minecraft:swamp",
             "parameters": {
               "continentalness": [
@@ -5569,36 +5239,6 @@
             }
           },
           {
-            "biome": "terralith:moonlight_grove",
-            "parameters": {
-              "continentalness": [
-                0.03,
-                0.62
-              ],
-              "depth": [
-                -0.005,
-                0
-              ],
-              "erosion": [
-                -0.78,
-                0.05
-              ],
-              "humidity": [
-                0.5650000000000001,
-                1
-              ],
-              "offset": 0,
-              "temperature": [
-                -0.45,
-                -0.155
-              ],
-              "weirdness": [
-                -1,
-                -0.93333334
-              ]
-            }
-          },
-          {
             "biome": "terralith:shrubland",
             "parameters": {
               "continentalness": [
@@ -5766,36 +5406,6 @@
               "humidity": [
                 0.3,
                 0.5650000000000001
-              ],
-              "offset": 0,
-              "temperature": [
-                -0.155,
-                0.2
-              ],
-              "weirdness": [
-                -1,
-                -0.93333334
-              ]
-            }
-          },
-          {
-            "biome": "terralith:sakura_grove",
-            "parameters": {
-              "continentalness": [
-                0.03,
-                0.62
-              ],
-              "depth": [
-                -0.005,
-                0
-              ],
-              "erosion": [
-                -0.78,
-                0.05
-              ],
-              "humidity": [
-                0.5650000000000001,
-                1
               ],
               "offset": 0,
               "temperature": [
@@ -6105,36 +5715,6 @@
               "weirdness": [
                 -1,
                 -0.56666666
-              ]
-            }
-          },
-          {
-            "biome": "terralith:yellowstone",
-            "parameters": {
-              "continentalness": [
-                0.03,
-                0.62
-              ],
-              "depth": [
-                -0.005,
-                0
-              ],
-              "erosion": [
-                -0.375,
-                0.05
-              ],
-              "humidity": [
-                -0.1,
-                0.3
-              ],
-              "offset": 0,
-              "temperature": [
-                -0.45,
-                -0.155
-              ],
-              "weirdness": [
-                -1,
-                1
               ]
             }
           },
@@ -6499,36 +6079,6 @@
             }
           },
           {
-            "biome": "terralith:forested_highlands",
-            "parameters": {
-              "continentalness": [
-                0.03,
-                0.3
-              ],
-              "depth": [
-                -0.005,
-                0
-              ],
-              "erosion": [
-                -0.2225,
-                0.05
-              ],
-              "humidity": [
-                -0.585,
-                -0.35
-              ],
-              "offset": 0,
-              "temperature": [
-                -0.45,
-                -0.155
-              ],
-              "weirdness": [
-                -1,
-                -0.05
-              ]
-            }
-          },
-          {
             "biome": "terralith:shield",
             "parameters": {
               "continentalness": [
@@ -6859,36 +6409,6 @@
             }
           },
           {
-            "biome": "terralith:forested_highlands",
-            "parameters": {
-              "continentalness": [
-                0.03,
-                1
-              ],
-              "depth": [
-                -0.005,
-                0
-              ],
-              "erosion": [
-                0.05,
-                0.4
-              ],
-              "humidity": [
-                0.1,
-                1
-              ],
-              "offset": 0,
-              "temperature": [
-                -0.45,
-                -0.155
-              ],
-              "weirdness": [
-                -1,
-                -0.05
-              ]
-            }
-          },
-          {
             "biome": "terralith:steppe",
             "parameters": {
               "continentalness": [
@@ -6906,66 +6426,6 @@
               "humidity": [
                 -1,
                 -0.35
-              ],
-              "offset": 0,
-              "temperature": [
-                -0.155,
-                0.2
-              ],
-              "weirdness": [
-                -1,
-                -0.05
-              ]
-            }
-          },
-          {
-            "biome": "terralith:highlands",
-            "parameters": {
-              "continentalness": [
-                0.03,
-                1
-              ],
-              "depth": [
-                -0.005,
-                0
-              ],
-              "erosion": [
-                0.05,
-                0.4
-              ],
-              "humidity": [
-                -0.35,
-                0.1
-              ],
-              "offset": 0,
-              "temperature": [
-                -0.155,
-                0.2
-              ],
-              "weirdness": [
-                -1,
-                -0.05
-              ]
-            }
-          },
-          {
-            "biome": "terralith:forested_highlands",
-            "parameters": {
-              "continentalness": [
-                0.03,
-                1
-              ],
-              "depth": [
-                -0.005,
-                0
-              ],
-              "erosion": [
-                0.05,
-                0.4
-              ],
-              "humidity": [
-                0.1,
-                0.3
               ],
               "offset": 0,
               "temperature": [
@@ -7549,66 +7009,6 @@
             }
           },
           {
-            "biome": "terralith:moonlight_valley",
-            "parameters": {
-              "continentalness": [
-                0.03,
-                1
-              ],
-              "depth": [
-                -0.005,
-                0
-              ],
-              "erosion": [
-                0.4,
-                0.5650000000000001
-              ],
-              "humidity": [
-                -0.35,
-                -0.1
-              ],
-              "offset": 0,
-              "temperature": [
-                -0.45,
-                -0.155
-              ],
-              "weirdness": [
-                -1,
-                -0.05
-              ]
-            }
-          },
-          {
-            "biome": "terralith:blooming_plateau",
-            "parameters": {
-              "continentalness": [
-                0.03,
-                1
-              ],
-              "depth": [
-                -0.005,
-                0
-              ],
-              "erosion": [
-                0.4,
-                0.5650000000000001
-              ],
-              "humidity": [
-                -0.1,
-                0.1
-              ],
-              "offset": 0,
-              "temperature": [
-                -0.45,
-                0.2
-              ],
-              "weirdness": [
-                -1,
-                -0.26666668
-              ]
-            }
-          },
-          {
             "biome": "terralith:lush_valley",
             "parameters": {
               "continentalness": [
@@ -7665,36 +7065,6 @@
               "weirdness": [
                 -1,
                 -0.05
-              ]
-            }
-          },
-          {
-            "biome": "terralith:blooming_plateau",
-            "parameters": {
-              "continentalness": [
-                0.03,
-                1
-              ],
-              "depth": [
-                -0.005,
-                0
-              ],
-              "erosion": [
-                0.4,
-                0.5650000000000001
-              ],
-              "humidity": [
-                -0.35,
-                0.1
-              ],
-              "offset": 0,
-              "temperature": [
-                -0.155,
-                0.2
-              ],
-              "weirdness": [
-                -1,
-                -0.26666668
               ]
             }
           },
@@ -8569,36 +7939,6 @@
             }
           },
           {
-            "biome": "terralith:forested_highlands",
-            "parameters": {
-              "continentalness": [
-                0.3,
-                0.62
-              ],
-              "depth": [
-                -0.005,
-                0
-              ],
-              "erosion": [
-                -0.2225,
-                0.05
-              ],
-              "humidity": [
-                -0.585,
-                -0.35
-              ],
-              "offset": 0,
-              "temperature": [
-                -0.45,
-                -0.155
-              ],
-              "weirdness": [
-                -1,
-                -0.93333334
-              ]
-            }
-          },
-          {
             "biome": "terralith:shield",
             "parameters": {
               "continentalness": [
@@ -8989,36 +8329,6 @@
             }
           },
           {
-            "biome": "terralith:haze_mountain",
-            "parameters": {
-              "continentalness": [
-                0.3,
-                1
-              ],
-              "depth": [
-                -0.005,
-                0
-              ],
-              "erosion": [
-                0.5650000000000001,
-                1
-              ],
-              "humidity": [
-                0.1,
-                0.5650000000000001
-              ],
-              "offset": 0,
-              "temperature": [
-                -0.155,
-                0.2
-              ],
-              "weirdness": [
-                -1,
-                1
-              ]
-            }
-          },
-          {
             "biome": "terralith:jungle_mountains",
             "parameters": {
               "continentalness": [
@@ -9066,36 +8376,6 @@
               "humidity": [
                 -1,
                 -0.1
-              ],
-              "offset": 0,
-              "temperature": [
-                0.2,
-                0.55
-              ],
-              "weirdness": [
-                -1,
-                1
-              ]
-            }
-          },
-          {
-            "biome": "terralith:haze_mountain",
-            "parameters": {
-              "continentalness": [
-                0.3,
-                1
-              ],
-              "depth": [
-                -0.005,
-                0
-              ],
-              "erosion": [
-                0.5650000000000001,
-                1
-              ],
-              "humidity": [
-                -0.1,
-                0.1
               ],
               "offset": 0,
               "temperature": [
@@ -9259,36 +8539,6 @@
             }
           },
           {
-            "biome": "terralith:moonlight_grove",
-            "parameters": {
-              "continentalness": [
-                0.62,
-                1
-              ],
-              "depth": [
-                -0.005,
-                0
-              ],
-              "erosion": [
-                -0.78,
-                -0.2225
-              ],
-              "humidity": [
-                0.5650000000000001,
-                1
-              ],
-              "offset": 0,
-              "temperature": [
-                -0.45,
-                -0.155
-              ],
-              "weirdness": [
-                -1,
-                -0.93333334
-              ]
-            }
-          },
-          {
             "biome": "minecraft:old_growth_spruce_taiga",
             "parameters": {
               "continentalness": [
@@ -9336,36 +8586,6 @@
               "humidity": [
                 0.3,
                 0.5650000000000001
-              ],
-              "offset": 0,
-              "temperature": [
-                -0.155,
-                0.2
-              ],
-              "weirdness": [
-                -1,
-                -0.93333334
-              ]
-            }
-          },
-          {
-            "biome": "terralith:sakura_grove",
-            "parameters": {
-              "continentalness": [
-                0.62,
-                1
-              ],
-              "depth": [
-                -0.005,
-                0
-              ],
-              "erosion": [
-                -0.78,
-                -0.2225
-              ],
-              "humidity": [
-                0.5650000000000001,
-                1
               ],
               "offset": 0,
               "temperature": [
@@ -9559,36 +8779,6 @@
             }
           },
           {
-            "biome": "terralith:yellowstone",
-            "parameters": {
-              "continentalness": [
-                0.62,
-                1
-              ],
-              "depth": [
-                -0.005,
-                0
-              ],
-              "erosion": [
-                -0.375,
-                -0.2225
-              ],
-              "humidity": [
-                -0.1,
-                0.3
-              ],
-              "offset": 0,
-              "temperature": [
-                -0.45,
-                -0.155
-              ],
-              "weirdness": [
-                -1,
-                1
-              ]
-            }
-          },
-          {
             "biome": "minecraft:forest",
             "parameters": {
               "continentalness": [
@@ -9735,66 +8925,6 @@
               "weirdness": [
                 -1,
                 -0.05
-              ]
-            }
-          },
-          {
-            "biome": "terralith:ice_marsh",
-            "parameters": {
-              "continentalness": [
-                0.62,
-                1
-              ],
-              "depth": [
-                -0.005,
-                0
-              ],
-              "erosion": [
-                -0.2225,
-                0.05
-              ],
-              "humidity": [
-                -1,
-                1
-              ],
-              "offset": 0,
-              "temperature": [
-                -1.0047858741932016,
-                -0.45
-              ],
-              "weirdness": [
-                -1,
-                1
-              ]
-            }
-          },
-          {
-            "biome": "terralith:orchid_swamp",
-            "parameters": {
-              "continentalness": [
-                0.62,
-                1
-              ],
-              "depth": [
-                -0.005,
-                0
-              ],
-              "erosion": [
-                -0.2225,
-                0.05
-              ],
-              "humidity": [
-                -1,
-                -0.1
-              ],
-              "offset": 0,
-              "temperature": [
-                -0.45,
-                0.2
-              ],
-              "weirdness": [
-                -1,
-                1
               ]
             }
           },
@@ -10219,36 +9349,6 @@
             }
           },
           {
-            "biome": "terralith:ice_marsh",
-            "parameters": {
-              "continentalness": [
-                -0.2,
-                0.03
-              ],
-              "depth": [
-                -0.005,
-                0
-              ],
-              "erosion": [
-                -0.375,
-                0.05
-              ],
-              "humidity": [
-                0.1,
-                1
-              ],
-              "offset": 0,
-              "temperature": [
-                -0.7273929370966008,
-                -0.45
-              ],
-              "weirdness": [
-                -0.93333334,
-                -0.4
-              ]
-            }
-          },
-          {
             "biome": "terralith:cold_shrubland",
             "parameters": {
               "continentalness": [
@@ -10399,36 +9499,6 @@
             }
           },
           {
-            "biome": "terralith:moonlight_grove",
-            "parameters": {
-              "continentalness": [
-                -0.2,
-                0.03
-              ],
-              "depth": [
-                -0.005,
-                0
-              ],
-              "erosion": [
-                -0.375,
-                0.4
-              ],
-              "humidity": [
-                0.5650000000000001,
-                1
-              ],
-              "offset": 0,
-              "temperature": [
-                -0.45,
-                -0.155
-              ],
-              "weirdness": [
-                -0.93333334,
-                -0.4
-              ]
-            }
-          },
-          {
             "biome": "terralith:shrubland",
             "parameters": {
               "continentalness": [
@@ -10566,36 +9636,6 @@
               "humidity": [
                 0.3,
                 0.5650000000000001
-              ],
-              "offset": 0,
-              "temperature": [
-                -0.155,
-                0.2
-              ],
-              "weirdness": [
-                -0.93333334,
-                -0.4
-              ]
-            }
-          },
-          {
-            "biome": "terralith:sakura_grove",
-            "parameters": {
-              "continentalness": [
-                -0.2,
-                0.03
-              ],
-              "depth": [
-                -0.005,
-                0
-              ],
-              "erosion": [
-                -0.375,
-                0.4
-              ],
-              "humidity": [
-                0.5650000000000001,
-                1
               ],
               "offset": 0,
               "temperature": [
@@ -12379,36 +11419,6 @@
             }
           },
           {
-            "biome": "terralith:moonlight_grove",
-            "parameters": {
-              "continentalness": [
-                0.03,
-                0.62
-              ],
-              "depth": [
-                -0.005,
-                0
-              ],
-              "erosion": [
-                -0.375,
-                0.05
-              ],
-              "humidity": [
-                0.5650000000000001,
-                1
-              ],
-              "offset": 0,
-              "temperature": [
-                -0.45,
-                -0.155
-              ],
-              "weirdness": [
-                -0.93333334,
-                -0.05
-              ]
-            }
-          },
-          {
             "biome": "minecraft:old_growth_spruce_taiga",
             "parameters": {
               "continentalness": [
@@ -12456,36 +11466,6 @@
               "humidity": [
                 0.3,
                 0.5650000000000001
-              ],
-              "offset": 0,
-              "temperature": [
-                -0.155,
-                0.2
-              ],
-              "weirdness": [
-                -0.93333334,
-                -0.05
-              ]
-            }
-          },
-          {
-            "biome": "terralith:sakura_grove",
-            "parameters": {
-              "continentalness": [
-                0.03,
-                0.62
-              ],
-              "depth": [
-                -0.005,
-                0
-              ],
-              "erosion": [
-                -0.375,
-                0.05
-              ],
-              "humidity": [
-                0.5650000000000001,
-                1
               ],
               "offset": 0,
               "temperature": [
@@ -12829,36 +11809,6 @@
             }
           },
           {
-            "biome": "terralith:moonlight_grove",
-            "parameters": {
-              "continentalness": [
-                0.62,
-                1
-              ],
-              "depth": [
-                -0.005,
-                0
-              ],
-              "erosion": [
-                -0.375,
-                -0.2225
-              ],
-              "humidity": [
-                0.5650000000000001,
-                1
-              ],
-              "offset": 0,
-              "temperature": [
-                -0.45,
-                -0.155
-              ],
-              "weirdness": [
-                -0.93333334,
-                -0.05
-              ]
-            }
-          },
-          {
             "biome": "minecraft:old_growth_spruce_taiga",
             "parameters": {
               "continentalness": [
@@ -12915,96 +11865,6 @@
               "weirdness": [
                 -0.93333334,
                 -0.05
-              ]
-            }
-          },
-          {
-            "biome": "terralith:sakura_grove",
-            "parameters": {
-              "continentalness": [
-                0.62,
-                1
-              ],
-              "depth": [
-                -0.005,
-                0
-              ],
-              "erosion": [
-                -0.375,
-                -0.2225
-              ],
-              "humidity": [
-                0.5650000000000001,
-                1
-              ],
-              "offset": 0,
-              "temperature": [
-                -0.155,
-                0.2
-              ],
-              "weirdness": [
-                -0.93333334,
-                -0.05
-              ]
-            }
-          },
-          {
-            "biome": "terralith:ice_marsh",
-            "parameters": {
-              "continentalness": [
-                -0.2,
-                0.03
-              ],
-              "depth": [
-                -0.005,
-                0
-              ],
-              "erosion": [
-                0.5650000000000001,
-                1
-              ],
-              "humidity": [
-                -1,
-                1
-              ],
-              "offset": 0,
-              "temperature": [
-                -1.0047858741932016,
-                -0.45
-              ],
-              "weirdness": [
-                -0.7666667,
-                -0.4
-              ]
-            }
-          },
-          {
-            "biome": "terralith:orchid_swamp",
-            "parameters": {
-              "continentalness": [
-                -0.2,
-                0.03
-              ],
-              "depth": [
-                -0.005,
-                0
-              ],
-              "erosion": [
-                0.5650000000000001,
-                1
-              ],
-              "humidity": [
-                -1,
-                -0.1
-              ],
-              "offset": 0,
-              "temperature": [
-                -0.45,
-                0.2
-              ],
-              "weirdness": [
-                -0.7666667,
-                -0.4
               ]
             }
           },
@@ -13819,96 +12679,6 @@
             }
           },
           {
-            "biome": "terralith:frozen_cliffs",
-            "parameters": {
-              "continentalness": [
-                -0.2,
-                -0.11
-              ],
-              "depth": [
-                -0.005,
-                0
-              ],
-              "erosion": [
-                -1,
-                -0.78
-              ],
-              "humidity": [
-                -1,
-                1
-              ],
-              "offset": 0,
-              "temperature": [
-                -1.0047858741932016,
-                -0.45
-              ],
-              "weirdness": [
-                -0.56666666,
-                -0.05
-              ]
-            }
-          },
-          {
-            "biome": "terralith:white_cliffs",
-            "parameters": {
-              "continentalness": [
-                -0.2,
-                -0.11
-              ],
-              "depth": [
-                -0.005,
-                0
-              ],
-              "erosion": [
-                -1,
-                -0.78
-              ],
-              "humidity": [
-                -1,
-                0.5650000000000001
-              ],
-              "offset": 0,
-              "temperature": [
-                -0.45,
-                -0.155
-              ],
-              "weirdness": [
-                -0.56666666,
-                -0.05
-              ]
-            }
-          },
-          {
-            "biome": "terralith:moonlight_grove",
-            "parameters": {
-              "continentalness": [
-                -0.2,
-                -0.11
-              ],
-              "depth": [
-                -0.005,
-                0
-              ],
-              "erosion": [
-                -1,
-                0.4
-              ],
-              "humidity": [
-                0.5650000000000001,
-                1
-              ],
-              "offset": 0,
-              "temperature": [
-                -0.45,
-                -0.155
-              ],
-              "weirdness": [
-                -0.56666666,
-                -0.4
-              ]
-            }
-          },
-          {
             "biome": "terralith:shrubland",
             "parameters": {
               "continentalness": [
@@ -14046,36 +12816,6 @@
               "humidity": [
                 0.3,
                 0.5650000000000001
-              ],
-              "offset": 0,
-              "temperature": [
-                -0.155,
-                0.2
-              ],
-              "weirdness": [
-                -0.56666666,
-                -0.4
-              ]
-            }
-          },
-          {
-            "biome": "terralith:sakura_grove",
-            "parameters": {
-              "continentalness": [
-                -0.2,
-                -0.11
-              ],
-              "depth": [
-                -0.005,
-                0
-              ],
-              "erosion": [
-                -1,
-                0.4
-              ],
-              "humidity": [
-                0.5650000000000001,
-                1
               ],
               "offset": 0,
               "temperature": [
@@ -14599,36 +13339,6 @@
             }
           },
           {
-            "biome": "terralith:forested_highlands",
-            "parameters": {
-              "continentalness": [
-                -0.2,
-                0.03
-              ],
-              "depth": [
-                -0.005,
-                0
-              ],
-              "erosion": [
-                -0.78,
-                -0.375
-              ],
-              "humidity": [
-                -0.585,
-                -0.35
-              ],
-              "offset": 0,
-              "temperature": [
-                -0.45,
-                -0.155
-              ],
-              "weirdness": [
-                -0.56666666,
-                -0.05
-              ]
-            }
-          },
-          {
             "biome": "terralith:shield",
             "parameters": {
               "continentalness": [
@@ -15079,36 +13789,6 @@
             }
           },
           {
-            "biome": "terralith:yellowstone",
-            "parameters": {
-              "continentalness": [
-                -0.11,
-                0.03
-              ],
-              "depth": [
-                -0.005,
-                0
-              ],
-              "erosion": [
-                -1,
-                -0.78
-              ],
-              "humidity": [
-                -0.1,
-                0.3
-              ],
-              "offset": 0,
-              "temperature": [
-                -0.45,
-                -0.155
-              ],
-              "weirdness": [
-                -0.56666666,
-                0.56666666
-              ]
-            }
-          },
-          {
             "biome": "terralith:alpine_grove",
             "parameters": {
               "continentalness": [
@@ -15379,36 +14059,6 @@
             }
           },
           {
-            "biome": "terralith:moonlight_grove",
-            "parameters": {
-              "continentalness": [
-                -0.11,
-                0.03
-              ],
-              "depth": [
-                -0.005,
-                0
-              ],
-              "erosion": [
-                -0.78,
-                0.4
-              ],
-              "humidity": [
-                0.5650000000000001,
-                1
-              ],
-              "offset": 0,
-              "temperature": [
-                -0.45,
-                -0.155
-              ],
-              "weirdness": [
-                -0.56666666,
-                -0.05
-              ]
-            }
-          },
-          {
             "biome": "terralith:shrubland",
             "parameters": {
               "continentalness": [
@@ -15546,36 +14196,6 @@
               "humidity": [
                 0.3,
                 0.5650000000000001
-              ],
-              "offset": 0,
-              "temperature": [
-                -0.155,
-                0.2
-              ],
-              "weirdness": [
-                -0.56666666,
-                -0.05
-              ]
-            }
-          },
-          {
-            "biome": "terralith:sakura_grove",
-            "parameters": {
-              "continentalness": [
-                -0.11,
-                0.03
-              ],
-              "depth": [
-                -0.005,
-                0
-              ],
-              "erosion": [
-                -0.78,
-                0.4
-              ],
-              "humidity": [
-                0.5650000000000001,
-                1
               ],
               "offset": 0,
               "temperature": [
@@ -16159,36 +14779,6 @@
             }
           },
           {
-            "biome": "terralith:yellowstone",
-            "parameters": {
-              "continentalness": [
-                0.03,
-                0.3
-              ],
-              "depth": [
-                -0.005,
-                0
-              ],
-              "erosion": [
-                -0.78,
-                0.05
-              ],
-              "humidity": [
-                -0.1,
-                0.3
-              ],
-              "offset": 0,
-              "temperature": [
-                -0.45,
-                -0.155
-              ],
-              "weirdness": [
-                -0.56666666,
-                0.56666666
-              ]
-            }
-          },
-          {
             "biome": "minecraft:grove",
             "parameters": {
               "continentalness": [
@@ -16566,36 +15156,6 @@
               "humidity": [
                 -1,
                 -0.585
-              ],
-              "offset": 0,
-              "temperature": [
-                -0.45,
-                -0.155
-              ],
-              "weirdness": [
-                -0.56666666,
-                -0.05
-              ]
-            }
-          },
-          {
-            "biome": "terralith:forested_highlands",
-            "parameters": {
-              "continentalness": [
-                0.03,
-                0.3
-              ],
-              "depth": [
-                -0.005,
-                0
-              ],
-              "erosion": [
-                -0.375,
-                0.05
-              ],
-              "humidity": [
-                -0.585,
-                -0.35
               ],
               "offset": 0,
               "temperature": [
@@ -17569,36 +16129,6 @@
             }
           },
           {
-            "biome": "terralith:moonlight_grove",
-            "parameters": {
-              "continentalness": [
-                -0.2,
-                -0.11
-              ],
-              "depth": [
-                -0.005,
-                0
-              ],
-              "erosion": [
-                -1,
-                -0.375
-              ],
-              "humidity": [
-                0.5650000000000001,
-                1
-              ],
-              "offset": 0,
-              "temperature": [
-                -0.45,
-                -0.155
-              ],
-              "weirdness": [
-                -0.4,
-                -0.05
-              ]
-            }
-          },
-          {
             "biome": "terralith:shrubland",
             "parameters": {
               "continentalness": [
@@ -17676,36 +16206,6 @@
               "humidity": [
                 0.3,
                 0.5650000000000001
-              ],
-              "offset": 0,
-              "temperature": [
-                -0.155,
-                0.2
-              ],
-              "weirdness": [
-                -0.4,
-                -0.05
-              ]
-            }
-          },
-          {
-            "biome": "terralith:sakura_grove",
-            "parameters": {
-              "continentalness": [
-                -0.2,
-                -0.11
-              ],
-              "depth": [
-                -0.005,
-                0
-              ],
-              "erosion": [
-                -1,
-                -0.375
-              ],
-              "humidity": [
-                0.5650000000000001,
-                1
               ],
               "offset": 0,
               "temperature": [
@@ -18439,36 +16939,6 @@
             }
           },
           {
-            "biome": "terralith:yellowstone",
-            "parameters": {
-              "continentalness": [
-                0.03,
-                0.62
-              ],
-              "depth": [
-                -0.005,
-                0
-              ],
-              "erosion": [
-                -1,
-                0.05
-              ],
-              "humidity": [
-                -0.1,
-                0.3
-              ],
-              "offset": 0,
-              "temperature": [
-                -0.45,
-                -0.155
-              ],
-              "weirdness": [
-                -0.4,
-                0.4
-              ]
-            }
-          },
-          {
             "biome": "minecraft:snowy_slopes",
             "parameters": {
               "continentalness": [
@@ -18829,36 +17299,6 @@
             }
           },
           {
-            "biome": "terralith:forested_highlands",
-            "parameters": {
-              "continentalness": [
-                0.03,
-                0.3
-              ],
-              "depth": [
-                -0.005,
-                0
-              ],
-              "erosion": [
-                -0.78,
-                0.05
-              ],
-              "humidity": [
-                -0.585,
-                -0.35
-              ],
-              "offset": 0,
-              "temperature": [
-                -0.45,
-                -0.155
-              ],
-              "weirdness": [
-                -0.4,
-                -0.05
-              ]
-            }
-          },
-          {
             "biome": "terralith:shield",
             "parameters": {
               "continentalness": [
@@ -18906,36 +17346,6 @@
               "humidity": [
                 0.3,
                 0.5650000000000001
-              ],
-              "offset": 0,
-              "temperature": [
-                -0.45,
-                -0.155
-              ],
-              "weirdness": [
-                -0.4,
-                -0.05
-              ]
-            }
-          },
-          {
-            "biome": "terralith:moonlight_grove",
-            "parameters": {
-              "continentalness": [
-                0.03,
-                0.62
-              ],
-              "depth": [
-                -0.005,
-                0
-              ],
-              "erosion": [
-                -0.78,
-                0.05
-              ],
-              "humidity": [
-                0.5650000000000001,
-                1
               ],
               "offset": 0,
               "temperature": [
@@ -19116,36 +17526,6 @@
               "humidity": [
                 0.3,
                 0.5650000000000001
-              ],
-              "offset": 0,
-              "temperature": [
-                -0.155,
-                0.2
-              ],
-              "weirdness": [
-                -0.4,
-                -0.05
-              ]
-            }
-          },
-          {
-            "biome": "terralith:sakura_grove",
-            "parameters": {
-              "continentalness": [
-                0.03,
-                0.62
-              ],
-              "depth": [
-                -0.005,
-                0
-              ],
-              "erosion": [
-                -0.78,
-                0.05
-              ],
-              "humidity": [
-                0.5650000000000001,
-                1
               ],
               "offset": 0,
               "temperature": [
@@ -20179,36 +18559,6 @@
             }
           },
           {
-            "biome": "terralith:forested_highlands",
-            "parameters": {
-              "continentalness": [
-                0.3,
-                0.62
-              ],
-              "depth": [
-                -0.005,
-                0
-              ],
-              "erosion": [
-                -0.2225,
-                0.05
-              ],
-              "humidity": [
-                -0.585,
-                -0.35
-              ],
-              "offset": 0,
-              "temperature": [
-                -0.45,
-                -0.155
-              ],
-              "weirdness": [
-                -0.4,
-                -0.05
-              ]
-            }
-          },
-          {
             "biome": "terralith:shield",
             "parameters": {
               "continentalness": [
@@ -20449,36 +18799,6 @@
             }
           },
           {
-            "biome": "terralith:yellowstone",
-            "parameters": {
-              "continentalness": [
-                0.62,
-                1
-              ],
-              "depth": [
-                -0.005,
-                0
-              ],
-              "erosion": [
-                -1,
-                -0.2225
-              ],
-              "humidity": [
-                -0.1,
-                0.3
-              ],
-              "offset": 0,
-              "temperature": [
-                -0.45,
-                -0.155
-              ],
-              "weirdness": [
-                -0.4,
-                0.4
-              ]
-            }
-          },
-          {
             "biome": "minecraft:savanna_plateau",
             "parameters": {
               "continentalness": [
@@ -20629,36 +18949,6 @@
             }
           },
           {
-            "biome": "terralith:moonlight_grove",
-            "parameters": {
-              "continentalness": [
-                0.62,
-                1
-              ],
-              "depth": [
-                -0.005,
-                0
-              ],
-              "erosion": [
-                -0.78,
-                -0.2225
-              ],
-              "humidity": [
-                0.5650000000000001,
-                1
-              ],
-              "offset": 0,
-              "temperature": [
-                -0.45,
-                -0.155
-              ],
-              "weirdness": [
-                -0.4,
-                -0.05
-              ]
-            }
-          },
-          {
             "biome": "minecraft:old_growth_spruce_taiga",
             "parameters": {
               "continentalness": [
@@ -20706,36 +18996,6 @@
               "humidity": [
                 0.3,
                 0.5650000000000001
-              ],
-              "offset": 0,
-              "temperature": [
-                -0.155,
-                0.2
-              ],
-              "weirdness": [
-                -0.4,
-                -0.05
-              ]
-            }
-          },
-          {
-            "biome": "terralith:sakura_grove",
-            "parameters": {
-              "continentalness": [
-                0.62,
-                1
-              ],
-              "depth": [
-                -0.005,
-                0
-              ],
-              "erosion": [
-                -0.78,
-                -0.2225
-              ],
-              "humidity": [
-                0.5650000000000001,
-                1
               ],
               "offset": 0,
               "temperature": [
@@ -21139,36 +19399,6 @@
             }
           },
           {
-            "biome": "terralith:forested_highlands",
-            "parameters": {
-              "continentalness": [
-                -0.11,
-                0.3
-              ],
-              "depth": [
-                -0.005,
-                0
-              ],
-              "erosion": [
-                -1,
-                -0.375
-              ],
-              "humidity": [
-                -0.585,
-                -0.35
-              ],
-              "offset": 0,
-              "temperature": [
-                -0.45,
-                -0.155
-              ],
-              "weirdness": [
-                -0.26666668,
-                -0.05
-              ]
-            }
-          },
-          {
             "biome": "terralith:shield",
             "parameters": {
               "continentalness": [
@@ -21216,36 +19446,6 @@
               "humidity": [
                 0.3,
                 0.5650000000000001
-              ],
-              "offset": 0,
-              "temperature": [
-                -0.45,
-                -0.155
-              ],
-              "weirdness": [
-                -0.26666668,
-                -0.05
-              ]
-            }
-          },
-          {
-            "biome": "terralith:moonlight_grove",
-            "parameters": {
-              "continentalness": [
-                -0.11,
-                0.03
-              ],
-              "depth": [
-                -0.005,
-                0
-              ],
-              "erosion": [
-                -1,
-                0.4
-              ],
-              "humidity": [
-                0.5650000000000001,
-                1
               ],
               "offset": 0,
               "temperature": [
@@ -21426,36 +19626,6 @@
               "humidity": [
                 0.3,
                 0.5650000000000001
-              ],
-              "offset": 0,
-              "temperature": [
-                -0.155,
-                0.2
-              ],
-              "weirdness": [
-                -0.26666668,
-                -0.05
-              ]
-            }
-          },
-          {
-            "biome": "terralith:sakura_grove",
-            "parameters": {
-              "continentalness": [
-                -0.11,
-                0.03
-              ],
-              "depth": [
-                -0.005,
-                0
-              ],
-              "erosion": [
-                -1,
-                0.4
-              ],
-              "humidity": [
-                0.5650000000000001,
-                1
               ],
               "offset": 0,
               "temperature": [
@@ -21709,36 +19879,6 @@
             }
           },
           {
-            "biome": "terralith:moonlight_grove",
-            "parameters": {
-              "continentalness": [
-                0.03,
-                0.3
-              ],
-              "depth": [
-                -0.005,
-                0
-              ],
-              "erosion": [
-                -1,
-                0.05
-              ],
-              "humidity": [
-                0.5650000000000001,
-                1
-              ],
-              "offset": 0,
-              "temperature": [
-                -0.45,
-                -0.155
-              ],
-              "weirdness": [
-                -0.26666668,
-                -0.05
-              ]
-            }
-          },
-          {
             "biome": "terralith:shrubland",
             "parameters": {
               "continentalness": [
@@ -21816,36 +19956,6 @@
               "humidity": [
                 0.3,
                 0.5650000000000001
-              ],
-              "offset": 0,
-              "temperature": [
-                -0.155,
-                0.2
-              ],
-              "weirdness": [
-                -0.26666668,
-                -0.05
-              ]
-            }
-          },
-          {
-            "biome": "terralith:sakura_grove",
-            "parameters": {
-              "continentalness": [
-                0.03,
-                0.3
-              ],
-              "depth": [
-                -0.005,
-                0
-              ],
-              "erosion": [
-                -1,
-                0.05
-              ],
-              "humidity": [
-                0.5650000000000001,
-                1
               ],
               "offset": 0,
               "temperature": [
@@ -22639,36 +20749,6 @@
             }
           },
           {
-            "biome": "terralith:forested_highlands",
-            "parameters": {
-              "continentalness": [
-                0.3,
-                1
-              ],
-              "depth": [
-                -0.005,
-                0
-              ],
-              "erosion": [
-                -0.78,
-                -0.375
-              ],
-              "humidity": [
-                -0.585,
-                -0.35
-              ],
-              "offset": 0,
-              "temperature": [
-                -0.45,
-                -0.155
-              ],
-              "weirdness": [
-                -0.26666668,
-                0.26666668
-              ]
-            }
-          },
-          {
             "biome": "terralith:shield",
             "parameters": {
               "continentalness": [
@@ -23179,36 +21259,6 @@
             }
           },
           {
-            "biome": "terralith:forested_highlands",
-            "parameters": {
-              "continentalness": [
-                0.3,
-                0.62
-              ],
-              "depth": [
-                -0.005,
-                0
-              ],
-              "erosion": [
-                -1,
-                -0.375
-              ],
-              "humidity": [
-                -0.585,
-                -0.35
-              ],
-              "offset": 0,
-              "temperature": [
-                -0.45,
-                -0.155
-              ],
-              "weirdness": [
-                -0.19,
-                0.19
-              ]
-            }
-          },
-          {
             "biome": "terralith:shield",
             "parameters": {
               "continentalness": [
@@ -23256,36 +21306,6 @@
               "humidity": [
                 0.3,
                 0.5650000000000001
-              ],
-              "offset": 0,
-              "temperature": [
-                -0.45,
-                -0.155
-              ],
-              "weirdness": [
-                -0.19,
-                -0.05
-              ]
-            }
-          },
-          {
-            "biome": "terralith:moonlight_grove",
-            "parameters": {
-              "continentalness": [
-                0.3,
-                0.62
-              ],
-              "depth": [
-                -0.005,
-                0
-              ],
-              "erosion": [
-                -1,
-                0.05
-              ],
-              "humidity": [
-                0.5650000000000001,
-                1
               ],
               "offset": 0,
               "temperature": [
@@ -23466,36 +21486,6 @@
               "humidity": [
                 0.3,
                 0.5650000000000001
-              ],
-              "offset": 0,
-              "temperature": [
-                -0.155,
-                0.2
-              ],
-              "weirdness": [
-                -0.19,
-                -0.05
-              ]
-            }
-          },
-          {
-            "biome": "terralith:sakura_grove",
-            "parameters": {
-              "continentalness": [
-                0.3,
-                0.62
-              ],
-              "depth": [
-                -0.005,
-                0
-              ],
-              "erosion": [
-                -1,
-                0.05
-              ],
-              "humidity": [
-                0.5650000000000001,
-                1
               ],
               "offset": 0,
               "temperature": [
@@ -24769,36 +22759,6 @@
             }
           },
           {
-            "biome": "terralith:forested_highlands",
-            "parameters": {
-              "continentalness": [
-                0.03,
-                0.3
-              ],
-              "depth": [
-                -0.005,
-                0
-              ],
-              "erosion": [
-                -1,
-                -0.375
-              ],
-              "humidity": [
-                -0.585,
-                -0.35
-              ],
-              "offset": 0,
-              "temperature": [
-                -0.45,
-                -0.155
-              ],
-              "weirdness": [
-                -0.05,
-                0.26666668
-              ]
-            }
-          },
-          {
             "biome": "terralith:shield_clearing",
             "parameters": {
               "continentalness": [
@@ -24846,36 +22806,6 @@
               "humidity": [
                 0.3,
                 0.5650000000000001
-              ],
-              "offset": 0,
-              "temperature": [
-                -0.45,
-                -0.155
-              ],
-              "weirdness": [
-                -0.05,
-                0.26666668
-              ]
-            }
-          },
-          {
-            "biome": "terralith:moonlight_grove",
-            "parameters": {
-              "continentalness": [
-                0.03,
-                0.3
-              ],
-              "depth": [
-                -0.005,
-                0
-              ],
-              "erosion": [
-                -1,
-                -0.375
-              ],
-              "humidity": [
-                0.5650000000000001,
-                1
               ],
               "offset": 0,
               "temperature": [
@@ -25026,36 +22956,6 @@
               "humidity": [
                 0.3,
                 0.5650000000000001
-              ],
-              "offset": 0,
-              "temperature": [
-                -0.155,
-                0.2
-              ],
-              "weirdness": [
-                -0.05,
-                0.26666668
-              ]
-            }
-          },
-          {
-            "biome": "terralith:sakura_grove",
-            "parameters": {
-              "continentalness": [
-                0.03,
-                0.3
-              ],
-              "depth": [
-                -0.005,
-                0
-              ],
-              "erosion": [
-                -1,
-                -0.375
-              ],
-              "humidity": [
-                0.5650000000000001,
-                1
               ],
               "offset": 0,
               "temperature": [
@@ -25759,36 +23659,6 @@
             }
           },
           {
-            "biome": "terralith:moonlight_grove",
-            "parameters": {
-              "continentalness": [
-                0.3,
-                0.62
-              ],
-              "depth": [
-                -0.005,
-                0
-              ],
-              "erosion": [
-                -1,
-                -0.375
-              ],
-              "humidity": [
-                0.5650000000000001,
-                1
-              ],
-              "offset": 0,
-              "temperature": [
-                -0.45,
-                -0.155
-              ],
-              "weirdness": [
-                -0.05,
-                0.19
-              ]
-            }
-          },
-          {
             "biome": "minecraft:dark_forest",
             "parameters": {
               "continentalness": [
@@ -25806,36 +23676,6 @@
               "humidity": [
                 0.3,
                 0.5650000000000001
-              ],
-              "offset": 0,
-              "temperature": [
-                -0.155,
-                0.2
-              ],
-              "weirdness": [
-                -0.05,
-                0.19
-              ]
-            }
-          },
-          {
-            "biome": "terralith:sakura_grove",
-            "parameters": {
-              "continentalness": [
-                0.3,
-                0.62
-              ],
-              "depth": [
-                -0.005,
-                0
-              ],
-              "erosion": [
-                -1,
-                -0.375
-              ],
-              "humidity": [
-                0.5650000000000001,
-                1
               ],
               "offset": 0,
               "temperature": [
@@ -26269,36 +24109,6 @@
             }
           },
           {
-            "biome": "terralith:forested_highlands",
-            "parameters": {
-              "continentalness": [
-                0.62,
-                1
-              ],
-              "depth": [
-                -0.005,
-                0
-              ],
-              "erosion": [
-                -1,
-                -0.375
-              ],
-              "humidity": [
-                -0.585,
-                -0.35
-              ],
-              "offset": 0,
-              "temperature": [
-                -0.45,
-                -0.155
-              ],
-              "weirdness": [
-                -0.05,
-                0.05
-              ]
-            }
-          },
-          {
             "biome": "minecraft:taiga",
             "parameters": {
               "continentalness": [
@@ -26316,36 +24126,6 @@
               "humidity": [
                 0.3,
                 0.5650000000000001
-              ],
-              "offset": 0,
-              "temperature": [
-                -0.45,
-                -0.155
-              ],
-              "weirdness": [
-                -0.05,
-                0.05
-              ]
-            }
-          },
-          {
-            "biome": "terralith:moonlight_grove",
-            "parameters": {
-              "continentalness": [
-                0.62,
-                1
-              ],
-              "depth": [
-                -0.005,
-                0
-              ],
-              "erosion": [
-                -1,
-                -0.375
-              ],
-              "humidity": [
-                0.5650000000000001,
-                1
               ],
               "offset": 0,
               "temperature": [
@@ -26406,36 +24186,6 @@
               "humidity": [
                 0.3,
                 0.5650000000000001
-              ],
-              "offset": 0,
-              "temperature": [
-                -0.155,
-                0.2
-              ],
-              "weirdness": [
-                -0.05,
-                0.05
-              ]
-            }
-          },
-          {
-            "biome": "terralith:sakura_grove",
-            "parameters": {
-              "continentalness": [
-                0.62,
-                1
-              ],
-              "depth": [
-                -0.005,
-                0
-              ],
-              "erosion": [
-                -1,
-                -0.375
-              ],
-              "humidity": [
-                0.5650000000000001,
-                1
               ],
               "offset": 0,
               "temperature": [
@@ -26899,36 +24649,6 @@
             }
           },
           {
-            "biome": "terralith:moonlight_valley",
-            "parameters": {
-              "continentalness": [
-                0.62,
-                1
-              ],
-              "depth": [
-                -0.005,
-                0
-              ],
-              "erosion": [
-                0.05,
-                0.5650000000000001
-              ],
-              "humidity": [
-                -0.35,
-                -0.1
-              ],
-              "offset": 0,
-              "temperature": [
-                -0.45,
-                -0.155
-              ],
-              "weirdness": [
-                -0.05,
-                1
-              ]
-            }
-          },
-          {
             "biome": "terralith:alpine_highlands",
             "parameters": {
               "continentalness": [
@@ -26959,36 +24679,6 @@
             }
           },
           {
-            "biome": "terralith:forested_highlands",
-            "parameters": {
-              "continentalness": [
-                0.62,
-                1
-              ],
-              "depth": [
-                -0.005,
-                0
-              ],
-              "erosion": [
-                0.05,
-                0.4
-              ],
-              "humidity": [
-                0.3,
-                1
-              ],
-              "offset": 0,
-              "temperature": [
-                -0.45,
-                -0.155
-              ],
-              "weirdness": [
-                -0.05,
-                1
-              ]
-            }
-          },
-          {
             "biome": "terralith:steppe",
             "parameters": {
               "continentalness": [
@@ -27006,36 +24696,6 @@
               "humidity": [
                 -1,
                 -0.35
-              ],
-              "offset": 0,
-              "temperature": [
-                -0.155,
-                0.2
-              ],
-              "weirdness": [
-                -0.05,
-                1
-              ]
-            }
-          },
-          {
-            "biome": "terralith:highlands",
-            "parameters": {
-              "continentalness": [
-                0.62,
-                1
-              ],
-              "depth": [
-                -0.005,
-                0
-              ],
-              "erosion": [
-                0.05,
-                0.4
-              ],
-              "humidity": [
-                -0.35,
-                0.1
               ],
               "offset": 0,
               "temperature": [
@@ -27739,96 +25399,6 @@
             }
           },
           {
-            "biome": "terralith:frozen_cliffs",
-            "parameters": {
-              "continentalness": [
-                -0.2,
-                -0.11
-              ],
-              "depth": [
-                -0.005,
-                0
-              ],
-              "erosion": [
-                -1,
-                -0.78
-              ],
-              "humidity": [
-                -1,
-                1
-              ],
-              "offset": 0,
-              "temperature": [
-                -1.0047858741932016,
-                -0.45
-              ],
-              "weirdness": [
-                0.05,
-                1
-              ]
-            }
-          },
-          {
-            "biome": "terralith:white_cliffs",
-            "parameters": {
-              "continentalness": [
-                -0.2,
-                -0.11
-              ],
-              "depth": [
-                -0.005,
-                0
-              ],
-              "erosion": [
-                -1,
-                -0.78
-              ],
-              "humidity": [
-                -1,
-                0.5650000000000001
-              ],
-              "offset": 0,
-              "temperature": [
-                -0.45,
-                -0.155
-              ],
-              "weirdness": [
-                0.05,
-                1
-              ]
-            }
-          },
-          {
-            "biome": "terralith:moonlight_grove",
-            "parameters": {
-              "continentalness": [
-                -0.2,
-                -0.11
-              ],
-              "depth": [
-                -0.005,
-                0
-              ],
-              "erosion": [
-                -1,
-                -0.375
-              ],
-              "humidity": [
-                0.5650000000000001,
-                1
-              ],
-              "offset": 0,
-              "temperature": [
-                -0.45,
-                -0.155
-              ],
-              "weirdness": [
-                0.05,
-                0.56666666
-              ]
-            }
-          },
-          {
             "biome": "terralith:shrubland",
             "parameters": {
               "continentalness": [
@@ -27966,36 +25536,6 @@
               "humidity": [
                 0.3,
                 0.5650000000000001
-              ],
-              "offset": 0,
-              "temperature": [
-                -0.155,
-                0.2
-              ],
-              "weirdness": [
-                0.05,
-                0.56666666
-              ]
-            }
-          },
-          {
-            "biome": "terralith:sakura_grove",
-            "parameters": {
-              "continentalness": [
-                -0.2,
-                -0.11
-              ],
-              "depth": [
-                -0.005,
-                0
-              ],
-              "erosion": [
-                -1,
-                -0.375
-              ],
-              "humidity": [
-                0.5650000000000001,
-                1
               ],
               "offset": 0,
               "temperature": [
@@ -28476,36 +26016,6 @@
               "humidity": [
                 -1,
                 -0.585
-              ],
-              "offset": 0,
-              "temperature": [
-                -0.45,
-                -0.155
-              ],
-              "weirdness": [
-                0.05,
-                0.56666666
-              ]
-            }
-          },
-          {
-            "biome": "terralith:forested_highlands",
-            "parameters": {
-              "continentalness": [
-                -0.2,
-                0.03
-              ],
-              "depth": [
-                -0.005,
-                0
-              ],
-              "erosion": [
-                -0.78,
-                -0.375
-              ],
-              "humidity": [
-                -0.585,
-                -0.35
               ],
               "offset": 0,
               "temperature": [
@@ -29629,36 +27139,6 @@
             }
           },
           {
-            "biome": "terralith:forested_highlands",
-            "parameters": {
-              "continentalness": [
-                -0.11,
-                0.3
-              ],
-              "depth": [
-                -0.005,
-                0
-              ],
-              "erosion": [
-                -1,
-                -0.375
-              ],
-              "humidity": [
-                -0.585,
-                -0.35
-              ],
-              "offset": 0,
-              "temperature": [
-                -0.45,
-                -0.155
-              ],
-              "weirdness": [
-                0.05,
-                0.26666668
-              ]
-            }
-          },
-          {
             "biome": "terralith:shield",
             "parameters": {
               "continentalness": [
@@ -29706,36 +27186,6 @@
               "humidity": [
                 0.3,
                 0.5650000000000001
-              ],
-              "offset": 0,
-              "temperature": [
-                -0.45,
-                -0.155
-              ],
-              "weirdness": [
-                0.05,
-                0.26666668
-              ]
-            }
-          },
-          {
-            "biome": "terralith:moonlight_grove",
-            "parameters": {
-              "continentalness": [
-                -0.11,
-                0.3
-              ],
-              "depth": [
-                -0.005,
-                0
-              ],
-              "erosion": [
-                -1,
-                -0.375
-              ],
-              "humidity": [
-                0.5650000000000001,
-                1
               ],
               "offset": 0,
               "temperature": [
@@ -29916,36 +27366,6 @@
               "humidity": [
                 0.3,
                 0.5650000000000001
-              ],
-              "offset": 0,
-              "temperature": [
-                -0.155,
-                0.2
-              ],
-              "weirdness": [
-                0.05,
-                0.26666668
-              ]
-            }
-          },
-          {
-            "biome": "terralith:sakura_grove",
-            "parameters": {
-              "continentalness": [
-                -0.11,
-                0.03
-              ],
-              "depth": [
-                -0.005,
-                0
-              ],
-              "erosion": [
-                -1,
-                0.4
-              ],
-              "humidity": [
-                0.5650000000000001,
-                1
               ],
               "offset": 0,
               "temperature": [
@@ -30259,36 +27679,6 @@
             }
           },
           {
-            "biome": "terralith:ice_marsh",
-            "parameters": {
-              "continentalness": [
-                -0.11,
-                0.03
-              ],
-              "depth": [
-                -0.005,
-                0
-              ],
-              "erosion": [
-                -0.375,
-                0.05
-              ],
-              "humidity": [
-                0.1,
-                1
-              ],
-              "offset": 0,
-              "temperature": [
-                -0.7273929370966008,
-                -0.45
-              ],
-              "weirdness": [
-                0.05,
-                1
-              ]
-            }
-          },
-          {
             "biome": "terralith:cold_shrubland",
             "parameters": {
               "continentalness": [
@@ -30426,36 +27816,6 @@
               "humidity": [
                 0.3,
                 0.5650000000000001
-              ],
-              "offset": 0,
-              "temperature": [
-                -0.45,
-                -0.155
-              ],
-              "weirdness": [
-                0.05,
-                1
-              ]
-            }
-          },
-          {
-            "biome": "terralith:lavender_forest",
-            "parameters": {
-              "continentalness": [
-                -0.11,
-                0.03
-              ],
-              "depth": [
-                -0.005,
-                0
-              ],
-              "erosion": [
-                -0.375,
-                0.4
-              ],
-              "humidity": [
-                0.5650000000000001,
-                1
               ],
               "offset": 0,
               "temperature": [
@@ -31639,36 +28999,6 @@
             }
           },
           {
-            "biome": "terralith:forested_highlands",
-            "parameters": {
-              "continentalness": [
-                0.03,
-                0.3
-              ],
-              "depth": [
-                -0.005,
-                0
-              ],
-              "erosion": [
-                -0.375,
-                0.05
-              ],
-              "humidity": [
-                -0.585,
-                -0.35
-              ],
-              "offset": 0,
-              "temperature": [
-                -0.45,
-                -0.155
-              ],
-              "weirdness": [
-                0.05,
-                0.56666666
-              ]
-            }
-          },
-          {
             "biome": "terralith:shield",
             "parameters": {
               "continentalness": [
@@ -31716,36 +29046,6 @@
               "humidity": [
                 0.3,
                 0.5650000000000001
-              ],
-              "offset": 0,
-              "temperature": [
-                -0.45,
-                -0.155
-              ],
-              "weirdness": [
-                0.05,
-                1
-              ]
-            }
-          },
-          {
-            "biome": "terralith:moonlight_grove",
-            "parameters": {
-              "continentalness": [
-                0.03,
-                0.62
-              ],
-              "depth": [
-                -0.005,
-                0
-              ],
-              "erosion": [
-                -0.375,
-                0.05
-              ],
-              "humidity": [
-                0.5650000000000001,
-                1
               ],
               "offset": 0,
               "temperature": [
@@ -31866,36 +29166,6 @@
               "humidity": [
                 0.3,
                 0.5650000000000001
-              ],
-              "offset": 0,
-              "temperature": [
-                -0.155,
-                0.2
-              ],
-              "weirdness": [
-                0.05,
-                1
-              ]
-            }
-          },
-          {
-            "biome": "terralith:sakura_grove",
-            "parameters": {
-              "continentalness": [
-                0.03,
-                0.62
-              ],
-              "depth": [
-                -0.005,
-                0
-              ],
-              "erosion": [
-                -0.375,
-                0.05
-              ],
-              "humidity": [
-                0.5650000000000001,
-                1
               ],
               "offset": 0,
               "temperature": [
@@ -32179,36 +29449,6 @@
             }
           },
           {
-            "biome": "terralith:moonlight_valley",
-            "parameters": {
-              "continentalness": [
-                0.03,
-                1
-              ],
-              "depth": [
-                -0.005,
-                0
-              ],
-              "erosion": [
-                0.05,
-                0.5650000000000001
-              ],
-              "humidity": [
-                -0.35,
-                -0.1
-              ],
-              "offset": 0,
-              "temperature": [
-                -0.45,
-                -0.155
-              ],
-              "weirdness": [
-                0.05,
-                1
-              ]
-            }
-          },
-          {
             "biome": "terralith:alpine_highlands",
             "parameters": {
               "continentalness": [
@@ -32239,36 +29479,6 @@
             }
           },
           {
-            "biome": "terralith:forested_highlands",
-            "parameters": {
-              "continentalness": [
-                0.03,
-                1
-              ],
-              "depth": [
-                -0.005,
-                0
-              ],
-              "erosion": [
-                0.05,
-                0.4
-              ],
-              "humidity": [
-                0.3,
-                1
-              ],
-              "offset": 0,
-              "temperature": [
-                -0.45,
-                -0.155
-              ],
-              "weirdness": [
-                0.05,
-                1
-              ]
-            }
-          },
-          {
             "biome": "terralith:steppe",
             "parameters": {
               "continentalness": [
@@ -32286,36 +29496,6 @@
               "humidity": [
                 -1,
                 -0.35
-              ],
-              "offset": 0,
-              "temperature": [
-                -0.155,
-                0.2
-              ],
-              "weirdness": [
-                0.05,
-                1
-              ]
-            }
-          },
-          {
-            "biome": "terralith:highlands",
-            "parameters": {
-              "continentalness": [
-                0.03,
-                1
-              ],
-              "depth": [
-                -0.005,
-                0
-              ],
-              "erosion": [
-                0.05,
-                0.4
-              ],
-              "humidity": [
-                -0.35,
-                0.1
               ],
               "offset": 0,
               "temperature": [
@@ -34039,36 +31219,6 @@
             }
           },
           {
-            "biome": "terralith:forested_highlands",
-            "parameters": {
-              "continentalness": [
-                0.3,
-                0.62
-              ],
-              "depth": [
-                -0.005,
-                0
-              ],
-              "erosion": [
-                -0.2225,
-                0.05
-              ],
-              "humidity": [
-                -0.585,
-                -0.35
-              ],
-              "offset": 0,
-              "temperature": [
-                -0.45,
-                -0.155
-              ],
-              "weirdness": [
-                0.05,
-                0.4
-              ]
-            }
-          },
-          {
             "biome": "terralith:shield",
             "parameters": {
               "continentalness": [
@@ -34969,36 +32119,6 @@
             }
           },
           {
-            "biome": "terralith:moonlight_grove",
-            "parameters": {
-              "continentalness": [
-                0.62,
-                1
-              ],
-              "depth": [
-                -0.005,
-                0
-              ],
-              "erosion": [
-                -0.78,
-                -0.2225
-              ],
-              "humidity": [
-                0.5650000000000001,
-                1
-              ],
-              "offset": 0,
-              "temperature": [
-                -0.45,
-                -0.155
-              ],
-              "weirdness": [
-                0.05,
-                0.4
-              ]
-            }
-          },
-          {
             "biome": "terralith:alpine_highlands",
             "parameters": {
               "continentalness": [
@@ -35106,36 +32226,6 @@
               "humidity": [
                 0.3,
                 0.5650000000000001
-              ],
-              "offset": 0,
-              "temperature": [
-                -0.155,
-                0.2
-              ],
-              "weirdness": [
-                0.05,
-                0.4
-              ]
-            }
-          },
-          {
-            "biome": "terralith:sakura_grove",
-            "parameters": {
-              "continentalness": [
-                0.62,
-                1
-              ],
-              "depth": [
-                -0.005,
-                0
-              ],
-              "erosion": [
-                -0.78,
-                -0.2225
-              ],
-              "humidity": [
-                0.5650000000000001,
-                1
               ],
               "offset": 0,
               "temperature": [
@@ -36439,36 +33529,6 @@
             }
           },
           {
-            "biome": "terralith:moonlight_grove",
-            "parameters": {
-              "continentalness": [
-                0.3,
-                0.62
-              ],
-              "depth": [
-                -0.005,
-                0
-              ],
-              "erosion": [
-                -0.78,
-                0.05
-              ],
-              "humidity": [
-                0.5650000000000001,
-                1
-              ],
-              "offset": 0,
-              "temperature": [
-                -0.45,
-                -0.155
-              ],
-              "weirdness": [
-                0.19,
-                0.4
-              ]
-            }
-          },
-          {
             "biome": "terralith:alpine_highlands",
             "parameters": {
               "continentalness": [
@@ -36546,36 +33606,6 @@
               "humidity": [
                 0.3,
                 0.5650000000000001
-              ],
-              "offset": 0,
-              "temperature": [
-                -0.155,
-                0.2
-              ],
-              "weirdness": [
-                0.19,
-                0.4
-              ]
-            }
-          },
-          {
-            "biome": "terralith:sakura_grove",
-            "parameters": {
-              "continentalness": [
-                0.3,
-                0.62
-              ],
-              "depth": [
-                -0.005,
-                0
-              ],
-              "erosion": [
-                -0.78,
-                0.05
-              ],
-              "humidity": [
-                0.5650000000000001,
-                1
               ],
               "offset": 0,
               "temperature": [
@@ -36979,36 +34009,6 @@
             }
           },
           {
-            "biome": "terralith:ice_marsh",
-            "parameters": {
-              "continentalness": [
-                -0.2,
-                0.03
-              ],
-              "depth": [
-                -0.005,
-                0
-              ],
-              "erosion": [
-                -0.2225,
-                0.05
-              ],
-              "humidity": [
-                0.1,
-                1
-              ],
-              "offset": 0,
-              "temperature": [
-                -0.7273929370966008,
-                -0.45
-              ],
-              "weirdness": [
-                0.26666668,
-                1
-              ]
-            }
-          },
-          {
             "biome": "terralith:cold_shrubland",
             "parameters": {
               "continentalness": [
@@ -37159,36 +34159,6 @@
             }
           },
           {
-            "biome": "terralith:lavender_forest",
-            "parameters": {
-              "continentalness": [
-                -0.2,
-                0.03
-              ],
-              "depth": [
-                -0.005,
-                0
-              ],
-              "erosion": [
-                -0.2225,
-                0.4
-              ],
-              "humidity": [
-                0.5650000000000001,
-                1
-              ],
-              "offset": 0,
-              "temperature": [
-                -0.45,
-                -0.155
-              ],
-              "weirdness": [
-                0.26666668,
-                1
-              ]
-            }
-          },
-          {
             "biome": "terralith:shrubland",
             "parameters": {
               "continentalness": [
@@ -37326,36 +34296,6 @@
               "humidity": [
                 0.3,
                 0.5650000000000001
-              ],
-              "offset": 0,
-              "temperature": [
-                -0.155,
-                0.2
-              ],
-              "weirdness": [
-                0.26666668,
-                1
-              ]
-            }
-          },
-          {
-            "biome": "terralith:sakura_grove",
-            "parameters": {
-              "continentalness": [
-                -0.2,
-                0.03
-              ],
-              "depth": [
-                -0.005,
-                0
-              ],
-              "erosion": [
-                -0.2225,
-                0.4
-              ],
-              "humidity": [
-                0.5650000000000001,
-                1
               ],
               "offset": 0,
               "temperature": [
@@ -38269,36 +35209,6 @@
             }
           },
           {
-            "biome": "terralith:lavender_forest",
-            "parameters": {
-              "continentalness": [
-                -0.2,
-                -0.11
-              ],
-              "depth": [
-                -0.005,
-                0
-              ],
-              "erosion": [
-                0.5650000000000001,
-                1
-              ],
-              "humidity": [
-                0.5650000000000001,
-                1
-              ],
-              "offset": 0,
-              "temperature": [
-                -0.45,
-                -0.155
-              ],
-              "weirdness": [
-                0.26666668,
-                0.4
-              ]
-            }
-          },
-          {
             "biome": "minecraft:sunflower_plains",
             "parameters": {
               "continentalness": [
@@ -38406,36 +35316,6 @@
               "humidity": [
                 0.3,
                 0.5650000000000001
-              ],
-              "offset": 0,
-              "temperature": [
-                -0.155,
-                0.2
-              ],
-              "weirdness": [
-                0.26666668,
-                0.4
-              ]
-            }
-          },
-          {
-            "biome": "terralith:sakura_grove",
-            "parameters": {
-              "continentalness": [
-                -0.2,
-                -0.11
-              ],
-              "depth": [
-                -0.005,
-                0
-              ],
-              "erosion": [
-                0.5650000000000001,
-                1
-              ],
-              "humidity": [
-                0.5650000000000001,
-                1
               ],
               "offset": 0,
               "temperature": [
@@ -39319,36 +36199,6 @@
             }
           },
           {
-            "biome": "terralith:moonlight_grove",
-            "parameters": {
-              "continentalness": [
-                -0.11,
-                0.03
-              ],
-              "depth": [
-                -0.005,
-                0
-              ],
-              "erosion": [
-                -0.78,
-                -0.375
-              ],
-              "humidity": [
-                0.5650000000000001,
-                1
-              ],
-              "offset": 0,
-              "temperature": [
-                -0.45,
-                -0.155
-              ],
-              "weirdness": [
-                0.26666668,
-                0.56666666
-              ]
-            }
-          },
-          {
             "biome": "terralith:shrubland",
             "parameters": {
               "continentalness": [
@@ -39456,36 +36306,6 @@
               "humidity": [
                 0.3,
                 0.5650000000000001
-              ],
-              "offset": 0,
-              "temperature": [
-                -0.155,
-                0.2
-              ],
-              "weirdness": [
-                0.26666668,
-                0.56666666
-              ]
-            }
-          },
-          {
-            "biome": "terralith:sakura_grove",
-            "parameters": {
-              "continentalness": [
-                -0.11,
-                0.03
-              ],
-              "depth": [
-                -0.005,
-                0
-              ],
-              "erosion": [
-                -0.78,
-                0.4
-              ],
-              "humidity": [
-                0.5650000000000001,
-                1
               ],
               "offset": 0,
               "temperature": [
@@ -39979,36 +36799,6 @@
             }
           },
           {
-            "biome": "terralith:forested_highlands",
-            "parameters": {
-              "continentalness": [
-                0.03,
-                0.3
-              ],
-              "depth": [
-                -0.005,
-                0
-              ],
-              "erosion": [
-                -0.78,
-                0.05
-              ],
-              "humidity": [
-                -0.585,
-                -0.35
-              ],
-              "offset": 0,
-              "temperature": [
-                -0.45,
-                -0.155
-              ],
-              "weirdness": [
-                0.26666668,
-                0.4
-              ]
-            }
-          },
-          {
             "biome": "terralith:shield",
             "parameters": {
               "continentalness": [
@@ -40056,36 +36846,6 @@
               "humidity": [
                 0.3,
                 0.5650000000000001
-              ],
-              "offset": 0,
-              "temperature": [
-                -0.45,
-                -0.155
-              ],
-              "weirdness": [
-                0.26666668,
-                0.4
-              ]
-            }
-          },
-          {
-            "biome": "terralith:moonlight_grove",
-            "parameters": {
-              "continentalness": [
-                0.03,
-                0.62
-              ],
-              "depth": [
-                -0.005,
-                0
-              ],
-              "erosion": [
-                -0.78,
-                0.05
-              ],
-              "humidity": [
-                0.5650000000000001,
-                1
               ],
               "offset": 0,
               "temperature": [
@@ -40206,36 +36966,6 @@
               "humidity": [
                 0.3,
                 0.5650000000000001
-              ],
-              "offset": 0,
-              "temperature": [
-                -0.155,
-                0.2
-              ],
-              "weirdness": [
-                0.26666668,
-                0.4
-              ]
-            }
-          },
-          {
-            "biome": "terralith:sakura_grove",
-            "parameters": {
-              "continentalness": [
-                0.03,
-                0.62
-              ],
-              "depth": [
-                -0.005,
-                0
-              ],
-              "erosion": [
-                -0.78,
-                0.05
-              ],
-              "humidity": [
-                0.5650000000000001,
-                1
               ],
               "offset": 0,
               "temperature": [
@@ -40420,66 +37150,6 @@
               "offset": 0,
               "temperature": [
                 -0.45,
-                0.2
-              ],
-              "weirdness": [
-                0.26666668,
-                1
-              ]
-            }
-          },
-          {
-            "biome": "terralith:blooming_plateau",
-            "parameters": {
-              "continentalness": [
-                0.03,
-                1
-              ],
-              "depth": [
-                -0.005,
-                0
-              ],
-              "erosion": [
-                0.4,
-                0.5650000000000001
-              ],
-              "humidity": [
-                -0.1,
-                0.1
-              ],
-              "offset": 0,
-              "temperature": [
-                -0.45,
-                0.2
-              ],
-              "weirdness": [
-                0.26666668,
-                1
-              ]
-            }
-          },
-          {
-            "biome": "terralith:blooming_plateau",
-            "parameters": {
-              "continentalness": [
-                0.03,
-                1
-              ],
-              "depth": [
-                -0.005,
-                0
-              ],
-              "erosion": [
-                0.4,
-                0.5650000000000001
-              ],
-              "humidity": [
-                -0.35,
-                0.1
-              ],
-              "offset": 0,
-              "temperature": [
-                -0.155,
                 0.2
               ],
               "weirdness": [
@@ -41179,36 +37849,6 @@
             }
           },
           {
-            "biome": "terralith:ice_marsh",
-            "parameters": {
-              "continentalness": [
-                -0.2,
-                0.03
-              ],
-              "depth": [
-                -0.005,
-                0
-              ],
-              "erosion": [
-                -0.375,
-                0.05
-              ],
-              "humidity": [
-                0.1,
-                1
-              ],
-              "offset": 0,
-              "temperature": [
-                -0.7273929370966008,
-                -0.45
-              ],
-              "weirdness": [
-                0.4,
-                0.93333334
-              ]
-            }
-          },
-          {
             "biome": "terralith:cold_shrubland",
             "parameters": {
               "continentalness": [
@@ -41359,36 +37999,6 @@
             }
           },
           {
-            "biome": "terralith:lavender_forest",
-            "parameters": {
-              "continentalness": [
-                -0.2,
-                0.03
-              ],
-              "depth": [
-                -0.005,
-                0
-              ],
-              "erosion": [
-                -0.375,
-                0.4
-              ],
-              "humidity": [
-                0.5650000000000001,
-                1
-              ],
-              "offset": 0,
-              "temperature": [
-                -0.45,
-                -0.155
-              ],
-              "weirdness": [
-                0.4,
-                0.93333334
-              ]
-            }
-          },
-          {
             "biome": "terralith:shrubland",
             "parameters": {
               "continentalness": [
@@ -41526,36 +38136,6 @@
               "humidity": [
                 0.3,
                 0.5650000000000001
-              ],
-              "offset": 0,
-              "temperature": [
-                -0.155,
-                0.2
-              ],
-              "weirdness": [
-                0.4,
-                0.93333334
-              ]
-            }
-          },
-          {
-            "biome": "terralith:sakura_grove",
-            "parameters": {
-              "continentalness": [
-                -0.2,
-                0.03
-              ],
-              "depth": [
-                -0.005,
-                0
-              ],
-              "erosion": [
-                -0.375,
-                0.4
-              ],
-              "humidity": [
-                0.5650000000000001,
-                1
               ],
               "offset": 0,
               "temperature": [
@@ -42075,66 +38655,6 @@
               "weirdness": [
                 0.4,
                 0.93333334
-              ]
-            }
-          },
-          {
-            "biome": "terralith:ice_marsh",
-            "parameters": {
-              "continentalness": [
-                -0.2,
-                0.03
-              ],
-              "depth": [
-                -0.005,
-                0
-              ],
-              "erosion": [
-                0.5650000000000001,
-                1
-              ],
-              "humidity": [
-                -1,
-                1
-              ],
-              "offset": 0,
-              "temperature": [
-                -1.0047858741932016,
-                -0.45
-              ],
-              "weirdness": [
-                0.4,
-                0.7666667
-              ]
-            }
-          },
-          {
-            "biome": "terralith:orchid_swamp",
-            "parameters": {
-              "continentalness": [
-                -0.2,
-                0.03
-              ],
-              "depth": [
-                -0.005,
-                0
-              ],
-              "erosion": [
-                0.5650000000000001,
-                1
-              ],
-              "humidity": [
-                -1,
-                -0.1
-              ],
-              "offset": 0,
-              "temperature": [
-                -0.45,
-                0.2
-              ],
-              "weirdness": [
-                0.4,
-                0.7666667
               ]
             }
           },
@@ -44269,36 +40789,6 @@
             }
           },
           {
-            "biome": "terralith:moonlight_grove",
-            "parameters": {
-              "continentalness": [
-                0.62,
-                1
-              ],
-              "depth": [
-                -0.005,
-                0
-              ],
-              "erosion": [
-                -0.375,
-                -0.2225
-              ],
-              "humidity": [
-                0.5650000000000001,
-                1
-              ],
-              "offset": 0,
-              "temperature": [
-                -0.45,
-                -0.155
-              ],
-              "weirdness": [
-                0.4,
-                1
-              ]
-            }
-          },
-          {
             "biome": "minecraft:old_growth_pine_taiga",
             "parameters": {
               "continentalness": [
@@ -44346,36 +40836,6 @@
               "humidity": [
                 0.3,
                 0.5650000000000001
-              ],
-              "offset": 0,
-              "temperature": [
-                -0.155,
-                0.2
-              ],
-              "weirdness": [
-                0.4,
-                1
-              ]
-            }
-          },
-          {
-            "biome": "terralith:sakura_grove",
-            "parameters": {
-              "continentalness": [
-                0.62,
-                1
-              ],
-              "depth": [
-                -0.005,
-                0
-              ],
-              "erosion": [
-                -0.375,
-                -0.2225
-              ],
-              "humidity": [
-                0.5650000000000001,
-                1
               ],
               "offset": 0,
               "temperature": [
@@ -44531,66 +40991,6 @@
               "temperature": [
                 0.2,
                 1
-              ],
-              "weirdness": [
-                0.56666666,
-                1
-              ]
-            }
-          },
-          {
-            "biome": "terralith:frozen_cliffs",
-            "parameters": {
-              "continentalness": [
-                -0.2,
-                -0.11
-              ],
-              "depth": [
-                -0.005,
-                0
-              ],
-              "erosion": [
-                -0.78,
-                -0.375
-              ],
-              "humidity": [
-                -1,
-                1
-              ],
-              "offset": 0,
-              "temperature": [
-                -1.0047858741932016,
-                -0.45
-              ],
-              "weirdness": [
-                0.56666666,
-                1
-              ]
-            }
-          },
-          {
-            "biome": "terralith:white_cliffs",
-            "parameters": {
-              "continentalness": [
-                -0.2,
-                -0.11
-              ],
-              "depth": [
-                -0.005,
-                0
-              ],
-              "erosion": [
-                -0.78,
-                -0.375
-              ],
-              "humidity": [
-                -1,
-                0.5650000000000001
-              ],
-              "offset": 0,
-              "temperature": [
-                -0.45,
-                -0.155
               ],
               "weirdness": [
                 0.56666666,
@@ -45456,36 +41856,6 @@
               "humidity": [
                 -1,
                 -0.585
-              ],
-              "offset": 0,
-              "temperature": [
-                -0.45,
-                -0.155
-              ],
-              "weirdness": [
-                0.56666666,
-                1
-              ]
-            }
-          },
-          {
-            "biome": "terralith:forested_highlands",
-            "parameters": {
-              "continentalness": [
-                0.03,
-                0.3
-              ],
-              "depth": [
-                -0.005,
-                0
-              ],
-              "erosion": [
-                -0.2225,
-                0.05
-              ],
-              "humidity": [
-                -0.585,
-                -0.35
               ],
               "offset": 0,
               "temperature": [
@@ -46429,36 +42799,6 @@
             }
           },
           {
-            "biome": "terralith:lavender_forest",
-            "parameters": {
-              "continentalness": [
-                -0.2,
-                -0.11
-              ],
-              "depth": [
-                -0.005,
-                0
-              ],
-              "erosion": [
-                0.5650000000000001,
-                1
-              ],
-              "humidity": [
-                0.5650000000000001,
-                1
-              ],
-              "offset": 0,
-              "temperature": [
-                -0.45,
-                -0.155
-              ],
-              "weirdness": [
-                0.7666667,
-                1
-              ]
-            }
-          },
-          {
             "biome": "minecraft:sunflower_plains",
             "parameters": {
               "continentalness": [
@@ -46566,36 +42906,6 @@
               "humidity": [
                 0.3,
                 0.5650000000000001
-              ],
-              "offset": 0,
-              "temperature": [
-                -0.155,
-                0.2
-              ],
-              "weirdness": [
-                0.7666667,
-                1
-              ]
-            }
-          },
-          {
-            "biome": "terralith:sakura_grove",
-            "parameters": {
-              "continentalness": [
-                -0.2,
-                -0.11
-              ],
-              "depth": [
-                -0.005,
-                0
-              ],
-              "erosion": [
-                0.5650000000000001,
-                1
-              ],
-              "humidity": [
-                0.5650000000000001,
-                1
               ],
               "offset": 0,
               "temperature": [
@@ -47509,36 +43819,6 @@
             }
           },
           {
-            "biome": "terralith:moonlight_grove",
-            "parameters": {
-              "continentalness": [
-                -0.11,
-                0.03
-              ],
-              "depth": [
-                -0.005,
-                0
-              ],
-              "erosion": [
-                -0.78,
-                -0.375
-              ],
-              "humidity": [
-                0.5650000000000001,
-                1
-              ],
-              "offset": 0,
-              "temperature": [
-                -0.45,
-                -0.155
-              ],
-              "weirdness": [
-                0.7666667,
-                1
-              ]
-            }
-          },
-          {
             "biome": "terralith:shrubland",
             "parameters": {
               "continentalness": [
@@ -47676,36 +43956,6 @@
               "humidity": [
                 0.3,
                 0.5650000000000001
-              ],
-              "offset": 0,
-              "temperature": [
-                -0.155,
-                0.2
-              ],
-              "weirdness": [
-                0.7666667,
-                1
-              ]
-            }
-          },
-          {
-            "biome": "terralith:sakura_grove",
-            "parameters": {
-              "continentalness": [
-                -0.11,
-                0.03
-              ],
-              "depth": [
-                -0.005,
-                0
-              ],
-              "erosion": [
-                -0.78,
-                0.4
-              ],
-              "humidity": [
-                0.5650000000000001,
-                1
               ],
               "offset": 0,
               "temperature": [
@@ -49819,36 +46069,6 @@
             }
           },
           {
-            "biome": "terralith:moonlight_grove",
-            "parameters": {
-              "continentalness": [
-                0.03,
-                0.62
-              ],
-              "depth": [
-                -0.005,
-                0
-              ],
-              "erosion": [
-                -0.78,
-                0.05
-              ],
-              "humidity": [
-                0.5650000000000001,
-                1
-              ],
-              "offset": 0,
-              "temperature": [
-                -0.45,
-                -0.155
-              ],
-              "weirdness": [
-                0.93333334,
-                1
-              ]
-            }
-          },
-          {
             "biome": "terralith:shrubland",
             "parameters": {
               "continentalness": [
@@ -49986,36 +46206,6 @@
               "humidity": [
                 0.3,
                 0.5650000000000001
-              ],
-              "offset": 0,
-              "temperature": [
-                -0.155,
-                0.2
-              ],
-              "weirdness": [
-                0.93333334,
-                1
-              ]
-            }
-          },
-          {
-            "biome": "terralith:sakura_grove",
-            "parameters": {
-              "continentalness": [
-                0.03,
-                0.62
-              ],
-              "depth": [
-                -0.005,
-                0
-              ],
-              "erosion": [
-                -0.78,
-                0.05
-              ],
-              "humidity": [
-                0.5650000000000001,
-                1
               ],
               "offset": 0,
               "temperature": [
@@ -50719,36 +46909,6 @@
             }
           },
           {
-            "biome": "terralith:forested_highlands",
-            "parameters": {
-              "continentalness": [
-                0.3,
-                0.62
-              ],
-              "depth": [
-                -0.005,
-                0
-              ],
-              "erosion": [
-                -0.2225,
-                0.05
-              ],
-              "humidity": [
-                -0.585,
-                -0.35
-              ],
-              "offset": 0,
-              "temperature": [
-                -0.45,
-                -0.155
-              ],
-              "weirdness": [
-                0.93333334,
-                1
-              ]
-            }
-          },
-          {
             "biome": "terralith:shield",
             "parameters": {
               "continentalness": [
@@ -51079,36 +47239,6 @@
             }
           },
           {
-            "biome": "terralith:moonlight_grove",
-            "parameters": {
-              "continentalness": [
-                0.62,
-                1
-              ],
-              "depth": [
-                -0.005,
-                0
-              ],
-              "erosion": [
-                -0.78,
-                -0.2225
-              ],
-              "humidity": [
-                0.5650000000000001,
-                1
-              ],
-              "offset": 0,
-              "temperature": [
-                -0.45,
-                -0.155
-              ],
-              "weirdness": [
-                0.93333334,
-                1
-              ]
-            }
-          },
-          {
             "biome": "minecraft:old_growth_pine_taiga",
             "parameters": {
               "continentalness": [
@@ -51169,36 +47299,6 @@
             }
           },
           {
-            "biome": "terralith:sakura_grove",
-            "parameters": {
-              "continentalness": [
-                0.62,
-                1
-              ],
-              "depth": [
-                -0.005,
-                0
-              ],
-              "erosion": [
-                -0.78,
-                -0.2225
-              ],
-              "humidity": [
-                0.5650000000000001,
-                1
-              ],
-              "offset": 0,
-              "temperature": [
-                -0.155,
-                0.2
-              ],
-              "weirdness": [
-                0.93333334,
-                1
-              ]
-            }
-          },
-          {
             "biome": "terralith:brushland",
             "parameters": {
               "continentalness": [
@@ -51224,36 +47324,6 @@
               ],
               "weirdness": [
                 0.93333334,
-                1
-              ]
-            }
-          },
-          {
-            "biome": "terralith:cave/deep_caves",
-            "parameters": {
-              "continentalness": [
-                -1.2,
-                1
-              ],
-              "depth": [
-                1,
-                1.2
-              ],
-              "erosion": [
-                -1,
-                1
-              ],
-              "humidity": [
-                -1,
-                1
-              ],
-              "offset": 0.1,
-              "temperature": [
-                -1.0047858741932016,
-                1
-              ],
-              "weirdness": [
-                -1,
                 1
               ]
             }
@@ -51349,36 +47419,6 @@
             }
           },
           {
-            "biome": "terralith:cave/underground_jungle",
-            "parameters": {
-              "continentalness": [
-                -1,
-                1
-              ],
-              "depth": [
-                0.225,
-                0.95
-              ],
-              "erosion": [
-                -1,
-                1
-              ],
-              "humidity": [
-                0.6,
-                1
-              ],
-              "offset": 0.035,
-              "temperature": [
-                0.3,
-                1
-              ],
-              "weirdness": [
-                -0.5,
-                1
-              ]
-            }
-          },
-          {
             "biome": "terralith:cave/thermal_caves",
             "parameters": {
               "continentalness": [
@@ -51435,36 +47475,6 @@
               "weirdness": [
                 -1,
                 0.2
-              ]
-            }
-          },
-          {
-            "biome": "terralith:cave/fungal_caves",
-            "parameters": {
-              "continentalness": [
-                0.15,
-                0.725
-              ],
-              "depth": [
-                0.225,
-                0.9
-              ],
-              "erosion": [
-                -0.6,
-                0.7
-              ],
-              "humidity": [
-                -1,
-                -0.7
-              ],
-              "offset": 0.065,
-              "temperature": [
-                -0.3,
-                1
-              ],
-              "weirdness": [
-                -1,
-                1
               ]
             }
           },
@@ -51589,36 +47599,6 @@
             }
           },
           {
-            "biome": "terralith:cave/frostfire_caves",
-            "parameters": {
-              "continentalness": [
-                -1,
-                1
-              ],
-              "depth": [
-                1.3,
-                2
-              ],
-              "erosion": [
-                0.275,
-                1
-              ],
-              "humidity": [
-                -1,
-                1
-              ],
-              "offset": 0.015,
-              "temperature": [
-                -1,
-                0
-              ],
-              "weirdness": [
-                -1,
-                1
-              ]
-            }
-          },
-          {
             "biome": "terralith:cave/mantle_caves",
             "parameters": {
               "continentalness": [
@@ -51653,52 +47633,52 @@
       "layout": [
         {
           "name": "limgrave",
-          "x": -1408,
-          "z": 3360,
-          "rx": 1575,
-          "rz": 1275
+          "x": -2112,
+          "z": 5040,
+          "rx": 2598,
+          "rz": 2103
         },
         {
           "name": "liurnia",
-          "x": -3632,
-          "z": -704,
-          "rx": 1425,
-          "rz": 1425
+          "x": -5440,
+          "z": -1056,
+          "rx": 2351,
+          "rz": 2351
         },
         {
           "name": "caelid",
-          "x": 3216,
-          "z": 2656,
-          "rx": 1425,
-          "rz": 1200
+          "x": 4832,
+          "z": 3984,
+          "rx": 2351,
+          "rz": 1980
         },
         {
           "name": "altus",
-          "x": 288,
-          "z": -3216,
-          "rx": 1425,
-          "rz": 1200
+          "x": 432,
+          "z": -4832,
+          "rx": 2351,
+          "rz": 1980
         },
         {
           "name": "gelmir",
-          "x": -3632,
-          "z": -4480,
-          "rx": 1170,
-          "rz": 1020
+          "x": -5440,
+          "z": -6720,
+          "rx": 1930,
+          "rz": 1683
         },
         {
           "name": "giants",
-          "x": 3920,
-          "z": -4896,
-          "rx": 1425,
-          "rz": 1230
+          "x": 5888,
+          "z": -7344,
+          "rx": 2351,
+          "rz": 2029
         },
         {
           "name": "haligtree",
           "x": 0,
-          "z": -6864,
-          "rx": 1020,
-          "rz": 870
+          "z": -10304,
+          "rx": 1683,
+          "rz": 1435
         }
       ],
       "tile": 65536.0

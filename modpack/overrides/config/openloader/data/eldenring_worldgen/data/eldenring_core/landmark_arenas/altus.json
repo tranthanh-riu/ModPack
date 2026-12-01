@@ -1,7 +1,7 @@
 {
   "boss": "eldenring_core:morgott",
-  "x": 288,
-  "z": -3050,
+  "x": 432,
+  "z": -4666,
   "floor": "minecraft:smooth_sandstone",
   "trim": "minecraft:gold_block",
   "landmark": "eldenring_core:landmark/leyndell_cathedral"

@@ -160,7 +160,7 @@ public final class LandmarkArenaManager {
         if (a.endPortal()) {
             buildEndPortal(level, cx, y + 1, cz + 8);
         }
-        GraceFastTravelManager.get(level).registerGrace(grace, "Đấu trường — " + a.boss().substring(a.boss().indexOf(':') + 1));
+        GraceFastTravelManager.get(level).registerGrace(grace, "grace.eldenring_core.arena." + a.boss().substring(a.boss().indexOf(':') + 1));
         EldenRingCore.LOGGER.info("Built landmark arena {} ({}) at {} {} {}", a.id(), a.boss(), cx, y, cz);
     }
 

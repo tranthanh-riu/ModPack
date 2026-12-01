@@ -92,7 +92,8 @@
       "biomesoplenty:trees_volcanic_plains",
       "biomesoplenty:mossy_black_sand_splatter",
       "biomesoplenty:patch_sprouts_10",
-      "biomesoplenty:patch_grass_12"
+      "biomesoplenty:patch_grass_12",
+      "eldenring_core:minor_erdtree_red"
     ],
     [
       "minecraft:freeze_top_layer"

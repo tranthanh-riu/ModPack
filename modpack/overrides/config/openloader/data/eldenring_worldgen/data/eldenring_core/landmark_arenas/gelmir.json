@@ -1,7 +1,7 @@
 {
-  "boss": "eldenring_core:rykard",
-  "x": -3632,
-  "z": -4368,
+  "boss": "cataclysm:ignis",
+  "x": -5440,
+  "z": -6608,
   "floor": "minecraft:magma_block",
   "trim": "minecraft:blackstone",
   "landmark": "eldenring_core:landmark/volcano_manor"

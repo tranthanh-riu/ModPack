@@ -1,6 +1,11 @@
 {
   "replace": true,
   "values": [
-    "#eldenring_core:region_surface/caelid"
+    "#eldenring_core:region_surface/caelid",
+    "terralith:ancient_sands",
+    "terralith:desert_canyon",
+    "terralith:desert_oasis",
+    "terralith:lush_desert",
+    "terralith:sandstone_valley"
   ]
 }

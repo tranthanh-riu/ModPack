@@ -1,7 +1,7 @@
 {
-  "boss": "eldenring_core:fire_giant",
-  "x": 3920,
-  "z": -4787,
+  "boss": "cataclysm:maledictus",
+  "x": 5888,
+  "z": -7235,
   "floor": "minecraft:packed_ice",
   "trim": "minecraft:blue_ice",
   "landmark": "eldenring_core:landmark/giants_forge"

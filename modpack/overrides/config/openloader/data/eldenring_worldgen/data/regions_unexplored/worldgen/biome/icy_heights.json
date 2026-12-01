@@ -99,7 +99,8 @@
       "regions_unexplored:rock_on_snow",
       "regions_unexplored:frozen_flowers",
       "regions_unexplored:snow_grass",
-      "eldenring_core:giants_ice_spike"
+      "eldenring_core:giants_ice_spike",
+      "eldenring_core:minor_erdtree"
     ],
     [
       "minecraft:freeze_top_layer"

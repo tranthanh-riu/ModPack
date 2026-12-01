@@ -1,6 +1,11 @@
 {
   "replace": true,
   "values": [
-    "#eldenring_core:region_surface/caelid"
+    "#eldenring_core:region_surface/caelid",
+    "minecraft:savanna",
+    "terralith:arid_highlands",
+    "terralith:hot_shrubland",
+    "terralith:savanna_badlands",
+    "terralith:savanna_slopes"
   ]
 }

@@ -141,6 +141,11 @@ public class LandmarkTilePiece extends StructurePiece {
         if (this.fillBelow) {
             fillFoundation(level, chunkBox, bx, bz, pos, state, palette, lowest, ground);
         }
+        LandmarkStructure.Index index = LandmarkStructure.index(this.landmark).orElse(null);
+        if (index != null) {
+            placeBossArena(level, chunkBox, index);
+            placeSpawners(level, chunkBox, index, random);
+        }
         // The few chests scripts/landmark_tiles.py kept get a loot table (Lootr then makes them per player).
         for (LandmarkStructure.Loot loot : LandmarkStructure.index(this.landmark).map(LandmarkStructure.Index::loot).orElse(java.util.List.of())) {
             p.set(this.origin.getX() + loot.x(), this.origin.getY() + loot.y(), this.origin.getZ() + loot.z());
@@ -188,6 +193,69 @@ public class LandmarkTilePiece extends StructurePiece {
                     break;
                 }
                 level.setBlock(p, fill, 2);
+            }
+        }
+    }
+
+    /** The side boss of the build: an arena controller in the floor of its roomiest hall (spawns on approach). */
+    private void placeBossArena(WorldGenLevel level, BoundingBox chunkBox, LandmarkStructure.Index index) {
+        if (index.bossSpot() == null || index.boss() == null) {
+            return;
+        }
+        int[] b = index.bossSpot();
+        BlockPos pos = new BlockPos(this.origin.getX() + b[0], this.origin.getY() + b[1] - 1, this.origin.getZ() + b[2]);
+        if (!chunkBox.isInside(pos)) {
+            return;
+        }
+        level.setBlock(pos, com.eldenringcore.registry.ModBlocks.BOSS_ARENA_CONTROLLER.get().defaultBlockState(), 2);
+        if (level.getBlockEntity(pos) instanceof com.eldenringcore.mechanic.BossArenaBlockEntity arena) {
+            arena.setBossId(index.boss());
+        }
+    }
+
+    private static final java.util.Set<String> NO_SPAWNER = java.util.Set.of(
+            "minecraft:creeper", "minecraft:enderman");   // they would blow up / dismantle the build
+
+    /**
+     * Guards in the roofed rooms: one persistent monster per spot, of the biome it stands in (weighted
+     * like natural spawning, mod additions included), placed once when the build generates.
+     */
+    private void placeSpawners(WorldGenLevel level, BoundingBox chunkBox, LandmarkStructure.Index index, RandomSource random) {
+        BlockPos.MutableBlockPos p = new BlockPos.MutableBlockPos();
+        for (int[] s : index.spawners()) {
+            p.set(this.origin.getX() + s[0], this.origin.getY() + s[1], this.origin.getZ() + s[2]);
+            if (!chunkBox.isInside(p)) {
+                continue;
+            }
+            java.util.List<net.minecraft.world.level.biome.MobSpawnSettings.SpawnerData> mobs = new java.util.ArrayList<>();
+            boolean end = level.getBiome(p).is(net.minecraft.tags.BiomeTags.IS_END);   // End Hub: endermen are the End's mob
+            for (var d : level.getBiome(p).value().getMobSettings()
+                    .getMobs(net.minecraft.world.entity.MobCategory.MONSTER).unwrap()) {
+                String id = String.valueOf(net.minecraftforge.registries.ForgeRegistries.ENTITY_TYPES.getKey(d.type));
+                if (!NO_SPAWNER.contains(id) || (end && id.equals("minecraft:enderman"))) {
+                    mobs.add(d);
+                }
+            }
+            if (mobs.isEmpty()) {
+                continue;
+            }
+            int total = mobs.stream().mapToInt(d -> d.getWeight().asInt()).sum();
+            int roll = random.nextInt(Math.max(1, total));
+            net.minecraft.world.entity.EntityType<?> type = mobs.get(0).type;
+            for (var d : mobs) {
+                roll -= d.getWeight().asInt();
+                if (roll < 0) {
+                    type = d.type;
+                    break;
+                }
+            }
+            // One guard per spot, placed once: clear them out and the build stays clear (natural spawning goes on as usual).
+            net.minecraft.world.entity.Entity e = type.create(level.getLevel());
+            if (e instanceof net.minecraft.world.entity.Mob mob) {
+                mob.moveTo(p.getX() + 0.5, p.getY(), p.getZ() + 0.5, random.nextFloat() * 360.0F, 0.0F);
+                mob.finalizeSpawn(level, level.getCurrentDifficultyAt(p), net.minecraft.world.entity.MobSpawnType.STRUCTURE, null, null);
+                mob.setPersistenceRequired();
+                level.addFreshEntityWithPassengers(mob);
             }
         }
     }

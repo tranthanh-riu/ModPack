@@ -1,6 +1,7 @@
 {
   "replace": true,
   "values": [
-    "#eldenring_core:region/altus"
+    "#eldenring_core:region/altus",
+    "minecraft:dripstone_caves"
   ]
 }

@@ -85,7 +85,10 @@
       "biomesoplenty:patch_dead_grass",
       "biomesoplenty:patch_desert_grass_extra",
       "biomesoplenty:wasteland_grass_2",
-      "biomesoplenty:patch_grass_6"
+      "biomesoplenty:patch_grass_6",
+      "eldenring_core:minor_erdtree",
+      "eldenring_core:ruins_caelid",
+      "eldenring_core:caelid_rot_mushroom"
     ],
     [
       "minecraft:freeze_top_layer"

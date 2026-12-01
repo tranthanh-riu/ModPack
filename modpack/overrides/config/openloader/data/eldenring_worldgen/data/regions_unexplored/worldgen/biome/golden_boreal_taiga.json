@@ -91,7 +91,9 @@
       "regions_unexplored:fallen_larch_tree",
       "regions_unexplored:azure_daisy",
       "regions_unexplored:grass",
-      "regions_unexplored:golden_larch_shrub_mix"
+      "regions_unexplored:golden_larch_shrub_mix",
+      "eldenring_core:minor_erdtree",
+      "eldenring_core:ruins_altus"
     ],
     [
       "minecraft:freeze_top_layer"

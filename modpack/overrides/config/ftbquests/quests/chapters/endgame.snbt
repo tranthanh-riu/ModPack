@@ -3,20 +3,20 @@
 	group: ""
 	order_index: 7
 	filename: "endgame"
-	title: "The Elden Throne"
+	title: "{\"translate\": \"eldenring_quests.chapter.endgame\"}"
 	icon: "eldenring_core:malikeths_black_blade"
 	default_quest_shape: ""
 	default_hide_dependency_lines: false
 	quests: [
 		{
 			id: "3097CC1B64D08405"
-			title: "Thu thập 12 Great Rune"
+			title: "{\"translate\": \"eldenring_quests.endgame.runes\"}"
 			x: 0.0d
 			y: 0.0d
 			description: [
-				"12 con mắt của End Remastered là Great Rune của Lands Between: mỗi boss chính một mắt,"
-				"thêm Ignis, The Harbinger, The Leviathan, Maledictus và Scylla."
-				"Đặt đủ 12 mắt vào khung cổng trong đấu trường Elden Throne (phía bắc Leyndell) để mở The End."
+				"{\"translate\": \"eldenring_quests.endgame.runes.d1\"}"
+				"{\"translate\": \"eldenring_quests.endgame.runes.d2\"}"
+				"{\"translate\": \"eldenring_quests.endgame.runes.d3\"}"
 			]
 			dependencies: [
 				"24C8BF8F96376DB6"
@@ -143,11 +143,11 @@
 		}
 		{
 			id: "62A152DECD2EA293"
-			title: "Hạ Radagon of the Golden Order"
+			title: "{\"translate\": \"eldenring_quests.endgame.boss\"}"
 			x: 2.5d
 			y: 0.0d
 			description: [
-				"Elden Throne, X 288, Z -3388 (phía bắc Leyndell, Altus)."
+				"{\"translate\": \"eldenring_quests.endgame.boss.d\"}"
 			]
 			dependencies: [
 				"3097CC1B64D08405"
@@ -181,11 +181,11 @@
 		}
 		{
 			id: "4A64B476E737F087"
-			title: "Bước qua cổng The End"
+			title: "{\"translate\": \"eldenring_quests.endgame.end\"}"
 			x: 5.0d
 			y: 0.0d
 			description: [
-				"Cổng mở khi cả 12 khung đều có mắt."
+				"{\"translate\": \"eldenring_quests.endgame.end.d\"}"
 			]
 			dependencies: [
 				"3097CC1B64D08405"
@@ -207,11 +207,11 @@
 		}
 		{
 			id: "3C98557A5EAFFA9C"
-			title: "Khám phá End Hub"
+			title: "{\"translate\": \"eldenring_quests.endgame.hub\"}"
 			x: 7.5d
 			y: 0.0d
 			description: [
-				"End Hub là đảo chính của The End: rồng xuất hiện và đậu trên cổng ra ở giữa thành phố."
+				"{\"translate\": \"eldenring_quests.endgame.hub.d\"}"
 			]
 			dependencies: [
 				"4A64B476E737F087"
@@ -242,11 +242,11 @@
 		}
 		{
 			id: "54E89F5129A52559"
-			title: "Hạ Ender Dragon"
+			title: "{\"translate\": \"eldenring_quests.endgame.dragon\"}"
 			x: 10.0d
 			y: 0.0d
 			description: [
-				"Kết thúc hành trình."
+				"{\"translate\": \"eldenring_quests.endgame.dragon.d\"}"
 			]
 			dependencies: [
 				"4A64B476E737F087"

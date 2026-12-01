@@ -1,6 +1,12 @@
 {
   "replace": true,
   "values": [
-    "#eldenring_core:region_surface/caelid"
+    "#eldenring_core:region_surface/caelid",
+    "minecraft:badlands",
+    "minecraft:eroded_badlands",
+    "minecraft:wooded_badlands",
+    "terralith:bryce_canyon",
+    "terralith:painted_mountains",
+    "terralith:savanna_badlands"
   ]
 }

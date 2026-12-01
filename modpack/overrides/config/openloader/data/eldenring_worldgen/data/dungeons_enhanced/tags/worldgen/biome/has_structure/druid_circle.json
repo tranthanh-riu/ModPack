@@ -2,6 +2,10 @@
   "replace": true,
   "values": [
     "#eldenring_core:region_surface/limgrave",
-    "#eldenring_core:region_surface/haligtree"
+    "#eldenring_core:region_surface/haligtree",
+    "minecraft:cherry_grove",
+    "minecraft:meadow",
+    "terralith:alpine_highlands",
+    "terralith:rocky_shrubland"
   ]
 }

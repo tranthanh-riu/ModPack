@@ -3,20 +3,20 @@
 	group: ""
 	order_index: 6
 	filename: "haligtree"
-	title: "Miquella's Haligtree"
+	title: "{\"translate\": \"eldenring_quests.chapter.haligtree\"}"
 	icon: "eldenring_core:hand_of_malenia"
 	default_quest_shape: ""
 	default_hide_dependency_lines: false
 	quests: [
 		{
 			id: "5E57316FDC0B4C8D"
-			title: "Đặt chân tới Miquella's Haligtree"
+			title: "{\"translate\": \"eldenring_quests.haligtree.arrive\"}"
 			x: 0.0d
 			y: 0.0d
 			description: [
-				"Cây thánh hồng giữa trời, vùng khó nhất. Malenia, Blade of Miquella."
+				"{\"translate\": \"eldenring_quests.haligtree.blurb\"}"
 				""
-				"Mục tiêu: đi tới vùng này."
+				"{\"translate\": \"eldenring_quests.goal.arrive\"}"
 			]
 			dependencies: [
 				"4B447DEB1C860B3D"
@@ -40,12 +40,12 @@
 		}
 		{
 			id: "6CF3D4BF31782C86"
-			title: "Khám phá Cây thánh Haligtree"
+			title: "{\"translate\": \"eldenring_quests.haligtree.landmark\"}"
 			x: 2.5d
 			y: 0.0d
 			description: [
-				"Công trình chính của vùng, tọa độ khoảng X 0, Z -6864."
-				"Bên trong có nhiều rương loot."
+				"{\"translate\": \"eldenring_quests.haligtree.landmark.d1\"}"
+				"{\"translate\": \"eldenring_quests.landmark.loot\"}"
 			]
 			dependencies: [
 				"5E57316FDC0B4C8D"
@@ -76,12 +76,12 @@
 		}
 		{
 			id: "24C8BF8F96376DB6"
-			title: "Hạ Malenia, Blade of Miquella"
+			title: "{\"translate\": \"eldenring_quests.haligtree.boss\"}"
 			x: 5.0d
 			y: 0.0d
 			description: [
-				"Boss chính của Miquella's Haligtree. Đấu trường ở X 0, Z -6740."
-				"Phần thưởng có 1 Great Rune (mắt End). Hạ boss này để mở vùng tiếp theo."
+				"{\"translate\": \"eldenring_quests.haligtree.boss.d1\"}"
+				"{\"translate\": \"eldenring_quests.boss.unlock\"}"
 			]
 			dependencies: [
 				"6CF3D4BF31782C86"
@@ -133,11 +133,11 @@
 		}
 		{
 			id: "6BDE7C176F30AC8A"
-			title: "Hạ Void Blossom"
+			title: "{\"translate\": \"eldenring_quests.haligtree.side.bosses_of_mass_destruction.void_blossom\"}"
 			x: -1.0d
 			y: 2.5d
 			description: [
-				"Boss phụ (không bắt buộc), dưới lòng đất, khoảng X -612, Z -7014."
+				"{\"translate\": \"eldenring_quests.haligtree.side.bosses_of_mass_destruction.void_blossom.d\"}"
 			]
 			dependencies: [
 				"5E57316FDC0B4C8D"
@@ -171,11 +171,11 @@
 		}
 		{
 			id: "7C64FD87EA29DE5E"
-			title: "Hạ Corrupted Champion"
+			title: "{\"translate\": \"eldenring_quests.haligtree.side.graveyard.lich_prison\"}"
 			x: 0.5d
 			y: 2.5d
 			description: [
-				"Boss phụ (không bắt buộc), trên mặt đất, khoảng X -12, Z -7494."
+				"{\"translate\": \"eldenring_quests.haligtree.side.graveyard.lich_prison.d\"}"
 			]
 			dependencies: [
 				"5E57316FDC0B4C8D"
@@ -209,11 +209,11 @@
 		}
 		{
 			id: "6E7827B7F55568E9"
-			title: "Hạ Amethyst Crab"
+			title: "{\"translate\": \"eldenring_quests.haligtree.side.cataclysm.amethyst_nest\"}"
 			x: 2.0d
 			y: 2.5d
 			description: [
-				"Boss phụ (không bắt buộc), dưới lòng đất, khoảng X 612, Z -7014."
+				"{\"translate\": \"eldenring_quests.haligtree.side.cataclysm.amethyst_nest.d\"}"
 			]
 			dependencies: [
 				"5E57316FDC0B4C8D"
@@ -247,11 +247,11 @@
 		}
 		{
 			id: "398DBF1F420C8AAF"
-			title: "Hạ Kenji the Blade Master"
+			title: "{\"translate\": \"eldenring_quests.haligtree.side.bosses_of_miracle.dojo_ronin_kenji\"}"
 			x: 3.5d
 			y: 2.5d
 			description: [
-				"Boss phụ (không bắt buộc), trên mặt đất, khoảng X -36, Z -6462."
+				"{\"translate\": \"eldenring_quests.haligtree.side.bosses_of_miracle.dojo_ronin_kenji.d\"}"
 			]
 			dependencies: [
 				"5E57316FDC0B4C8D"

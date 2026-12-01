@@ -1,6 +1,15 @@
 {
   "replace": true,
   "values": [
-    "#eldenring_core:region_surface/liurnia"
+    "#eldenring_core:region_surface/liurnia",
+    "minecraft:old_growth_pine_taiga",
+    "minecraft:old_growth_spruce_taiga",
+    "minecraft:snowy_taiga",
+    "minecraft:taiga",
+    "terralith:birch_taiga",
+    "terralith:lush_valley",
+    "terralith:shield",
+    "terralith:wintry_forest",
+    "terralith:yosemite_lowlands"
   ]
 }

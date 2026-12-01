@@ -1,6 +1,7 @@
 {
   "replace": true,
   "values": [
-    "#eldenring_core:region/giants"
+    "#eldenring_core:region/giants",
+    "minecraft:warm_ocean"
   ]
 }

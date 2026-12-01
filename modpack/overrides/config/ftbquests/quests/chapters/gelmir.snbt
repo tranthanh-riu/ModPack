@@ -3,20 +3,20 @@
 	group: ""
 	order_index: 4
 	filename: "gelmir"
-	title: "Mt. Gelmir"
+	title: "{\"translate\": \"eldenring_quests.chapter.gelmir\"}"
 	icon: "eldenring_core:blasphemous_blade"
 	default_quest_shape: ""
 	default_hide_dependency_lines: false
 	quests: [
 		{
 			id: "3127A1E4B0D70F31"
-			title: "Đặt chân tới Mt. Gelmir"
+			title: "{\"translate\": \"eldenring_quests.gelmir.arrive\"}"
 			x: 0.0d
 			y: 0.0d
 			description: [
-				"Núi lửa, biển dung nham và lòng đất như địa ngục. Volcano Manor của Rykard."
+				"{\"translate\": \"eldenring_quests.gelmir.blurb\"}"
 				""
-				"Mục tiêu: đi tới vùng này."
+				"{\"translate\": \"eldenring_quests.goal.arrive\"}"
 			]
 			dependencies: [
 				"5D8E34D50A534AA8"
@@ -40,12 +40,12 @@
 		}
 		{
 			id: "5DCDC5DF5CE8685A"
-			title: "Khám phá Volcano Manor"
+			title: "{\"translate\": \"eldenring_quests.gelmir.landmark\"}"
 			x: 2.5d
 			y: 0.0d
 			description: [
-				"Công trình chính của vùng, tọa độ khoảng X -3632, Z -4480."
-				"Bên trong có nhiều rương loot."
+				"{\"translate\": \"eldenring_quests.gelmir.landmark.d1\"}"
+				"{\"translate\": \"eldenring_quests.landmark.loot\"}"
 			]
 			dependencies: [
 				"3127A1E4B0D70F31"
@@ -76,12 +76,12 @@
 		}
 		{
 			id: "175E831D04661438"
-			title: "Hạ Rykard, Lord of Blasphemy"
+			title: "{\"translate\": \"eldenring_quests.gelmir.boss\"}"
 			x: 5.0d
 			y: 0.0d
 			description: [
-				"Boss chính của Mt. Gelmir. Đấu trường ở X -3632, Z -4368."
-				"Phần thưởng có 1 Great Rune (mắt End). Hạ boss này để mở vùng tiếp theo."
+				"{\"translate\": \"eldenring_quests.gelmir.boss.d1\"}"
+				"{\"translate\": \"eldenring_quests.boss.unlock\"}"
 			]
 			dependencies: [
 				"5DCDC5DF5CE8685A"
@@ -90,7 +90,7 @@
 				{
 					id: "4315C8BA83E73A83"
 					type: "kill"
-					entity: "eldenring_core:rykard"
+					entity: "cataclysm:ignis"
 					value: 1
 				}
 			]
@@ -133,11 +133,11 @@
 		}
 		{
 			id: "04A98C2C88B29E59"
-			title: "Hạ Ignis"
+			title: "{\"translate\": \"eldenring_quests.gelmir.side.cataclysm.burning_arena\"}"
 			x: -1.0d
 			y: 2.5d
 			description: [
-				"Boss phụ (không bắt buộc), dưới lòng đất, khoảng X -3482, Z -3868. Phần thưởng có 1 Great Rune (mắt End)."
+				"{\"translate\": \"eldenring_quests.gelmir.side.cataclysm.burning_arena.d\"}"
 			]
 			dependencies: [
 				"3127A1E4B0D70F31"
@@ -180,11 +180,11 @@
 		}
 		{
 			id: "47C8E0C17500C79A"
-			title: "Hạ Netherite Monstrosity"
+			title: "{\"translate\": \"eldenring_quests.gelmir.side.cataclysm.soul_black_smith\"}"
 			x: 0.5d
 			y: 2.5d
 			description: [
-				"Boss phụ (không bắt buộc), trên mặt đất, khoảng X -3002, Z -4492."
+				"{\"translate\": \"eldenring_quests.gelmir.side.cataclysm.soul_black_smith.d\"}"
 			]
 			dependencies: [
 				"3127A1E4B0D70F31"
@@ -218,11 +218,11 @@
 		}
 		{
 			id: "6876024EFCC2B1EF"
-			title: "Hạ Nether Gauntlet"
+			title: "{\"translate\": \"eldenring_quests.gelmir.side.bosses_of_mass_destruction.gauntlet_arena\"}"
 			x: 2.0d
 			y: 2.5d
 			description: [
-				"Boss phụ (không bắt buộc), dưới lòng đất, khoảng X -3914, Z -5044."
+				"{\"translate\": \"eldenring_quests.gelmir.side.bosses_of_mass_destruction.gauntlet_arena.d\"}"
 			]
 			dependencies: [
 				"3127A1E4B0D70F31"
@@ -256,11 +256,11 @@
 		}
 		{
 			id: "5A10129026F4DFCD"
-			title: "Hạ Obsidilith"
+			title: "{\"translate\": \"eldenring_quests.gelmir.side.bosses_of_mass_destruction.obsidilith_arena\"}"
 			x: 3.5d
 			y: 2.5d
 			description: [
-				"Boss phụ (không bắt buộc), trên mặt đất, khoảng X -4250, Z -4348."
+				"{\"translate\": \"eldenring_quests.gelmir.side.bosses_of_mass_destruction.obsidilith_arena.d\"}"
 			]
 			dependencies: [
 				"3127A1E4B0D70F31"
@@ -294,11 +294,11 @@
 		}
 		{
 			id: "016E910D95759AA0"
-			title: "Hạ The Divine Chariot Azazel"
+			title: "{\"translate\": \"eldenring_quests.gelmir.side.netherman.mansion_nether\"}"
 			x: 5.0d
 			y: 2.5d
 			description: [
-				"Boss phụ (không bắt buộc), dưới lòng đất, khoảng X -3386, Z -4900."
+				"{\"translate\": \"eldenring_quests.gelmir.side.netherman.mansion_nether.d\"}"
 			]
 			dependencies: [
 				"3127A1E4B0D70F31"
@@ -332,11 +332,11 @@
 		}
 		{
 			id: "2C312E713883271D"
-			title: "Hạ The True Azazel"
+			title: "{\"translate\": \"eldenring_quests.gelmir.side.netherman.maze\"}"
 			x: 6.5d
 			y: 2.5d
 			description: [
-				"Boss phụ (không bắt buộc), dưới lòng đất, khoảng X -4754, Z -4468."
+				"{\"translate\": \"eldenring_quests.gelmir.side.netherman.maze.d\"}"
 			]
 			dependencies: [
 				"3127A1E4B0D70F31"
@@ -370,11 +370,11 @@
 		}
 		{
 			id: "6AFBD72A9AB2A393"
-			title: "Hạ Helvar, the Underworld Knight"
+			title: "{\"translate\": \"eldenring_quests.gelmir.side.block_factorys_bosses.underworld_arena\"}"
 			x: -1.0d
 			y: 4.0d
 			description: [
-				"Boss phụ (không bắt buộc), dưới lòng đất, khoảng X -3266, Z -3460."
+				"{\"translate\": \"eldenring_quests.gelmir.side.block_factorys_bosses.underworld_arena.d\"}"
 			]
 			dependencies: [
 				"3127A1E4B0D70F31"
@@ -408,11 +408,11 @@
 		}
 		{
 			id: "617277324BE22A88"
-			title: "Hạ Fire Gargoyle"
+			title: "{\"translate\": \"eldenring_quests.gelmir.side.ember_and_icicle.emberbound_cathedral\"}"
 			x: 0.5d
 			y: 4.0d
 			description: [
-				"Boss phụ (không bắt buộc), trên mặt đất, khoảng X -3314, Z -4228."
+				"{\"translate\": \"eldenring_quests.gelmir.side.ember_and_icicle.emberbound_cathedral.d\"}"
 			]
 			dependencies: [
 				"3127A1E4B0D70F31"

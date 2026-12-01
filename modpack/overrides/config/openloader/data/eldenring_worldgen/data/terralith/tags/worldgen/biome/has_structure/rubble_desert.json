@@ -1,6 +1,10 @@
 {
   "replace": true,
   "values": [
-    "#eldenring_core:region_surface/caelid"
+    "#eldenring_core:region_surface/caelid",
+    "minecraft:desert",
+    "terralith:ancient_sands",
+    "terralith:desert_oasis",
+    "terralith:red_oasis"
   ]
 }

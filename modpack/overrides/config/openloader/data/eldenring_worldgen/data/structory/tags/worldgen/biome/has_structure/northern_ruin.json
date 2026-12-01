@@ -1,6 +1,9 @@
 {
   "replace": true,
   "values": [
-    "#eldenring_core:region_surface/giants"
+    "#eldenring_core:region_surface/giants",
+    "terralith:alpine_highlands",
+    "terralith:cold_shrubland",
+    "terralith:shrubland"
   ]
 }

@@ -1,6 +1,33 @@
 {
   "replace": true,
   "values": [
-    "#eldenring_core:region/caelid"
+    "#eldenring_core:region/caelid",
+    "minecraft:cherry_grove",
+    "minecraft:frozen_peaks",
+    "minecraft:jagged_peaks",
+    "minecraft:meadow",
+    "minecraft:old_growth_pine_taiga",
+    "minecraft:old_growth_spruce_taiga",
+    "minecraft:snowy_slopes",
+    "minecraft:snowy_taiga",
+    "minecraft:stony_peaks",
+    "minecraft:taiga",
+    "minecraft:windswept_forest",
+    "minecraft:windswept_gravelly_hills",
+    "minecraft:windswept_hills",
+    "terralith:birch_taiga",
+    "terralith:caldera",
+    "terralith:cloud_forest",
+    "terralith:emerald_peaks",
+    "terralith:fractured_savanna",
+    "terralith:jungle_mountains",
+    "terralith:lush_valley",
+    "terralith:rocky_mountains",
+    "terralith:scarlet_mountains",
+    "terralith:shield",
+    "terralith:snowy_cherry_grove",
+    "terralith:volcanic_peaks",
+    "terralith:wintry_forest",
+    "terralith:yosemite_lowlands"
   ]
 }

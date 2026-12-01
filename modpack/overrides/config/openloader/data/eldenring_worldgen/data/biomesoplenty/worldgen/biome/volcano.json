@@ -95,7 +95,8 @@
       "eldenring_core:gelmir_lava_fall"
     ],
     [
-      "minecraft:glow_lichen"
+      "minecraft:glow_lichen",
+      "eldenring_core:minor_erdtree_red"
     ],
     [
       "minecraft:freeze_top_layer"
