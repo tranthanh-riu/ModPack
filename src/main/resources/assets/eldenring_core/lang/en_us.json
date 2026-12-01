@@ -167,5 +167,19 @@
   "story.eldenring_core.objective.6": "The Erdtree burns! At Crumbling Farum Azula defeat the Beast Clergyman / Maliketh (secret path: challenge Malenia in the Haligtree).",
   "story.eldenring_core.objective.7": "Return to the Ashen Capital, defeat Godfrey / Hoarah Loux, then enter the Erdtree's heart to face Radagon & the Elden Beast!",
   "story.eldenring_core.objective.8": "Every main story demigod has fallen. You are the Elden Lord of the Lands Between!",
-  "story.eldenring_core.great_rune": "[Elden Ring] Great Rune of %s claimed! (Great Runes: %s)"
+  "story.eldenring_core.great_rune": "[Elden Ring] Great Rune of %s claimed! (Great Runes: %s)",
+  "tooltip.eldenring_core.remembrance": "Can be crafted into:",
+  "tooltip.eldenring_core.remembrance.hint": "Combine at a crafting table. Used up when crafted.",
+  "item.eldenring_core.remembrance_of_the_fell_omen": "Remembrance of the Fell Omen",
+  "item.eldenring_core.remembrance_of_the_full_moon_queen": "Remembrance of the Full Moon Queen",
+  "item.eldenring_core.remembrance_of_the_starscourge": "Remembrance of the Starscourge",
+  "item.eldenring_core.remembrance_of_the_omen_king": "Remembrance of the Omen King",
+  "item.eldenring_core.remembrance_of_hoarah_loux": "Remembrance of Hoarah Loux",
+  "item.eldenring_core.remembrance_of_the_blood_lord": "Remembrance of the Blood Lord",
+  "item.eldenring_core.remembrance_of_the_blasphemous": "Remembrance of the Blasphemous",
+  "item.eldenring_core.remembrance_of_the_flame_of_ruin": "Remembrance of the Flame of Ruin",
+  "item.eldenring_core.remembrance_of_the_accursed": "Remembrance of the Accursed",
+  "item.eldenring_core.remembrance_of_the_rot_goddess": "Remembrance of the Rot Goddess",
+  "item.eldenring_core.remembrance_of_the_black_blade": "Remembrance of the Black Blade",
+  "item.eldenring_core.elden_remembrance": "Elden Remembrance"
 }

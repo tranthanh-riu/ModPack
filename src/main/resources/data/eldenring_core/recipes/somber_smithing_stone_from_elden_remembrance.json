@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "eldenring_core:elden_remembrance"
+    }
+  ],
+  "result": {
+    "item": "eldenring_core:somber_smithing_stone",
+    "count": 6
+  }
+}

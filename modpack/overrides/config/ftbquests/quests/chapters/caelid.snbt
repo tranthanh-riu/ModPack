@@ -81,6 +81,7 @@
 			y: 0.0d
 			description: [
 				"{\"translate\": \"eldenring_quests.caelid.boss.d1\"}"
+				"{\"translate\": \"eldenring_quests.caelid.boss.rem\"}"
 				"{\"translate\": \"eldenring_quests.boss.unlock\"}"
 			]
 			dependencies: [
@@ -95,15 +96,6 @@
 				}
 			]
 			rewards: [
-				{
-					id: "7AE6E98F8799FBB6"
-					type: "item"
-					item: {
-						id: "eldenring_core:starscourge_greatsword"
-						Count: 1
-					}
-					count: 1
-				}
 				{
 					id: "71BB00C3000F5C59"
 					type: "item"

@@ -119,6 +119,26 @@ public class ModItems {
     public static final RegistryObject<Item> SOMBER_SMITHING_STONE = ITEMS.register("somber_smithing_stone",
             () -> new Item(new Item.Properties().rarity(Rarity.RARE)));
 
+    // Remembrances: dropped by the bosses, crafted into their weapons (recipes in data/eldenring_core/recipes)
+    public static final RegistryObject<Item> REMEMBRANCE_OF_THE_FELL_OMEN = remembrance("remembrance_of_the_fell_omen", BLOODHOUNDS_FANG);
+    public static final RegistryObject<Item> REMEMBRANCE_OF_THE_FULL_MOON_QUEEN = remembrance("remembrance_of_the_full_moon_queen", MOONVEIL);
+    public static final RegistryObject<Item> REMEMBRANCE_OF_THE_STARSCOURGE = remembrance("remembrance_of_the_starscourge", STARSCOURGE_GREATSWORD);
+    public static final RegistryObject<Item> REMEMBRANCE_OF_THE_OMEN_KING = remembrance("remembrance_of_the_omen_king", BOLT_OF_GRANSAX);
+    public static final RegistryObject<Item> REMEMBRANCE_OF_HOARAH_LOUX = remembrance("remembrance_of_hoarah_loux", GOLDEN_HALBERD);
+    public static final RegistryObject<Item> REMEMBRANCE_OF_THE_BLOOD_LORD = remembrance("remembrance_of_the_blood_lord", RIVERS_OF_BLOOD);
+    public static final RegistryObject<Item> REMEMBRANCE_OF_THE_BLASPHEMOUS = remembrance("remembrance_of_the_blasphemous", BLASPHEMOUS_BLADE);
+    public static final RegistryObject<Item> REMEMBRANCE_OF_THE_FLAME_OF_RUIN = remembrance("remembrance_of_the_flame_of_ruin", BLASPHEMOUS_BLADE);
+    public static final RegistryObject<Item> REMEMBRANCE_OF_THE_ACCURSED = remembrance("remembrance_of_the_accursed", DARK_MOON_GREATSWORD);
+    public static final RegistryObject<Item> REMEMBRANCE_OF_THE_ROT_GODDESS = remembrance("remembrance_of_the_rot_goddess", HAND_OF_MALENIA);
+    public static final RegistryObject<Item> REMEMBRANCE_OF_THE_BLACK_BLADE = remembrance("remembrance_of_the_black_blade", MALIKETHS_BLACK_BLADE);
+    public static final RegistryObject<Item> ELDEN_REMEMBRANCE = remembrance("elden_remembrance", DARK_MOON_GREATSWORD, SOMBER_SMITHING_STONE);
+
+    @SafeVarargs
+    private static RegistryObject<Item> remembrance(String name, RegistryObject<? extends Item>... results) {
+        return ITEMS.register(name, () -> new com.eldenringcore.mechanic.RemembranceItem(
+                new Item.Properties().stacksTo(1).rarity(Rarity.EPIC).fireResistant(), java.util.List.of(results)));
+    }
+
     // Block Items
     public static final RegistryObject<Item> SITE_OF_GRACE_ITEM = ITEMS.register("site_of_grace",
             () -> new BlockItem(ModBlocks.SITE_OF_GRACE.get(), new Item.Properties().rarity(Rarity.EPIC)));

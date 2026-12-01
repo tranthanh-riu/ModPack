@@ -81,6 +81,7 @@
 			y: 0.0d
 			description: [
 				"{\"translate\": \"eldenring_quests.gelmir.boss.d1\"}"
+				"{\"translate\": \"eldenring_quests.gelmir.boss.rem\"}"
 				"{\"translate\": \"eldenring_quests.boss.unlock\"}"
 			]
 			dependencies: [
@@ -95,15 +96,6 @@
 				}
 			]
 			rewards: [
-				{
-					id: "144A1179FC941234"
-					type: "item"
-					item: {
-						id: "eldenring_core:blasphemous_blade"
-						Count: 1
-					}
-					count: 1
-				}
 				{
 					id: "16FD438D320BE4F1"
 					type: "item"

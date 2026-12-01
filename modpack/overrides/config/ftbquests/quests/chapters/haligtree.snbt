@@ -81,6 +81,7 @@
 			y: 0.0d
 			description: [
 				"{\"translate\": \"eldenring_quests.haligtree.boss.d1\"}"
+				"{\"translate\": \"eldenring_quests.haligtree.boss.rem\"}"
 				"{\"translate\": \"eldenring_quests.boss.unlock\"}"
 			]
 			dependencies: [
@@ -95,15 +96,6 @@
 				}
 			]
 			rewards: [
-				{
-					id: "03AF895E4A0907C3"
-					type: "item"
-					item: {
-						id: "eldenring_core:hand_of_malenia"
-						Count: 1
-					}
-					count: 1
-				}
 				{
 					id: "6E08ABB5716B94C6"
 					type: "item"

@@ -148,6 +148,7 @@
 			y: 0.0d
 			description: [
 				"{\"translate\": \"eldenring_quests.endgame.boss.d\"}"
+				"{\"translate\": \"eldenring_quests.endgame.boss.rem\"}"
 			]
 			dependencies: [
 				"3097CC1B64D08405"
@@ -161,15 +162,6 @@
 				}
 			]
 			rewards: [
-				{
-					id: "44CECBA9CC1E1243"
-					type: "item"
-					item: {
-						id: "eldenring_core:malikeths_black_blade"
-						Count: 1
-					}
-					count: 1
-				}
 				{
 					id: "345E07E9048F11B0"
 					type: "xp_levels"

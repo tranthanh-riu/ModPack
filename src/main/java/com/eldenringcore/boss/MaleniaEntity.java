@@ -379,7 +379,6 @@ public class MaleniaEntity extends EldenBossEntity {
     @Override
     protected void dropCustomDeathLoot(DamageSource source, int looting, boolean recentlyHit) {
         super.dropCustomDeathLoot(source, looting, recentlyHit);
-        this.spawnAtLocation(ModItems.HAND_OF_MALENIA.get());
         for (int i = 0; i < 3; i++) this.spawnAtLocation(ModItems.SOMBER_SMITHING_STONE.get());
     }
 }

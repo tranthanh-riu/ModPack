@@ -81,6 +81,7 @@
 			y: 0.0d
 			description: [
 				"{\"translate\": \"eldenring_quests.liurnia.boss.d1\"}"
+				"{\"translate\": \"eldenring_quests.liurnia.boss.rem\"}"
 				"{\"translate\": \"eldenring_quests.boss.unlock\"}"
 			]
 			dependencies: [
@@ -95,15 +96,6 @@
 				}
 			]
 			rewards: [
-				{
-					id: "77988F43ED7EF952"
-					type: "item"
-					item: {
-						id: "eldenring_core:dark_moon_greatsword"
-						Count: 1
-					}
-					count: 1
-				}
 				{
 					id: "1696D7602FF02263"
 					type: "item"

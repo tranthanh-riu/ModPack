@@ -79,6 +79,7 @@
 			y: 0.0d
 			description: [
 				"{\"translate\": \"eldenring_quests.limgrave.boss.d1\"}"
+				"{\"translate\": \"eldenring_quests.limgrave.boss.rem\"}"
 				"{\"translate\": \"eldenring_quests.boss.unlock\"}"
 			]
 			dependencies: [
@@ -93,15 +94,6 @@
 				}
 			]
 			rewards: [
-				{
-					id: "001077ACD3784427"
-					type: "item"
-					item: {
-						id: "eldenring_core:golden_halberd"
-						Count: 1
-					}
-					count: 1
-				}
 				{
 					id: "3581AD258548BD7A"
 					type: "item"

@@ -67,6 +67,24 @@ LANDMARK_NAME = {  # (English, Vietnamese)
     "thornborn_towers": ("Raya Lucaria Academy (Thornborn Towers)", "Học viện Raya Lucaria (Thornborn Towers)"),
     "leyndell_cathedral": ("Leyndell, Royal Capital", "Kinh đô Leyndell"),
 }
+REMEMBRANCE = {  # boss -> (English, Vietnamese) name of the remembrance it drops (see scripts/gen_remembrances.py)
+    "eldenring_core:margit": ("Remembrance of the Fell Omen", "Ký ức của Fell Omen"),
+    "eldenring_core:rennala": ("Remembrance of the Full Moon Queen", "Ký ức của Nữ hoàng Trăng tròn"),
+    "eldenring_core:radahn": ("Remembrance of the Starscourge", "Ký ức của Starscourge"),
+    "eldenring_core:morgott": ("Remembrance of the Omen King", "Ký ức của Vua Omen"),
+    "cataclysm:ignis": ("Remembrance of the Flame of Ruin", "Ký ức của Ngọn lửa Hủy diệt"),
+    "cataclysm:maledictus": ("Remembrance of the Accursed", "Ký ức của Kẻ bị Nguyền"),
+    "eldenring_core:malenia": ("Remembrance of the Rot Goddess", "Ký ức của Nữ thần Thối rữa"),
+    "eldenring_core:radagon": ("Elden Remembrance", "Elden Remembrance"),
+}
+
+
+def remembrance_line(key, boss):
+    en, vi = REMEMBRANCE[boss]
+    return tr(key, f"Drops the {en}: combine it at a crafting table to forge its weapon.",
+              f"Rơi ra {vi}: ghép ở bàn chế tạo để rèn vũ khí của boss.")
+
+
 # End Remastered eyes = the Great Runes: one per main boss + five of the hardest side bosses.
 # The 12 eyes open the End portal in the Elden Throne arena (LandmarkArenaManager, end_portal).
 MAIN_EYE = {"limgrave": "endrem:rogue_eye", "liurnia": "endrem:magical_eye", "caelid": "endrem:old_eye",
@@ -185,9 +203,10 @@ def endgame_quests(lm, boss_name, weapon, prev_boss):
                   deps=[prev_boss], shape="hexagon", size=1.5)
     boss = quest("endgame/boss", tr("endgame.boss", f"Defeat {boss_name}", f"Hạ {boss_name}"), 2.5, 0,
                  [{"id": qid("endgame", "boss", "t"), "type": "kill", "entity": lm["boss"], "value": 1}],
-                 [item("endgame/boss", weapon), xp("endgame/boss", 30)],
+                 [xp("endgame/boss", 30)],
                  [tr("endgame.boss.d", f"Elden Throne, X {ax}, Z {az} (north of Leyndell, Altus).",
-                     f"Elden Throne, X {ax}, Z {az} (phía bắc Leyndell, Altus).")],
+                     f"Elden Throne, X {ax}, Z {az} (phía bắc Leyndell, Altus)."),
+                  remembrance_line("endgame.boss.rem", lm["boss"])],
                  deps=[runes["id"]], shape="gear", size=2.0)
     enter = quest("endgame/end", tr("endgame.end", "Step through to The End", "Bước qua cổng The End"), 5, 0,
                   [{"id": qid("endgame", "end", "t"), "type": "dimension", "dimension": "minecraft:the_end"}],
@@ -226,11 +245,12 @@ def region_quests(region, order, lm, lm_id, lm_pos, boss_name, title, blurb, wea
                  deps=[arrive["id"]])
     boss = quest(f"{region}/boss", tr(f"{region}.boss", f"Defeat {boss_name}", f"Hạ {boss_name}"), 5, 0,
                  [{"id": qid(region, "boss", "t"), "type": "kill", "entity": lm["boss"], "value": 1}],
-                 [item(f"{region}/boss", weapon), item(f"{region}/boss", MAIN_EYE[region]),
+                 [item(f"{region}/boss", MAIN_EYE[region]),
                   item(f"{region}/boss", "eldenring_core:somber_smithing_stone", 2 + order // 2),
                   xp(f"{region}/boss", 8 + 2 * order)],
                  [tr(f"{region}.boss.d1", f"Main boss of {title}. Arena at X {ax}, Z {az}.",
                      f"Boss chính của {title}. Đấu trường ở X {ax}, Z {az}."),
+                  remembrance_line(f"{region}.boss.rem", lm["boss"]),
                   tr("boss.unlock", GREAT_RUNE[0] + " Defeat it to open the next land.",
                      GREAT_RUNE[1] + " Hạ boss này để mở vùng tiếp theo.")],
                  deps=[find["id"]], shape="gear", size=2.0)

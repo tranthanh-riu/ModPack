@@ -38,6 +38,14 @@ public class ModCreativeTabs {
                         output.accept(ModItems.FLASK_OF_CERULEAN_TEARS.get());
                         output.accept(ModItems.SMITHING_STONE.get());
                         output.accept(ModItems.SOMBER_SMITHING_STONE.get());
+                        for (var r : java.util.List.of(ModItems.REMEMBRANCE_OF_THE_FELL_OMEN, ModItems.REMEMBRANCE_OF_THE_FULL_MOON_QUEEN,
+                                ModItems.REMEMBRANCE_OF_THE_STARSCOURGE, ModItems.REMEMBRANCE_OF_THE_OMEN_KING,
+                                ModItems.REMEMBRANCE_OF_HOARAH_LOUX, ModItems.REMEMBRANCE_OF_THE_BLOOD_LORD,
+                                ModItems.REMEMBRANCE_OF_THE_BLASPHEMOUS, ModItems.REMEMBRANCE_OF_THE_FLAME_OF_RUIN,
+                                ModItems.REMEMBRANCE_OF_THE_ACCURSED, ModItems.REMEMBRANCE_OF_THE_ROT_GODDESS,
+                                ModItems.REMEMBRANCE_OF_THE_BLACK_BLADE, ModItems.ELDEN_REMEMBRANCE)) {
+                            output.accept(r.get());
+                        }
                         output.accept(ModItems.SITE_OF_GRACE_ITEM.get());
                         output.accept(ModItems.FOG_GATE_ITEM.get());
                         output.accept(ModItems.BOSS_ARENA_CONTROLLER_ITEM.get());

@@ -167,5 +167,19 @@
   "story.eldenring_core.objective.6": "Erdtree bốc cháy! Tại Crumbling Farum Azula, hạ Beast Clergyman / Maliketh (nhánh bí mật: thách đấu Malenia tại Haligtree).",
   "story.eldenring_core.objective.7": "Trở về Thủ đô Tro tàn, hạ Godfrey / Hoarah Loux rồi bước vào lõi Erdtree đánh Radagon & Elden Beast!",
   "story.eldenring_core.objective.8": "Tất cả Đại Boss cốt truyện chính đã bị khuất phục. Bạn là Elden Lord của The Lands Between!",
-  "story.eldenring_core.great_rune": "[Elden Ring] Đã đoạt Great Rune của %s! (Tổng Great Runes: %s)"
+  "story.eldenring_core.great_rune": "[Elden Ring] Đã đoạt Great Rune của %s! (Tổng Great Runes: %s)",
+  "tooltip.eldenring_core.remembrance": "Có thể chế tạo thành:",
+  "tooltip.eldenring_core.remembrance.hint": "Ghép ở bàn chế tạo. Mất đi sau khi chế tạo.",
+  "item.eldenring_core.remembrance_of_the_fell_omen": "Ký ức của Fell Omen",
+  "item.eldenring_core.remembrance_of_the_full_moon_queen": "Ký ức của Nữ hoàng Trăng tròn",
+  "item.eldenring_core.remembrance_of_the_starscourge": "Ký ức của Starscourge",
+  "item.eldenring_core.remembrance_of_the_omen_king": "Ký ức của Vua Omen",
+  "item.eldenring_core.remembrance_of_hoarah_loux": "Ký ức của Hoarah Loux",
+  "item.eldenring_core.remembrance_of_the_blood_lord": "Ký ức của Chúa tể Máu",
+  "item.eldenring_core.remembrance_of_the_blasphemous": "Ký ức của Kẻ Báng bổ",
+  "item.eldenring_core.remembrance_of_the_flame_of_ruin": "Ký ức của Ngọn lửa Hủy diệt",
+  "item.eldenring_core.remembrance_of_the_accursed": "Ký ức của Kẻ bị Nguyền",
+  "item.eldenring_core.remembrance_of_the_rot_goddess": "Ký ức của Nữ thần Thối rữa",
+  "item.eldenring_core.remembrance_of_the_black_blade": "Ký ức của Lưỡi kiếm Đen",
+  "item.eldenring_core.elden_remembrance": "Elden Remembrance"
 }

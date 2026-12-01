@@ -81,6 +81,7 @@
 			y: 0.0d
 			description: [
 				"{\"translate\": \"eldenring_quests.altus.boss.d1\"}"
+				"{\"translate\": \"eldenring_quests.altus.boss.rem\"}"
 				"{\"translate\": \"eldenring_quests.boss.unlock\"}"
 			]
 			dependencies: [
@@ -95,15 +96,6 @@
 				}
 			]
 			rewards: [
-				{
-					id: "775F2D47852FEAE4"
-					type: "item"
-					item: {
-						id: "eldenring_core:sword_of_night_and_flame"
-						Count: 1
-					}
-					count: 1
-				}
 				{
 					id: "63C163C4C58968E9"
 					type: "item"

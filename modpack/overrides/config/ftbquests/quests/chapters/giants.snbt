@@ -81,6 +81,7 @@
 			y: 0.0d
 			description: [
 				"{\"translate\": \"eldenring_quests.giants.boss.d1\"}"
+				"{\"translate\": \"eldenring_quests.giants.boss.rem\"}"
 				"{\"translate\": \"eldenring_quests.boss.unlock\"}"
 			]
 			dependencies: [
@@ -95,15 +96,6 @@
 				}
 			]
 			rewards: [
-				{
-					id: "31F36DA2848D3422"
-					type: "item"
-					item: {
-						id: "eldenring_core:bolt_of_gransax"
-						Count: 1
-					}
-					count: 1
-				}
 				{
 					id: "39A5E7B03543E95D"
 					type: "item"
