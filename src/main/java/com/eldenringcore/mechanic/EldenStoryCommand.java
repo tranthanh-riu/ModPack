@@ -44,17 +44,28 @@ public class EldenStoryCommand {
                         }
                         String dim = ModWorldgen.LANDS_BETWEEN_LEVEL.location().toString();
                         GraceFastTravelManager graces = GraceFastTravelManager.get(landsBetween);
-                        graces.registerGrace(new BlockPos(-500, 90, 1200),   "Vùng 1 — Limgrave (Chương 1-2)", dim, true);
-                        graces.registerGrace(new BlockPos(-1300, 90, -250),  "Vùng 2 — Liurnia of the Lakes (Chương 3)", dim, true);
-                        graces.registerGrace(new BlockPos(1150, 90, 950),    "Vùng 3 — Caelid - Vùng Đất Đỏ (Chương 3)", dim, true);
-                        graces.registerGrace(new BlockPos(100, 90, -1150),   "Vùng 4 — Altus Plateau / Leyndell (Chương 4)", dim, true);
-                        graces.registerGrace(new BlockPos(-1300, 90, -1600), "Vùng 5 — Mt. Gelmir / Volcano Manor (Chương 4)", dim, true);
-                        graces.registerGrace(new BlockPos(1400, 90, -1750),  "Vùng 6 — Mountaintops of the Giants (Chương 5)", dim, true);
-                        graces.registerGrace(new BlockPos(0, 90, -2450),     "Vùng 7 — Haligtree / Far North (Chương 6-7)", dim, true);
-
-                        landsBetween.getChunk(new BlockPos(-500, 80, 1200));
-                        int y = Math.max(landsBetween.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, -500, 1200) + 2, 75);
-                        player.teleportTo(landsBetween, -500.5, y, 1200.5, 180.0f, 0.0f);
+                        // Region centres come from the dimension's layout (scripts/structure_plan.json).
+                        String[][] regions = {
+                                {"limgrave", "Vùng 1 — Limgrave (Chương 1-2)"},
+                                {"liurnia", "Vùng 2 — Liurnia of the Lakes (Chương 3)"},
+                                {"caelid", "Vùng 3 — Caelid - Vùng Đất Đỏ (Chương 3)"},
+                                {"altus", "Vùng 4 — Altus Plateau / Leyndell (Chương 4)"},
+                                {"gelmir", "Vùng 5 — Mt. Gelmir / Volcano Manor (Chương 4)"},
+                                {"giants", "Vùng 6 — Mountaintops of the Giants (Chương 5)"},
+                                {"haligtree", "Vùng 7 — Haligtree / Far North (Chương 6-7)"}};
+                        for (String[] r : regions) {
+                            int[] c = com.eldenringcore.worldgen.LandsBetweenBiomeSource.regionCenter(r[0]);
+                            if (c != null) {
+                                graces.registerGrace(new BlockPos(c[0], 90, c[1]), r[1], dim, true);
+                            }
+                        }
+                        int[] start = com.eldenringcore.worldgen.LandsBetweenBiomeSource.regionCenter("limgrave");
+                        if (start == null) {
+                            start = new int[]{-500, 1200};
+                        }
+                        landsBetween.getChunk(new BlockPos(start[0], 80, start[1]));
+                        int y = Math.max(landsBetween.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, start[0], start[1]) + 2, 75);
+                        player.teleportTo(landsBetween, start[0] + 0.5, y, start[1] + 0.5, 180.0f, 0.0f);
                         player.sendSystemMessage(Component.literal("Chào mừng tới THE LANDS BETWEEN (7 Vùng Đất Elden Ring + Hang Động + Hầm Ngục)!").withStyle(ChatFormatting.GOLD, ChatFormatting.BOLD));
                         graces.sendFastTravelMenu(player);
                     }

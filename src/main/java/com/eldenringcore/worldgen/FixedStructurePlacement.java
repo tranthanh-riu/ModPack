@@ -31,7 +31,8 @@ public class FixedStructurePlacement extends RandomSpreadStructurePlacement {
     public static final Codec<FixedStructurePlacement> CODEC = RecordCodecBuilder.create(instance -> instance.group(
             Codec.INT.listOf().listOf().fieldOf("positions").forGetter(p -> p.positions),
             Codec.INT.optionalFieldOf("salt", 0).forGetter(FixedStructurePlacement::salt),
-            Codec.INT.optionalFieldOf("exclusion_chunks", 7).forGetter(p -> p.exclusionChunks)
+            Codec.INT.optionalFieldOf("exclusion_chunks", 7).forGetter(p -> p.exclusionChunks),
+            Codec.BOOL.optionalFieldOf("any_dimension", false).forGetter(p -> p.anyDimension)
     ).apply(instance, FixedStructurePlacement::new));
 
     /** Ordinary structures may not start within this many chunks of a unique structure. */
@@ -44,16 +45,19 @@ public class FixedStructurePlacement extends RandomSpreadStructurePlacement {
     private final List<List<Integer>> positions;
     private final List<ChunkPos> chunks;
     private final int exclusionChunks;
+    /** Also place outside the Lands Between (e.g. the End Hub in the End); the biome check still applies. */
+    private final boolean anyDimension;
 
-    public FixedStructurePlacement(List<List<Integer>> positions, int salt, int exclusionChunks) {
+    public FixedStructurePlacement(List<List<Integer>> positions, int salt, int exclusionChunks, boolean anyDimension) {
         super(1, 0, RandomSpreadType.LINEAR, salt);
         this.positions = List.copyOf(positions);
         this.exclusionChunks = exclusionChunks;
+        this.anyDimension = anyDimension;
         this.chunks = this.positions.stream()
                 .filter(p -> p.size() >= 2)
                 .map(p -> new ChunkPos(SectionPos.blockToSectionCoord(p.get(0)), SectionPos.blockToSectionCoord(p.get(1))))
                 .toList();
-        if (!this.chunks.isEmpty()) {
+        if (!this.chunks.isEmpty() && !anyDimension) {   // exclusion zones are a Lands Between thing
             this.chunks.forEach(c -> UNIQUE_CHUNKS.merge(c.toLong(), exclusionChunks, Math::max));
             rebuildExclusion();
         }
@@ -101,7 +105,8 @@ public class FixedStructurePlacement extends RandomSpreadStructurePlacement {
 
     @Override
     protected boolean isPlacementChunk(ChunkGeneratorStructureState state, int chunkX, int chunkZ) {
-        if (!(((ChunkGeneratorStructureStateAccessor) (Object) state).eldenring$getBiomeSource() instanceof LandsBetweenBiomeSource)) {
+        if (!this.anyDimension
+                && !(((ChunkGeneratorStructureStateAccessor) (Object) state).eldenring$getBiomeSource() instanceof LandsBetweenBiomeSource)) {
             return false;
         }
         for (ChunkPos chunk : this.chunks) {

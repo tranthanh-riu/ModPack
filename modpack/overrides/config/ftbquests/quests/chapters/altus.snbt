@@ -44,7 +44,7 @@
 			x: 2.5d
 			y: 0.0d
 			description: [
-				"Công trình chính của vùng, tọa độ khoảng X 100, Z -1150."
+				"Công trình chính của vùng, tọa độ khoảng X 288, Z -3216."
 				"Bên trong có nhiều rương loot."
 			]
 			dependencies: [
@@ -54,7 +54,7 @@
 				{
 					id: "007B0B02AEE1C10C"
 					type: "structure"
-					structure: "eldenring_core:landmark/prismatic_city"
+					structure: "eldenring_core:landmark/leyndell_cathedral"
 				}
 			]
 			rewards: [
@@ -80,8 +80,8 @@
 			x: 5.0d
 			y: 0.0d
 			description: [
-				"Boss chính của Altus Plateau. Đấu trường ở X 100, Z -898."
-				"Hạ boss này để mở vùng tiếp theo."
+				"Boss chính của Altus Plateau. Đấu trường ở X 288, Z -3050."
+				"Phần thưởng có 1 Great Rune (mắt End). Hạ boss này để mở vùng tiếp theo."
 			]
 			dependencies: [
 				"2FCA6AD0600EE61B"
@@ -100,6 +100,15 @@
 					type: "item"
 					item: {
 						id: "eldenring_core:sword_of_night_and_flame"
+						Count: 1
+					}
+					count: 1
+				}
+				{
+					id: "63C163C4C58968E9"
+					type: "item"
+					item: {
+						id: "endrem:corrupted_eye"
 						Count: 1
 					}
 					count: 1
@@ -128,7 +137,7 @@
 			x: -1.0d
 			y: 2.5d
 			description: [
-				"Boss phụ (không bắt buộc), dưới lòng đất, khoảng X 158, Z -1566."
+				"Boss phụ (không bắt buộc), dưới lòng đất, khoảng X 375, Z -3840. Phần thưởng có 1 Great Rune (mắt End)."
 			]
 			dependencies: [
 				"0F1C73C625DBBBC3"
@@ -142,6 +151,15 @@
 				}
 			]
 			rewards: [
+				{
+					id: "47BD5DDE4FC0BE4F"
+					type: "item"
+					item: {
+						id: "endrem:lost_eye"
+						Count: 1
+					}
+					count: 1
+				}
 				{
 					id: "23C141481233AC54"
 					type: "item"

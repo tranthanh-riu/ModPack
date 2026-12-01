@@ -58,6 +58,13 @@ public class LandsBetweenBiomeSource extends BiomeSource {
         ).apply(inst, BiomePatch::new));
     }
 
+    /** The original compact map (used when the dimension JSON has no "layout"). */
+    private static final List<Region> DEFAULT_LAYOUT = List.of(
+            new Region("limgrave", -500, 1200, 1050, 850), new Region("caelid", 1150, 950, 950, 800),
+            new Region("liurnia", -1300, -250, 950, 950), new Region("altus", 100, -1150, 950, 800),
+            new Region("gelmir", -1300, -1600, 780, 680), new Region("giants", 1400, -1750, 950, 820),
+            new Region("haligtree", 0, -2450, 680, 580));
+
     public static final Codec<LandsBetweenBiomeSource> CODEC = RecordCodecBuilder.create(instance -> instance.group(
             RegionBiomes.CODEC.fieldOf("limgrave").forGetter(s -> s.limgrave),
             RegionBiomes.CODEC.fieldOf("liurnia").forGetter(s -> s.liurnia),
@@ -68,8 +75,26 @@ public class LandsBetweenBiomeSource extends BiomeSource {
             RegionBiomes.CODEC.fieldOf("haligtree").forGetter(s -> s.haligtree),
             Biome.CODEC.fieldOf("coast").forGetter(s -> s.coast),
             Biome.CODEC.fieldOf("ocean").forGetter(s -> s.ocean),
-            BiomePatch.CODEC.listOf().optionalFieldOf("patches", List.of()).forGetter(s -> s.patches)
+            BiomePatch.CODEC.listOf().optionalFieldOf("patches", List.of()).forGetter(s -> s.patches),
+            BiomeSource.CODEC.optionalFieldOf("wild").forGetter(s -> s.wild),
+            Region.CODEC.listOf().optionalFieldOf("layout", DEFAULT_LAYOUT).forGetter(s -> s.layout),
+            Codec.DOUBLE.optionalFieldOf("tile", 8192.0).forGetter(s -> s.tile)
     ).apply(instance, LandsBetweenBiomeSource::new));
+
+    /** One region ellipse of the map (scripts/structure_plan.json "regions": center + radius). */
+    public record Region(String name, int x, int z, int rx, int rz) {
+        public static final Codec<Region> CODEC = RecordCodecBuilder.create(i -> i.group(
+                Codec.STRING.fieldOf("name").forGetter(Region::name),
+                Codec.INT.fieldOf("x").forGetter(Region::x),
+                Codec.INT.fieldOf("z").forGetter(Region::z),
+                Codec.INT.fieldOf("rx").forGetter(Region::rx),
+                Codec.INT.fieldOf("rz").forGetter(Region::rz)
+        ).apply(i, Region::new));
+    }
+
+    /** Layout of the last loaded Lands Between, for level-less lookups (fluid picker, palettes, graces). */
+    private static volatile List<Region> activeLayout = DEFAULT_LAYOUT;
+    private static volatile double activeTile = 8192.0;
 
     private final RegionBiomes limgrave;
     private final RegionBiomes liurnia;
@@ -81,11 +106,21 @@ public class LandsBetweenBiomeSource extends BiomeSource {
     private final Holder<Biome> coast;
     private final Holder<Biome> ocean;
     private final List<BiomePatch> patches;
+    /**
+     * Biomes for the land outside the seven regions (e.g. minecraft:multi_noise with the overworld
+     * preset): it follows the same climate/terrain noise, so the wilds get forests, plains, mountains
+     * and real oceans instead of the "ocean" biome painted over dry land. Empty = always "ocean".
+     */
+    private final java.util.Optional<BiomeSource> wild;
+    private final List<Region> layout;
+    private final double tile;
+    private final RegionBiomes[] layoutBiomes;
 
     public LandsBetweenBiomeSource(RegionBiomes limgrave, RegionBiomes liurnia, RegionBiomes caelid,
                                    RegionBiomes altusPlateau, RegionBiomes mtGelmir, RegionBiomes mountaintops,
                                    RegionBiomes haligtree, Holder<Biome> coast, Holder<Biome> ocean,
-                                   List<BiomePatch> patches) {
+                                   List<BiomePatch> patches, java.util.Optional<BiomeSource> wild,
+                                   List<Region> layout, double tile) {
         this.limgrave = limgrave;
         this.liurnia = liurnia;
         this.caelid = caelid;
@@ -96,6 +131,31 @@ public class LandsBetweenBiomeSource extends BiomeSource {
         this.coast = coast;
         this.ocean = ocean;
         this.patches = List.copyOf(patches);
+        this.wild = wild;
+        this.layout = List.copyOf(layout);
+        this.tile = tile;
+        this.layoutBiomes = this.layout.stream().map(r -> switch (r.name()) {
+            case "limgrave" -> limgrave;
+            case "liurnia" -> liurnia;
+            case "caelid" -> caelid;
+            case "altus" -> altusPlateau;
+            case "gelmir" -> mtGelmir;
+            case "giants" -> mountaintops;
+            case "haligtree" -> haligtree;
+            default -> throw new IllegalArgumentException("Unknown Lands Between region " + r.name());
+        }).toArray(RegionBiomes[]::new);
+        activeLayout = this.layout;
+        activeTile = tile;
+    }
+
+    /** Centre of a region ("limgrave" ...) in the current layout, or null. */
+    public static int[] regionCenter(String name) {
+        for (Region r : activeLayout) {
+            if (r.name().equals(name)) {
+                return new int[]{r.x(), r.z()};
+            }
+        }
+        return null;
     }
 
     @Override
@@ -114,7 +174,8 @@ public class LandsBetweenBiomeSource extends BiomeSource {
                 mountaintops.stream(),
                 haligtree.stream(),
                 Stream.of(coast, ocean),
-                patches.stream().map(BiomePatch::biome)
+                patches.stream().map(BiomePatch::biome),
+                wild.map(w -> w.possibleBiomes().stream()).orElseGet(Stream::empty)
         ).flatMap(s -> s);
     }
 
@@ -123,8 +184,8 @@ public class LandsBetweenBiomeSource extends BiomeSource {
         // Wrap coordinates across an 8192x8192 ocean-bordered archipelago tile:
         // - Inside [-4096, +4096]: full ~4800x5600 Lands Between continent + wide ocean border.
         // - Beyond +-4096: invisible ocean-seam repeat so /locate & Cataclysm Eyes never hang in infinite ocean.
-        double bx = wrapTile(quartX * 4.0, 8192.0);
-        double bz = wrapTile(quartZ * 4.0, 8192.0);
+        double bx = wrapTile(quartX * 4.0, this.tile);
+        double bz = wrapTile(quartZ * 4.0, this.tile);
         int blockY = quartY * 4;
 
         if (blockY >= 32 && !this.patches.isEmpty()) {
@@ -147,18 +208,17 @@ public class LandsBetweenBiomeSource extends BiomeSource {
 
         double bestScore = 0.0;
         RegionBiomes chosen = null;
-
-        double s;
-        if ((s = ellipseScore(x, z, -500,  1200, 1050, 850)) > bestScore) { bestScore = s; chosen = this.limgrave; }
-        if ((s = ellipseScore(x, z, 1150,   950,  950, 800)) > bestScore) { bestScore = s; chosen = this.caelid; }
-        if ((s = ellipseScore(x, z,-1300,  -250,  950, 950)) > bestScore) { bestScore = s; chosen = this.liurnia; }
-        if ((s = ellipseScore(x, z,  100, -1150,  950, 800)) > bestScore) { bestScore = s; chosen = this.altusPlateau; }
-        if ((s = ellipseScore(x, z,-1300, -1600,  780, 680)) > bestScore) { bestScore = s; chosen = this.mtGelmir; }
-        if ((s = ellipseScore(x, z, 1400, -1750,  950, 820)) > bestScore) { bestScore = s; chosen = this.mountaintops; }
-        if ((s = ellipseScore(x, z,    0, -2450,  680, 580)) > bestScore) { bestScore = s; chosen = this.haligtree; }
+        for (int i = 0; i < this.layout.size(); i++) {
+            Region r = this.layout.get(i);
+            double s = ellipseScore(x, z, r.x(), r.z(), r.rx(), r.rz());
+            if (s > bestScore) {
+                bestScore = s;
+                chosen = this.layoutBiomes[i];
+            }
+        }
 
         if (chosen == null) {
-            return this.ocean;
+            return this.wild.isPresent() ? this.wild.get().getNoiseBiome(quartX, quartY, quartZ, sampler) : this.ocean;
         }
 
         // Authentic 3D Underground Realms (Siofra River, Lake of Rot, Deeproot Depths, Volcano Depths, Giants' Catacombs)
@@ -167,7 +227,7 @@ public class LandsBetweenBiomeSource extends BiomeSource {
         }
 
         // Scenic coastal cliff rim along the ocean edge of Limgrave / Caelid / Liurnia
-        if (bestScore < 0.065 && (chosen == this.limgrave || chosen == this.liurnia)) {
+        if (this.wild.isEmpty() && bestScore < 0.065 && (chosen == this.limgrave || chosen == this.liurnia)) {
             return this.coast;
         }
 
@@ -187,28 +247,23 @@ public class LandsBetweenBiomeSource extends BiomeSource {
         return chosen.main();
     }
 
-    private static final String[] REGION_NAMES = {"limgrave", "caelid", "liurnia", "altus", "gelmir", "giants", "haligtree"};
-    private static final double[][] REGION_ELLIPSES = {
-            {-500, 1200, 1050, 850}, {1150, 950, 950, 800}, {-1300, -250, 950, 950}, {100, -1150, 950, 800},
-            {-1300, -1600, 780, 680}, {1400, -1750, 950, 820}, {0, -2450, 680, 580}};
-
     /**
-     * Region name at a block position ("limgrave" ... "haligtree"), or null over the ocean. Same layout
-     * as {@link #getNoiseBiome}, usable without a level (fluid picker, structure palettes).
+     * Region name at a block position ("limgrave" ... "haligtree"), or null outside the seven regions.
+     * Same layout as {@link #getNoiseBiome}, usable without a level (fluid picker, structure palettes).
      */
     public static String regionAt(double blockX, double blockZ) {
-        double bx = wrapTile(blockX, 8192.0);
-        double bz = wrapTile(blockZ, 8192.0);
+        double tile = activeTile;
+        double bx = wrapTile(blockX, tile);
+        double bz = wrapTile(blockZ, tile);
         double x = bx + Math.sin(bz * 0.0028) * 140.0 + Math.cos(bz * 0.0072) * 55.0;
         double z = bz + Math.cos(bx * 0.0028) * 140.0 + Math.sin(bx * 0.0072) * 55.0;
         double best = 0.0;
         String name = null;
-        for (int i = 0; i < REGION_ELLIPSES.length; i++) {
-            double[] e = REGION_ELLIPSES[i];
-            double s = ellipseScore(x, z, e[0], e[1], e[2], e[3]);
+        for (Region r : activeLayout) {
+            double s = ellipseScore(x, z, r.x(), r.z(), r.rx(), r.rz());
             if (s > best) {
                 best = s;
-                name = REGION_NAMES[i];
+                name = r.name();
             }
         }
         return name;

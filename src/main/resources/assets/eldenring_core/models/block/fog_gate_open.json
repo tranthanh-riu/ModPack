@@ -1,5 +1,5 @@
 {
   "parent": "minecraft:block/block",
-  "textures": { "particle": "minecraft:block/yellow_stained_glass" },
+  "textures": { "particle": "eldenring_core:block/fog_gate" },
   "elements": []
 }

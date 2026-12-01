@@ -1,8 +1,0 @@
-{
-  "type": "eldenring_core:landmark",
-  "landmark": "deepslate_cathedral",
-  "biomes": "#eldenring_core:region/liurnia",
-  "step": "surface_structures",
-  "spawn_overrides": {},
-  "terrain_adaptation": "none"
-}

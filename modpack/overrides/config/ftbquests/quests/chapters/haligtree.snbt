@@ -44,7 +44,7 @@
 			x: 2.5d
 			y: 0.0d
 			description: [
-				"Công trình chính của vùng, tọa độ khoảng X 0, Z -2450."
+				"Công trình chính của vùng, tọa độ khoảng X 0, Z -6864."
 				"Bên trong có nhiều rương loot."
 			]
 			dependencies: [
@@ -80,8 +80,8 @@
 			x: 5.0d
 			y: 0.0d
 			description: [
-				"Boss chính của Miquella's Haligtree. Đấu trường ở X 0, Z -2326."
-				"Hạ boss này để mở vùng tiếp theo."
+				"Boss chính của Miquella's Haligtree. Đấu trường ở X 0, Z -6740."
+				"Phần thưởng có 1 Great Rune (mắt End). Hạ boss này để mở vùng tiếp theo."
 			]
 			dependencies: [
 				"6CF3D4BF31782C86"
@@ -100,6 +100,15 @@
 					type: "item"
 					item: {
 						id: "eldenring_core:hand_of_malenia"
+						Count: 1
+					}
+					count: 1
+				}
+				{
+					id: "6E08ABB5716B94C6"
+					type: "item"
+					item: {
+						id: "endrem:evil_eye"
 						Count: 1
 					}
 					count: 1
@@ -128,7 +137,7 @@
 			x: -1.0d
 			y: 2.5d
 			description: [
-				"Boss phụ (không bắt buộc), dưới lòng đất, khoảng X -408, Z -2550."
+				"Boss phụ (không bắt buộc), dưới lòng đất, khoảng X -612, Z -7014."
 			]
 			dependencies: [
 				"5E57316FDC0B4C8D"
@@ -166,7 +175,7 @@
 			x: 0.5d
 			y: 2.5d
 			description: [
-				"Boss phụ (không bắt buộc), trên mặt đất, khoảng X -8, Z -2870."
+				"Boss phụ (không bắt buộc), trên mặt đất, khoảng X -12, Z -7494."
 			]
 			dependencies: [
 				"5E57316FDC0B4C8D"
@@ -204,7 +213,7 @@
 			x: 2.0d
 			y: 2.5d
 			description: [
-				"Boss phụ (không bắt buộc), dưới lòng đất, khoảng X 408, Z -2550."
+				"Boss phụ (không bắt buộc), dưới lòng đất, khoảng X 612, Z -7014."
 			]
 			dependencies: [
 				"5E57316FDC0B4C8D"
@@ -242,7 +251,7 @@
 			x: 3.5d
 			y: 2.5d
 			description: [
-				"Boss phụ (không bắt buộc), trên mặt đất, khoảng X -24, Z -2182."
+				"Boss phụ (không bắt buộc), trên mặt đất, khoảng X -36, Z -6462."
 			]
 			dependencies: [
 				"5E57316FDC0B4C8D"

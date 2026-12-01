@@ -1,7 +1,7 @@
 {
   "boss": "eldenring_core:rykard",
-  "x": -1300,
-  "z": -1488,
+  "x": -3632,
+  "z": -4368,
   "floor": "minecraft:magma_block",
   "trim": "minecraft:blackstone",
   "landmark": "eldenring_core:landmark/volcano_manor"

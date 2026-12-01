@@ -1,8 +1,9 @@
 {
   "boss": "eldenring_core:radagon",
-  "x": 0,
-  "z": -3210,
+  "x": 288,
+  "z": -3388,
   "floor": "minecraft:end_stone_bricks",
   "trim": "minecraft:obsidian",
-  "landmark": "eldenring_core:landmark/end_hub"
+  "landmark": "eldenring_core:landmark/leyndell_cathedral",
+  "end_portal": true
 }

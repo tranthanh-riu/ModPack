@@ -44,7 +44,7 @@
 			x: 2.5d
 			y: 0.0d
 			description: [
-				"Công trình chính của vùng, tọa độ khoảng X -1300, Z -1600."
+				"Công trình chính của vùng, tọa độ khoảng X -3632, Z -4480."
 				"Bên trong có nhiều rương loot."
 			]
 			dependencies: [
@@ -80,8 +80,8 @@
 			x: 5.0d
 			y: 0.0d
 			description: [
-				"Boss chính của Mt. Gelmir. Đấu trường ở X -1300, Z -1488."
-				"Hạ boss này để mở vùng tiếp theo."
+				"Boss chính của Mt. Gelmir. Đấu trường ở X -3632, Z -4368."
+				"Phần thưởng có 1 Great Rune (mắt End). Hạ boss này để mở vùng tiếp theo."
 			]
 			dependencies: [
 				"5DCDC5DF5CE8685A"
@@ -100,6 +100,15 @@
 					type: "item"
 					item: {
 						id: "eldenring_core:blasphemous_blade"
+						Count: 1
+					}
+					count: 1
+				}
+				{
+					id: "16FD438D320BE4F1"
+					type: "item"
+					item: {
+						id: "endrem:nether_eye"
 						Count: 1
 					}
 					count: 1
@@ -128,7 +137,7 @@
 			x: -1.0d
 			y: 2.5d
 			description: [
-				"Boss phụ (không bắt buộc), dưới lòng đất, khoảng X -1200, Z -1192."
+				"Boss phụ (không bắt buộc), dưới lòng đất, khoảng X -3482, Z -3868. Phần thưởng có 1 Great Rune (mắt End)."
 			]
 			dependencies: [
 				"3127A1E4B0D70F31"
@@ -142,6 +151,15 @@
 				}
 			]
 			rewards: [
+				{
+					id: "76C49B1301E8781D"
+					type: "item"
+					item: {
+						id: "endrem:cursed_eye"
+						Count: 1
+					}
+					count: 1
+				}
 				{
 					id: "2A1F4800305EDCCE"
 					type: "item"
@@ -166,7 +184,7 @@
 			x: 0.5d
 			y: 2.5d
 			description: [
-				"Boss phụ (không bắt buộc), trên mặt đất, khoảng X -880, Z -1608."
+				"Boss phụ (không bắt buộc), trên mặt đất, khoảng X -3002, Z -4492."
 			]
 			dependencies: [
 				"3127A1E4B0D70F31"
@@ -204,7 +222,7 @@
 			x: 2.0d
 			y: 2.5d
 			description: [
-				"Boss phụ (không bắt buộc), dưới lòng đất, khoảng X -1488, Z -1976."
+				"Boss phụ (không bắt buộc), dưới lòng đất, khoảng X -3914, Z -5044."
 			]
 			dependencies: [
 				"3127A1E4B0D70F31"
@@ -242,7 +260,7 @@
 			x: 3.5d
 			y: 2.5d
 			description: [
-				"Boss phụ (không bắt buộc), trên mặt đất, khoảng X -1712, Z -1512."
+				"Boss phụ (không bắt buộc), trên mặt đất, khoảng X -4250, Z -4348."
 			]
 			dependencies: [
 				"3127A1E4B0D70F31"
@@ -280,7 +298,7 @@
 			x: 5.0d
 			y: 2.5d
 			description: [
-				"Boss phụ (không bắt buộc), dưới lòng đất, khoảng X -1136, Z -1880."
+				"Boss phụ (không bắt buộc), dưới lòng đất, khoảng X -3386, Z -4900."
 			]
 			dependencies: [
 				"3127A1E4B0D70F31"
@@ -318,7 +336,7 @@
 			x: 6.5d
 			y: 2.5d
 			description: [
-				"Boss phụ (không bắt buộc), dưới lòng đất, khoảng X -2048, Z -1592."
+				"Boss phụ (không bắt buộc), dưới lòng đất, khoảng X -4754, Z -4468."
 			]
 			dependencies: [
 				"3127A1E4B0D70F31"
@@ -356,7 +374,7 @@
 			x: -1.0d
 			y: 4.0d
 			description: [
-				"Boss phụ (không bắt buộc), dưới lòng đất, khoảng X -1056, Z -920."
+				"Boss phụ (không bắt buộc), dưới lòng đất, khoảng X -3266, Z -3460."
 			]
 			dependencies: [
 				"3127A1E4B0D70F31"
@@ -394,7 +412,7 @@
 			x: 0.5d
 			y: 4.0d
 			description: [
-				"Boss phụ (không bắt buộc), trên mặt đất, khoảng X -1088, Z -1432."
+				"Boss phụ (không bắt buộc), trên mặt đất, khoảng X -3314, Z -4228."
 			]
 			dependencies: [
 				"3127A1E4B0D70F31"

@@ -42,7 +42,8 @@ public class LandmarkStructure extends Structure {
     ).apply(i, LandmarkStructure::new));
 
     /** Size, foundation depth and tile list of a landmark, from its index.json. */
-    public record Index(int sx, int sy, int sz, int ground, java.util.Set<Long> tiles, java.util.List<Loot> loot) {
+    public record Index(int sx, int sy, int sz, int ground, java.util.Set<Long> tiles, java.util.List<Loot> loot,
+                        int[] access) {
     }
 
     /** A kept loot chest/barrel, in landmark coordinates (index.json "loot": [[x, y, z, table], ...]). */
@@ -92,8 +93,16 @@ public class LandmarkStructure extends Structure {
                             new ResourceLocation(a.get(3).getAsString())));
                 });
             }
+            int[] access = null;   // [stairX, stairZ, topY, edgeX, edgeZ] from scripts/landmark_tiles.py
+            if (o.has("access") && o.get("access").isJsonArray()) {
+                JsonArray a = o.getAsJsonArray("access");
+                access = new int[a.size()];
+                for (int k = 0; k < access.length; k++) {
+                    access[k] = a.get(k).getAsInt();
+                }
+            }
             return Optional.of(new Index(size.get(0).getAsInt(), size.get(1).getAsInt(), size.get(2).getAsInt(),
-                    o.get("ground").getAsInt(), tiles, java.util.List.copyOf(loot)));
+                    o.get("ground").getAsInt(), tiles, java.util.List.copyOf(loot), access));
         } catch (Exception e) {
             EldenRingCore.LOGGER.error("Bad landmark index {}", loc, e);
             return Optional.empty();
@@ -120,9 +129,19 @@ public class LandmarkStructure extends Structure {
                 Heightmap.Types.WORLD_SURFACE_WG, ctx.heightAccessor(), ctx.randomState());
         int oy = this.fixedY.orElse(surface - index.ground() + this.lift);
         BlockPos origin = new BlockPos(ox, oy, oz);
-        return Optional.of(new GenerationStub(origin, builder -> {
-            for (long t : index.tiles()) {
-                builder.addPiece(new LandmarkTilePiece(this.landmark, origin, ChunkPos.getX(t), ChunkPos.getZ(t), index.sy()));
+        // The stub position is where the biome check happens: use the build's centre, not its corner
+        // (a 256-wide build's corner is ~180 blocks away and may sit in another biome).
+        BlockPos centre = origin.offset(index.sx() / 2, 0, index.sz() / 2);
+        return Optional.of(new GenerationStub(centre, builder -> {
+            // The access stair's chunk needs a piece even when the schematic has no blocks there.
+            java.util.Set<Long> pieces = new java.util.HashSet<>(index.tiles());
+            if (index.access() != null) {
+                pieces.add(ChunkPos.asLong(Math.floorDiv(index.access()[0], 16), Math.floorDiv(index.access()[1], 16)));
+            }
+            for (long t : pieces) {
+                // Grounded builds fill the gap under them down to the terrain; floating ones (y / lift) stay in the air.
+                builder.addPiece(new LandmarkTilePiece(this.landmark, origin, ChunkPos.getX(t), ChunkPos.getZ(t), index.sy(),
+                        this.fixedY.isEmpty() && this.lift == 0));
             }
         }));
     }

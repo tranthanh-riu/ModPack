@@ -48,7 +48,17 @@ LANDMARK_NAME = {
     "mega_castle": "Lâu đài Stormveil", "dark_goth_castle": "Học viện Raya Lucaria", "dragon_kings_fort": "Pháo đài Radahn",
     "prismatic_city": "Kinh đô Leyndell", "volcano_manor": "Volcano Manor", "giants_forge": "Lò rèn của Người khổng lồ",
     "haligtree_sacred": "Cây thánh Haligtree", "end_hub": "Điện thờ cuối cùng",
+    "keep_kayra": "Lâu đài Stormveil (Keep Kayra)", "thornborn_towers": "Học viện Raya Lucaria (Thornborn Towers)",
+    "leyndell_cathedral": "Kinh đô Leyndell",
 }
+# End Remastered eyes = the Great Runes: one per main boss + five of the hardest side bosses.
+# The 12 eyes open the End portal in the Elden Throne arena (LandmarkArenaManager, end_portal).
+MAIN_EYE = {"limgrave": "endrem:rogue_eye", "liurnia": "endrem:magical_eye", "caelid": "endrem:old_eye",
+            "altus": "endrem:corrupted_eye", "gelmir": "endrem:nether_eye", "giants": "endrem:cold_eye",
+            "haligtree": "endrem:evil_eye"}
+SIDE_EYE = {"cataclysm:burning_arena": "endrem:cursed_eye", "cataclysm:ancient_factory": "endrem:lost_eye",
+            "cataclysm:sunken_city": "endrem:exotic_eye", "cataclysm:frosted_prison": "endrem:undead_eye",
+            "cataclysm:acropolis": "endrem:guardian_eye"}
 # Side bosses: structure id -> (boss entity, display name). Structures without an entry become "find" quests.
 SIDE_BOSS = {
     "mowziesmobs:wrought_chamber": ("mowziesmobs:ferrous_wroughtnaut", "Ferrous Wroughtnaut"),
@@ -150,13 +160,46 @@ def main():
         else:
             title, blurb, icon, weapon = REGION[region]
         lm = landmarks[region]
-        lm_id = lm["structure"].split("/", 1)[1]
-        lm_pos = custom.get(lm_id, {}).get("pos", lm["arena"])
+        lm_id = lm["structure"].split(":", 1)[1].split("/")[-1]
+        uniq = next((u for u in PLAN["unique"] if u["id"] == lm["structure"]), {})
+        lm_pos = custom.get(lm_id, {}).get("pos") or uniq.get("pos") or lm["arena"]
         boss_name = BOSS_NAME[lm["boss"]]
+        if region == "endgame":
+            eyes = list(MAIN_EYE.values()) + list(SIDE_EYE.values())
+            runes = quest("endgame/runes", "Thu thập 12 Great Rune", 0, 0,
+                          [{"id": qid("endgame", "rune", e), "type": "item", "item": {"id": e, "Count": 1}, "count": 1}
+                           for e in eyes],
+                          [xp("endgame/runes", 20)],
+                          ["12 con mắt của End Remastered là Great Rune của Lands Between: mỗi boss chính một mắt,",
+                           "thêm Ignis, The Harbinger, The Leviathan, Maledictus và Scylla.",
+                           "Đặt đủ 12 mắt vào khung cổng trong đấu trường Elden Throne (phía bắc Leyndell) để mở The End."],
+                          deps=[prev_boss], shape="hexagon", size=1.5)
+            boss = quest("endgame/boss", f"Hạ {boss_name}", 2.5, 0,
+                         [{"id": qid("endgame", "boss", "t"), "type": "kill", "entity": lm["boss"], "value": 1}],
+                         [item("endgame/boss", weapon), xp("endgame/boss", 30)],
+                         [f"Elden Throne, X {lm['arena'][0]}, Z {lm['arena'][1]} (phía bắc Leyndell, Altus)."],
+                         deps=[runes["id"]], shape="gear", size=2.0)
+            enter = quest("endgame/end", "Bước qua cổng The End", 5, 0,
+                          [{"id": qid("endgame", "end", "t"), "type": "dimension", "dimension": "minecraft:the_end"}],
+                          [xp("endgame/end", 10)], ["Cổng mở khi cả 12 khung đều có mắt."], deps=[runes["id"]])
+            hub = quest("endgame/hub", "Khám phá End Hub", 7.5, 0,
+                        [{"id": qid("endgame", "hub", "t"), "type": "structure", "structure": "eldenring_core:landmark/end_hub"}],
+                        [item("endgame/hub", "eldenring_core:somber_smithing_stone", 6), xp("endgame/hub", 10)],
+                        ["End Hub là đảo chính của The End: rồng xuất hiện và đậu trên cổng ra ở giữa thành phố."], deps=[enter["id"]])
+            dragon = quest("endgame/dragon", "Hạ Ender Dragon", 10, 0,
+                           [{"id": qid("endgame", "dragon", "t"), "type": "kill", "entity": "minecraft:ender_dragon", "value": 1}],
+                           [xp("endgame/dragon", 50)], ["Kết thúc hành trình."], deps=[enter["id"]], shape="gear", size=2.0)
+            quests += [runes, boss, enter, hub, dragon]
+            prev_boss = boss["id"]
+            total += len(quests)
+            chapter = {"id": qid("chapter", region), "group": "", "order_index": order, "filename": region,
+                       "title": title, "icon": icon, "default_quest_shape": "", "default_hide_dependency_lines": False,
+                       "quests": quests}
+            with open(os.path.join(OUT, "chapters", region + ".snbt"), "w", encoding="utf-8", newline="\n") as f:
+                f.write(snbt(chapter) + "\n")
+            continue
         # --- main branch
-        arrive_tasks = ([{"id": qid(region, "arrive", "t"), "type": "biome", "biome": f"#eldenring_core:region/{region}"}]
-                        if region != "endgame" else
-                        [{"id": qid(region, "arrive", "t"), "type": "structure", "structure": lm["structure"]}])
+        arrive_tasks = [{"id": qid(region, "arrive", "t"), "type": "biome", "biome": f"#eldenring_core:region/{region}"}]
         arrive = quest(f"{region}/arrive", f"Đặt chân tới {title}", 0, 0, arrive_tasks,
                        [xp(f"{region}/arrive", 2 + order)],
                        [blurb, "", "Mục tiêu: đi tới vùng này."], deps=[prev_boss] if prev_boss else [],
@@ -168,13 +211,15 @@ def main():
                       "Bên trong có nhiều rương loot."], deps=[arrive["id"]])
         boss = quest(f"{region}/boss", f"Hạ {boss_name}", 5, 0,
                      [{"id": qid(region, "boss", "t"), "type": "kill", "entity": lm["boss"], "value": 1}],
-                     [item(f"{region}/boss", weapon), item(f"{region}/boss", "eldenring_core:somber_smithing_stone", 2 + order // 2),
+                     [item(f"{region}/boss", weapon), item(f"{region}/boss", MAIN_EYE[region]),
+                      item(f"{region}/boss", "eldenring_core:somber_smithing_stone", 2 + order // 2),
                       xp(f"{region}/boss", 8 + 2 * order)],
                      [f"Boss chính của {title}. Đấu trường ở X {lm['arena'][0]}, Z {lm['arena'][1]}.",
-                      "Hạ boss này để mở vùng tiếp theo."], deps=[find["id"]], shape="gear", size=2.0)
+                      "Phần thưởng có 1 Great Rune (mắt End). Hạ boss này để mở vùng tiếp theo."],
+                     deps=[find["id"]], shape="gear", size=2.0)
         quests += [arrive, find, boss]
         # --- side branch (optional)
-        if region != "endgame":
+        if True:
             side = [u for u in PLAN["unique"] if u.get("boss") and
                     (u["region"] == region or (u["region"] == "ocean" and u.get("near") == region))]
             for i, u in enumerate(side):
@@ -189,9 +234,13 @@ def main():
                     task = {"id": qid(region, sid, "t"), "type": "structure", "structure": sid}
                     ttl, what = f"Khám phá {sid.split(':')[1].replace('_', ' ').title()}", "Dungeon phụ"
                 where = "dưới lòng đất" if u.get("terrain") == "underground" else "trên mặt đất"
-                quests.append(quest(f"{region}/side/{sid}", ttl, x, y, [task],
-                                    [item(f"{region}/{sid}", "eldenring_core:smithing_stone", 2 + order), xp(f"{region}/{sid}", 3 + order)],
-                                    [f"{what} (không bắt buộc), {where}, khoảng X {pos[0]}, Z {pos[1]}."],
+                rewards = [item(f"{region}/{sid}", "eldenring_core:smithing_stone", 2 + order), xp(f"{region}/{sid}", 3 + order)]
+                note = ""
+                if sid in SIDE_EYE:
+                    rewards.insert(0, item(f"{region}/{sid}", SIDE_EYE[sid]))
+                    note = " Phần thưởng có 1 Great Rune (mắt End)."
+                quests.append(quest(f"{region}/side/{sid}", ttl, x, y, [task], rewards,
+                                    [f"{what} (không bắt buộc), {where}, khoảng X {pos[0]}, Z {pos[1]}.{note}"],
                                     deps=[arrive["id"]], optional=True, shape="diamond"))
         prev_boss = boss["id"]
         total += len(quests)

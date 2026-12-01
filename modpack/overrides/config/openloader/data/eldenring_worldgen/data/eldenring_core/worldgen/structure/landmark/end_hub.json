@@ -1,9 +1,9 @@
 {
   "type": "eldenring_core:landmark",
   "landmark": "end_hub",
-  "biomes": "#minecraft:is_ocean",
+  "biomes": "#minecraft:is_end",
   "step": "surface_structures",
   "spawn_overrides": {},
   "terrain_adaptation": "none",
-  "y": 90
+  "y": 40
 }

@@ -1,8 +1,8 @@
 {
   "boss": "eldenring_core:rennala",
-  "x": -1300,
-  "z": -78,
+  "x": -3632,
+  "z": -539,
   "floor": "minecraft:dark_prismarine",
   "trim": "minecraft:blue_stained_glass",
-  "landmark": "eldenring_core:landmark/dark_goth_castle"
+  "landmark": "dungeons_arise:thornborn_towers"
 }

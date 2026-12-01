@@ -296,7 +296,45 @@ def thin_containers(grid, fixed, sx, sz, tables):
             for n, (y, z, x) in enumerate(ordered)]
 
 
-def convert(lid, src, known, tables=None):
+def find_access(solid, ground):
+    """Where a staircase reaches a floating build (plan custom_landmarks "stair": true): an edge column of the main walking level, with a free 5x5 column
+    3 blocks outside it for a spiral stair. Returns [stair_x, stair_z, top_y, edge_x, edge_z] in
+    schematic coordinates, or None. The stair 5x5 stays inside one chunk (origin is chunk-aligned)."""
+    sy, sz, sx = solid.shape
+    occupied = solid.any(axis=0)                                       # (z, x)
+    if not occupied.any():
+        return None
+    top = np.where(occupied, sy - 1 - np.argmax(solid[::-1], axis=0), -1)
+    vals, counts = np.unique(top[occupied], return_counts=True)
+    level = int(vals[np.argmax(counts)])                               # most common top: the island's ground, not towers
+    best = None
+    for z, x in np.argwhere(occupied):
+        t = int(top[z, x])
+        if abs(t - level) > 6:
+            continue
+        for dz, dx in ((0, 1), (0, -1), (1, 0), (-1, 0)):
+            if 0 <= z + dz < sz and 0 <= x + dx < sx and occupied[z + dz, x + dx]:
+                continue                                               # not an edge on this side
+            cz, cx = z + 3 * dz, x + 3 * dx                            # stair centre, 3 blocks out
+            if not (2 <= cz % 16 <= 13 and 2 <= cx % 16 <= 13):
+                continue
+            z0, z1, x0, x1 = cz - 2, cz + 3, cx - 2, cx + 3
+            if z0 >= 0 and x0 >= 0 and z1 <= sz and x1 <= sx and occupied[z0:z1, x0:x1].any():
+                continue                                               # lanterns/roots in the way
+            if z0 < 0 or x0 < 0 or z1 > sz or x1 > sx:
+                # outside the schematic box: free by definition, but keep the 5x5 in its chunk
+                pass
+            # and on the outside of the build: open from the stair to the schematic border
+            ray = occupied[cz::dz, cx] if dx == 0 and dz > 0 else occupied[cz::-1, cx] if dx == 0 else                 occupied[cz, cx::dx] if dx > 0 else occupied[cz, cx::-1]
+            if 0 <= cz < sz and 0 <= cx < sx and ray.any():
+                continue
+            score = abs(t - level)
+            if best is None or score < best[0]:
+                best = (score, [int(cx), int(cz), t, int(x), int(z)])
+    return best[1] if best else None
+
+
+def convert(lid, src, known, tables=None, stair=False):
     (sx, sy, sz), palette, grid = (read_litematic if src.endswith(".litematic") else read_schem)(src)
     fixed, remapped = [], set()
     for name, props in palette:
@@ -315,11 +353,15 @@ def convert(lid, src, known, tables=None):
     # Foundation: bottom layers that cover most of the footprint.
     occupied = solid.any(axis=0)
     area = max(1, int(occupied.sum()))
+    # A few sparse layers may hang under the base (Prismatic City: 23% at y0, then a full slab), so the
+    # first solid run may start up to 8 layers up; it is buried so the build stands on the terrain.
     ground = 0
-    for y in range(min(sy, 24)):
-        if solid[y].sum() >= 0.6 * area:
-            ground = y + 1
-        else:
+    started = False
+    for y in range(min(sy, 32)):
+        dense = solid[y].sum() >= 0.6 * area
+        if dense:
+            ground, started = y + 1, True
+        elif started or y >= 8:
             break
 
     out_dir = os.path.join(OUT, lid)
@@ -346,6 +388,7 @@ def convert(lid, src, known, tables=None):
             total += len(ys)
     with open(os.path.join(out_dir, "index.json"), "w", encoding="utf-8", newline="\n") as f:
         json.dump({"size": [sx, sy, sz], "ground": ground, "tiles": tiles, "loot": loot,
+                   "access": find_access(solid, ground) if stair else None,
                    "source": os.path.basename(src)}, f)
     mb = sum(os.path.getsize(os.path.join(out_dir, n)) for n in os.listdir(out_dir)) / 1e6
     print(f"  {lid:24s} {sx}x{sy}x{sz}  {total:>9,} khối  nền {ground}  {len(tiles)} ô  {mb:5.1f} MB  {len(loot)} rương loot"
@@ -360,7 +403,8 @@ def main():
     for lm in plan.get("custom_landmarks", []):
         if only and lm["id"] not in only:
             continue
-        convert(lm["id"], os.path.join(ROOT, lm["file"]), known, plan.get("landmark_loot", {}).get(lm["region"]))
+        convert(lm["id"], os.path.join(ROOT, lm["file"]), known, plan.get("landmark_loot", {}).get(lm["region"]),
+                lm.get("stair", False))
 
 
 if __name__ == "__main__":

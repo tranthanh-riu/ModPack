@@ -38,11 +38,11 @@
 		}
 		{
 			id: "1AB1A1CA3B6EEE7D"
-			title: "Khám phá Lâu đài Stormveil"
+			title: "Khám phá Lâu đài Stormveil (Keep Kayra)"
 			x: 2.5d
 			y: 0.0d
 			description: [
-				"Công trình chính của vùng, tọa độ khoảng X -500, Z 1200."
+				"Công trình chính của vùng, tọa độ khoảng X -1408, Z 3360."
 				"Bên trong có nhiều rương loot."
 			]
 			dependencies: [
@@ -52,7 +52,7 @@
 				{
 					id: "05DB48EFEDCA7937"
 					type: "structure"
-					structure: "eldenring_core:landmark/mega_castle"
+					structure: "dungeons_arise:keep_kayra"
 				}
 			]
 			rewards: [
@@ -78,8 +78,8 @@
 			x: 5.0d
 			y: 0.0d
 			description: [
-				"Boss chính của Limgrave. Đấu trường ở X -500, Z 1524."
-				"Hạ boss này để mở vùng tiếp theo."
+				"Boss chính của Limgrave. Đấu trường ở X -1408, Z 3520."
+				"Phần thưởng có 1 Great Rune (mắt End). Hạ boss này để mở vùng tiếp theo."
 			]
 			dependencies: [
 				"1AB1A1CA3B6EEE7D"
@@ -98,6 +98,15 @@
 					type: "item"
 					item: {
 						id: "eldenring_core:golden_halberd"
+						Count: 1
+					}
+					count: 1
+				}
+				{
+					id: "3581AD258548BD7A"
+					type: "item"
+					item: {
+						id: "endrem:rogue_eye"
 						Count: 1
 					}
 					count: 1
@@ -126,7 +135,7 @@
 			x: -1.0d
 			y: 2.5d
 			description: [
-				"Boss phụ (không bắt buộc), dưới lòng đất, khoảng X -622, Z 798."
+				"Boss phụ (không bắt buộc), dưới lòng đất, khoảng X -1591, Z 2757."
 			]
 			dependencies: [
 				"0BC95D3717421AF8"
@@ -164,7 +173,7 @@
 			x: 0.5d
 			y: 2.5d
 			description: [
-				"Boss phụ (không bắt buộc), trên mặt đất, khoảng X -846, Z 1438."
+				"Boss phụ (không bắt buộc), trên mặt đất, khoảng X -1927, Z 3717."
 			]
 			dependencies: [
 				"0BC95D3717421AF8"
@@ -202,7 +211,7 @@
 			x: 2.0d
 			y: 2.5d
 			description: [
-				"Boss phụ (không bắt buộc), trên mặt đất, khoảng X -366, Z 1598."
+				"Boss phụ (không bắt buộc), trên mặt đất, khoảng X -1207, Z 3957."
 			]
 			dependencies: [
 				"0BC95D3717421AF8"
@@ -240,7 +249,7 @@
 			x: 3.5d
 			y: 2.5d
 			description: [
-				"Boss phụ (không bắt buộc), trên mặt đất, khoảng X -1752, Z 1200."
+				"Boss phụ (không bắt buộc), trên mặt đất, khoảng X -3286, Z 3360."
 			]
 			dependencies: [
 				"0BC95D3717421AF8"
@@ -278,7 +287,7 @@
 			x: 5.0d
 			y: 2.5d
 			description: [
-				"Boss phụ (không bắt buộc), trên mặt đất, khoảng X -1358, Z 942."
+				"Boss phụ (không bắt buộc), trên mặt đất, khoảng X -2695, Z 2973."
 			]
 			dependencies: [
 				"0BC95D3717421AF8"
@@ -316,7 +325,7 @@
 			x: 6.5d
 			y: 2.5d
 			description: [
-				"Boss phụ (không bắt buộc), trên mặt đất, khoảng X -1214, Z 1342."
+				"Boss phụ (không bắt buộc), trên mặt đất, khoảng X -2479, Z 3573."
 			]
 			dependencies: [
 				"0BC95D3717421AF8"

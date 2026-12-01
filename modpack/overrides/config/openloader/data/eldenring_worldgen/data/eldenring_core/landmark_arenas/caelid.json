@@ -1,7 +1,7 @@
 {
   "boss": "eldenring_core:radahn",
-  "x": 1150,
-  "z": 1170,
+  "x": 3216,
+  "z": 2876,
   "floor": "minecraft:red_sandstone",
   "trim": "minecraft:red_nether_bricks",
   "landmark": "eldenring_core:landmark/dragon_kings_fort"

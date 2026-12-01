@@ -1,0 +1,11 @@
+{
+  "type": "endrem:loot_injection",
+  "conditions": [
+    {
+      "condition": "minecraft:random_chance",
+      "chance": 0.0
+    }
+  ],
+  "loot_table_id": "endrem:minecraft/chests/igloo_chest",
+  "allow_recursive_glms": true
+}

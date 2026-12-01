@@ -44,7 +44,7 @@ public final class LandmarkArenaManager {
     private static final int BUILD_RADIUS = 96;
     private static final int HALF = 14;
 
-    record Arena(String id, String boss, int x, int z, Block floor, Block trim) {
+    record Arena(String id, String boss, int x, int z, Block floor, Block trim, boolean endPortal) {
     }
 
     private static volatile List<Arena> arenas = List.of();
@@ -64,7 +64,8 @@ public final class LandmarkArenaManager {
                         loaded.add(new Arena(id.toString(), o.get("boss").getAsString(),
                                 o.get("x").getAsInt(), o.get("z").getAsInt(),
                                 block(o.get("floor").getAsString(), Blocks.STONE_BRICKS),
-                                block(o.get("trim").getAsString(), Blocks.POLISHED_DEEPSLATE)));
+                                block(o.get("trim").getAsString(), Blocks.POLISHED_DEEPSLATE),
+                                o.has("end_portal") && o.get("end_portal").getAsBoolean()));
                     } catch (RuntimeException e) {
                         EldenRingCore.LOGGER.warn("Bad landmark arena {}: {}", id, e.toString());
                     }
@@ -156,8 +157,46 @@ public final class LandmarkArenaManager {
         if (level.getBlockEntity(controller) instanceof BossArenaBlockEntity be) {
             be.setBossId(a.boss());
         }
+        if (a.endPortal()) {
+            buildEndPortal(level, cx, y + 1, cz + 8);
+        }
         GraceFastTravelManager.get(level).registerGrace(grace, "Đấu trường — " + a.boss().substring(a.boss().indexOf(':') + 1));
         EldenRingCore.LOGGER.info("Built landmark arena {} ({}) at {} {} {}", a.id(), a.boss(), cx, y, cz);
+    }
+
+    /**
+     * The way to the End, like DawnCraft: a vanilla-shaped ring of 12 End Remastered "ancient portal
+     * frames" (endrem:ancient_portal_frame) facing inwards. Each frame takes one of the special eyes,
+     * which the quest book gives for the region bosses; the 12th eye lights the portal.
+     * Skipped when End Remastered is not installed.
+     */
+    private static void buildEndPortal(ServerLevel level, int px, int y, int pz) {
+        Block frame = ForgeRegistries.BLOCKS.getValue(new ResourceLocation("endrem", "ancient_portal_frame"));
+        if (frame == null || frame == Blocks.AIR) {
+            return;
+        }
+        for (int dx = -2; dx <= 2; dx++) {
+            for (int dz = -2; dz <= 2; dz++) {
+                level.setBlock(new BlockPos(px + dx, y - 1, pz + dz), Blocks.POLISHED_BLACKSTONE_BRICKS.defaultBlockState(), 2);
+                boolean corner = Math.abs(dx) == 2 && Math.abs(dz) == 2;
+                boolean ring = (Math.abs(dx) == 2 || Math.abs(dz) == 2) && !corner;
+                if (!ring) {
+                    continue;
+                }
+                net.minecraft.core.Direction facing = dz == -2 ? net.minecraft.core.Direction.SOUTH
+                        : dz == 2 ? net.minecraft.core.Direction.NORTH
+                        : dx == -2 ? net.minecraft.core.Direction.EAST : net.minecraft.core.Direction.WEST;
+                BlockState state = frame.defaultBlockState();
+                for (net.minecraft.world.level.block.state.properties.Property<?> prop : state.getProperties()) {
+                    if (prop.getName().equals("facing") && prop instanceof net.minecraft.world.level.block.state.properties.DirectionProperty dir
+                            && dir.getPossibleValues().contains(facing)) {
+                        state = state.setValue(dir, facing);
+                    }
+                }
+                level.setBlock(new BlockPos(px + dx, y, pz + dz), state, 3);
+            }
+        }
+        EldenRingCore.LOGGER.info("Built End portal ring (End Remastered) at {} {} {}", px, y, pz);
     }
 
     /** Which arenas this world has already built. */

@@ -164,6 +164,9 @@ tasks.withType(JavaCompile).configureEach {
 // so runClient/runServer play exactly like the published modpack.
 if (project.hasProperty('modpack')) {
     def syncModpackOverrides = tasks.register('syncModpackOverrides', Copy) {
+        // Open Loader packs are fully generated: wipe them first so files removed from the modpack
+        // (old lava textures, the old font) do not linger in run/.
+        doFirst { delete 'run/config/openloader' }
         from 'modpack/overrides'
         into 'run'
     }

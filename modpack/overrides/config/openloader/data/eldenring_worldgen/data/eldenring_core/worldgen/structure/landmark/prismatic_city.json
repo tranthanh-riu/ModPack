@@ -1,8 +1,0 @@
-{
-  "type": "eldenring_core:landmark",
-  "landmark": "prismatic_city",
-  "biomes": "#eldenring_core:region/altus",
-  "step": "surface_structures",
-  "spawn_overrides": {},
-  "terrain_adaptation": "none"
-}

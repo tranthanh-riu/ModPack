@@ -460,19 +460,6 @@
             "server": "unsupported"
         },
         {
-            "slug": "distanthorizons",
-            "project_id": "uCdwusMi",
-            "version": "2.3.6-b-1.20.1",
-            "version_id": "HSc151Xv",
-            "file": "DistantHorizons-2.3.6-b-1.20.1-fabric-forge.jar",
-            "url": "https://cdn.modrinth.com/data/uCdwusMi/versions/HSc151Xv/DistantHorizons-2.3.6-b-1.20.1-fabric-forge.jar",
-            "sha1": "89fd2d00de842579e41efa9fe6a87f67dd99a113",
-            "sha512": "33ef25a118872298d546a954bfb625e0b9573286392a4df15a929cfc382bd7224c056bb97b680b6cbb109814150cf56173cfe086295d741ef15b08259bed1e33",
-            "size": 25362721,
-            "client": "required",
-            "server": "unsupported"
-        },
-        {
             "slug": "valhelsia-core",
             "project_id": "HsdNFinx",
             "version": "1.1.2",
@@ -947,6 +934,71 @@
             "sha1": "79ebc5e66a5ee3ce92afb340e693d506e97361a0",
             "sha512": "916501acefab2a33f7b5438375dec0c3d523975d82c807c98496227c107c1efd57c95d9e1501d657513324a9ad617eb8ef7e963921263389af896da55dc707a9",
             "size": 188661,
+            "client": "required",
+            "server": "required"
+        },
+        {
+            "slug": "endrem",
+            "project_id": "ZJTGwAND",
+            "version": "5.3.3-R-1.20.1",
+            "version_id": "SQS2aSUl",
+            "file": "endrem_forge-5.3.3-R-1.20.1.jar",
+            "url": "https://cdn.modrinth.com/data/ZJTGwAND/versions/SQS2aSUl/endrem_forge-5.3.3-R-1.20.1.jar",
+            "sha1": "b4df41de8439e834a493fe59842709ef33ecfa82",
+            "sha512": "92aac4b5af4d69708ca2661cc628ab9a5f0f4b352601944451d3eaa1a46411b9dbfb312957a84a0b196550f9d9f1446acbc0c47e6d0a0279f1ff9df005f96438",
+            "size": 889634,
+            "client": "required",
+            "server": "required"
+        },
+        {
+            "slug": "nullscape",
+            "project_id": "LPjGiSO4",
+            "version": "1.2.8",
+            "version_id": "QsRKydVt",
+            "file": "Nullscape_1.20.x_v1.2.8.jar",
+            "url": "https://cdn.modrinth.com/data/LPjGiSO4/versions/QsRKydVt/Nullscape_1.20.x_v1.2.8.jar",
+            "sha1": "e4afd980e788f1861d8a8263bc700312667df977",
+            "sha512": "fcd11f20ab1b374a219e915156c8439f2d6fcabb060406f4d0a11392f945228e1c6e375f8e9e3048ac01c3a351c88bde4327e1f958bfd5ef4ab81c178f9e35da",
+            "size": 399214,
+            "client": "required",
+            "server": "required"
+        },
+        {
+            "slug": "mes-moogs-end-structures",
+            "project_id": "r4PuRGfV",
+            "version": "2.1.0",
+            "version_id": "ROvChtQg",
+            "file": "MoogsEndStructures-universal-1.20-2.1.0.jar",
+            "url": "https://cdn.modrinth.com/data/r4PuRGfV/versions/ROvChtQg/MoogsEndStructures-universal-1.20-2.1.0.jar",
+            "sha1": "a581935313f819fe67bbe810e03fb8a44b356089",
+            "sha512": "2638eb5697278f63dc06095702f0cfc1258cf59526be23ac19d5866f33c3f04c5079218eea656dd3ecbd9dc2fdbc5492037625cf9c7a2e9deaa2ece8943e38f1",
+            "size": 2546120,
+            "client": "required",
+            "server": "required"
+        },
+        {
+            "slug": "ends-phantasm",
+            "project_id": "JGfljjtd",
+            "version": "1.4-forge",
+            "version_id": "dVzsoZoB",
+            "file": "phantasm-1.4.jar",
+            "url": "https://cdn.modrinth.com/data/JGfljjtd/versions/dVzsoZoB/phantasm-1.4.jar",
+            "sha1": "f4f7e99df55d3e361064123c3262b94fa4b2d737",
+            "sha512": "ccdb412391e5ac9dacecbceaa0ca6910444d085ea570e0b3ecdb06ef0ca4d5826722f5186b6e92bd630a66b59ff256aa02a978537b07c579392d74ee79ab3850",
+            "size": 7005275,
+            "client": "required",
+            "server": "required"
+        },
+        {
+            "slug": "moogs-structure-lib",
+            "project_id": "1oUDhxuy",
+            "version": "3.4.2-forge-1.20",
+            "version_id": "zuKYMmUt",
+            "file": "MoogsStructureLib-forge-1.20-3.4.2.jar",
+            "url": "https://cdn.modrinth.com/data/1oUDhxuy/versions/zuKYMmUt/MoogsStructureLib-forge-1.20-3.4.2.jar",
+            "sha1": "f91a62466de6e9b3a1166a1e88a837668cbb6eae",
+            "sha512": "650dde1ff953fc8fa2c45e53a2ea47fbadc246caa16d1054acec964283fa191eab3c8044c6e074edfb2986ab3045607f541f2a62ba50791ab8f41a8a88f46ab8",
+            "size": 1089534,
             "client": "required",
             "server": "required"
         }

@@ -9,10 +9,11 @@
     "type": "eldenring_core:fixed",
     "positions": [
       [
-        -974,
-        1038
+        -1408,
+        3360
       ]
     ],
-    "salt": 99866791
+    "salt": 99866791,
+    "exclusion_chunks": 9
   }
 }

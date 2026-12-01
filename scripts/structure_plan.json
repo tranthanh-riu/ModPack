@@ -3,12 +3,12 @@
   "regions": {
     "limgrave": {
       "center": [
-        -500,
-        1200
+        -1408,
+        3360
       ],
       "radius": [
-        1050,
-        850
+        1575,
+        1275
       ],
       "biomes": [
         "terralith:highlands",
@@ -21,12 +21,12 @@
     },
     "liurnia": {
       "center": [
-        -1300,
-        -250
+        -3632,
+        -704
       ],
       "radius": [
-        950,
-        950
+        1425,
+        1425
       ],
       "biomes": [
         "terralith:moonlight_valley",
@@ -39,12 +39,12 @@
     },
     "caelid": {
       "center": [
-        1150,
-        950
+        3216,
+        2656
       ],
       "radius": [
-        950,
-        800
+        1425,
+        1200
       ],
       "biomes": [
         "biomesoplenty:wasteland",
@@ -56,12 +56,12 @@
     },
     "altus": {
       "center": [
-        100,
-        -1150
+        288,
+        -3216
       ],
       "radius": [
-        950,
-        800
+        1425,
+        1200
       ],
       "biomes": [
         "regions_unexplored:golden_boreal_taiga",
@@ -73,12 +73,12 @@
     },
     "gelmir": {
       "center": [
-        -1300,
-        -1600
+        -3632,
+        -4480
       ],
       "radius": [
-        780,
-        680
+        1170,
+        1020
       ],
       "biomes": [
         "terralith:volcanic_crater",
@@ -91,12 +91,12 @@
     },
     "giants": {
       "center": [
-        1400,
-        -1750
+        3920,
+        -4896
       ],
       "radius": [
-        950,
-        820
+        1425,
+        1230
       ],
       "biomes": [
         "terralith:frozen_cliffs",
@@ -109,11 +109,11 @@
     "haligtree": {
       "center": [
         0,
-        -2450
+        -6864
       ],
       "radius": [
-        680,
-        580
+        1020,
+        870
       ],
       "biomes": [
         "terralith:sakura_grove",
@@ -136,8 +136,8 @@
       "kind": "boss",
       "boss": "Ferrous Wroughtnaut",
       "pos": [
-        -622,
-        798
+        -1591,
+        2757
       ],
       "terrain": "underground"
     },
@@ -147,8 +147,8 @@
       "kind": "mini",
       "boss": "Supreme Bonescaller",
       "pos": [
-        -846,
-        1438
+        -1927,
+        3717
       ],
       "terrain": "surface",
       "pad_radius": 24
@@ -159,8 +159,8 @@
       "kind": "mini",
       "boss": "Door Knight",
       "pos": [
-        -366,
-        1598
+        -1207,
+        3957
       ],
       "terrain": "surface",
       "pad_radius": 19
@@ -170,8 +170,8 @@
       "region": "limgrave",
       "kind": "dungeon",
       "pos": [
-        -126,
-        1006
+        -847,
+        3069
       ],
       "terrain": "surface",
       "pad_radius": 45
@@ -181,8 +181,8 @@
       "region": "limgrave",
       "kind": "dungeon",
       "pos": [
-        18,
-        1406
+        -631,
+        3669
       ],
       "terrain": "underground"
     },
@@ -191,8 +191,8 @@
       "region": "limgrave",
       "kind": "dungeon",
       "pos": [
-        -254,
-        590
+        -1039,
+        2445
       ],
       "terrain": "underground"
     },
@@ -201,8 +201,8 @@
       "region": "limgrave",
       "kind": "dungeon",
       "pos": [
-        -718,
-        1838
+        -1735,
+        4317
       ],
       "terrain": "surface",
       "pad_radius": 43
@@ -212,8 +212,8 @@
       "region": "limgrave",
       "kind": "dungeon",
       "pos": [
-        -1134,
-        1742
+        -2359,
+        4173
       ],
       "terrain": "underground"
     },
@@ -223,8 +223,8 @@
       "kind": "boss",
       "boss": "Night Lich",
       "pos": [
-        -1514,
-        112
+        -3953,
+        -161
       ],
       "terrain": "surface",
       "pad_radius": 30
@@ -235,8 +235,8 @@
       "kind": "boss",
       "boss": "Ender Guardian",
       "pos": [
-        -938,
-        -464
+        -3089,
+        -1025
       ],
       "terrain": "surface",
       "pad_radius": 78
@@ -248,8 +248,8 @@
       "kind": "boss",
       "boss": "Leviathan",
       "pos": [
-        -2408,
-        -250
+        -5294,
+        -704
       ],
       "terrain": "water"
     },
@@ -258,8 +258,8 @@
       "region": "liurnia",
       "kind": "dungeon",
       "pos": [
-        -1642,
-        -496
+        -4145,
+        -1073
       ],
       "terrain": "surface",
       "pad_radius": 30,
@@ -270,8 +270,8 @@
       "region": "liurnia",
       "kind": "dungeon",
       "pos": [
-        -1002,
-        48
+        -3185,
+        -257
       ],
       "terrain": "surface",
       "pad_radius": 111
@@ -281,8 +281,8 @@
       "region": "liurnia",
       "kind": "dungeon",
       "pos": [
-        -1274,
-        -720
+        -3593,
+        -1409
       ],
       "terrain": "surface",
       "pad_radius": 108
@@ -292,8 +292,8 @@
       "region": "liurnia",
       "kind": "dungeon",
       "pos": [
-        -1866,
-        -128
+        -4481,
+        -521
       ],
       "terrain": "underground"
     },
@@ -304,8 +304,8 @@
       "boss": "Ancient Remnant",
       "terrain": "surface",
       "pos": [
-        1208,
-        534
+        3303,
+        2032
       ]
     },
     {
@@ -314,8 +314,8 @@
       "kind": "boss",
       "boss": "Umvuthi",
       "pos": [
-        1208,
-        1366
+        3303,
+        3280
       ],
       "terrain": "surface",
       "pad_radius": 48
@@ -326,8 +326,8 @@
       "kind": "mini",
       "boss": "Wadjet",
       "pos": [
-        776,
-        758
+        2655,
+        2368
       ],
       "terrain": "surface",
       "pad_radius": 40
@@ -338,8 +338,8 @@
       "kind": "mini",
       "boss": "Wadjet",
       "pos": [
-        1560,
-        854
+        3831,
+        2512
       ],
       "terrain": "surface",
       "pad_radius": 40
@@ -349,8 +349,8 @@
       "region": "caelid",
       "kind": "dungeon",
       "pos": [
-        808,
-        1206
+        2703,
+        3040
       ],
       "terrain": "underground"
     },
@@ -359,8 +359,8 @@
       "region": "caelid",
       "kind": "dungeon",
       "pos": [
-        1624,
-        1270
+        3927,
+        3136
       ],
       "terrain": "surface",
       "pad_radius": 49
@@ -370,8 +370,8 @@
       "region": "caelid",
       "kind": "dungeon",
       "pos": [
-        872,
-        1622
+        2799,
+        3664
       ],
       "terrain": "underground"
     },
@@ -380,8 +380,8 @@
       "region": "caelid",
       "kind": "dungeon",
       "pos": [
-        424,
-        998
+        2127,
+        2728
       ],
       "terrain": "underground"
     },
@@ -390,8 +390,8 @@
       "region": "caelid",
       "kind": "dungeon",
       "pos": [
-        408,
-        550
+        2103,
+        2056
       ],
       "terrain": "underground"
     },
@@ -401,8 +401,8 @@
       "kind": "boss",
       "boss": "The Harbinger",
       "pos": [
-        158,
-        -1566
+        375,
+        -3840
       ],
       "terrain": "underground"
     },
@@ -412,37 +412,39 @@
       "kind": "dungeon",
       "terrain": "surface",
       "pos": [
-        158,
-        -734
+        375,
+        -2592
       ]
     },
     {
       "id": "dungeons_arise:keep_kayra",
       "region": "limgrave",
-      "kind": "dungeon",
+      "kind": "landmark",
       "terrain": "surface",
       "pos": [
-        -974,
-        1038
-      ]
+        -1408,
+        3360
+      ],
+      "pad_radius": 100
     },
     {
       "id": "dungeons_arise:thornborn_towers",
       "region": "liurnia",
-      "kind": "dungeon",
+      "kind": "landmark",
       "terrain": "surface",
       "pos": [
-        -1210,
-        416
-      ]
+        -3632,
+        -704
+      ],
+      "pad_radius": 105
     },
     {
       "id": "dungeons_arise:bandit_towers",
       "region": "altus",
       "kind": "dungeon",
       "pos": [
-        -242,
-        -894
+        -225,
+        -2832
       ],
       "terrain": "surface",
       "pad_radius": 121
@@ -452,8 +454,8 @@
       "region": "altus",
       "kind": "dungeon",
       "pos": [
-        574,
-        -830
+        999,
+        -2736
       ],
       "terrain": "sky"
     },
@@ -462,8 +464,8 @@
       "region": "altus",
       "kind": "dungeon",
       "pos": [
-        -210,
-        -1774
+        -177,
+        -4152
       ],
       "terrain": "surface",
       "pad_radius": 107
@@ -473,8 +475,8 @@
       "region": "altus",
       "kind": "dungeon",
       "pos": [
-        -626,
-        -1102
+        -801,
+        -3144
       ],
       "terrain": "underground"
     },
@@ -484,8 +486,8 @@
       "kind": "boss",
       "boss": "Ignis",
       "pos": [
-        -1200,
-        -1192
+        -3482,
+        -3868
       ],
       "terrain": "underground"
     },
@@ -495,8 +497,8 @@
       "kind": "boss",
       "boss": "Netherite Monstrosity",
       "pos": [
-        -880,
-        -1608
+        -3002,
+        -4492
       ],
       "terrain": "surface",
       "pad_radius": 63
@@ -507,8 +509,8 @@
       "kind": "boss",
       "boss": "Nether Gauntlet",
       "pos": [
-        -1488,
-        -1976
+        -3914,
+        -5044
       ],
       "terrain": "underground"
     },
@@ -518,8 +520,8 @@
       "kind": "boss",
       "boss": "Obsidilith",
       "pos": [
-        -1712,
-        -1512
+        -4250,
+        -4348
       ],
       "terrain": "sky"
     },
@@ -528,8 +530,8 @@
       "region": "gelmir",
       "kind": "dungeon",
       "pos": [
-        -1904,
-        -1896
+        -4538,
+        -4924
       ],
       "terrain": "underground"
     },
@@ -538,8 +540,8 @@
       "region": "gelmir",
       "kind": "dungeon",
       "pos": [
-        -816,
-        -1224
+        -2906,
+        -3916
       ],
       "terrain": "surface",
       "pad_radius": 138
@@ -550,8 +552,8 @@
       "kind": "dungeon",
       "terrain": "surface",
       "pos": [
-        -1584,
-        -1160
+        -4058,
+        -3820
       ]
     },
     {
@@ -560,8 +562,8 @@
       "kind": "dungeon",
       "terrain": "underground",
       "pos": [
-        -610,
-        -1598
+        -777,
+        -3888
       ]
     },
     {
@@ -571,8 +573,8 @@
       "boss": "Maledictus",
       "terrain": "surface",
       "pos": [
-        1106,
-        -1450
+        3479,
+        -4446
       ]
     },
     {
@@ -581,8 +583,8 @@
       "kind": "boss",
       "boss": "Frostmaw",
       "pos": [
-        1394,
-        -2170
+        3911,
+        -5526
       ],
       "terrain": "surface",
       "pad_radius": 16
@@ -593,8 +595,8 @@
       "kind": "boss",
       "boss": "The Sculptor",
       "pos": [
-        1810,
-        -1658
+        4535,
+        -4758
       ],
       "terrain": "surface",
       "pad_radius": 96
@@ -605,8 +607,8 @@
       "kind": "boss",
       "boss": "Scylla",
       "pos": [
-        994,
-        -1866
+        3311,
+        -5070
       ],
       "terrain": "sky",
       "biome": "terralith:frozen_cliffs"
@@ -617,8 +619,8 @@
       "kind": "mini",
       "boss": "Aptrgangr",
       "pos": [
-        1522,
-        -1338
+        4103,
+        -4278
       ],
       "terrain": "surface",
       "pad_radius": 40
@@ -629,8 +631,8 @@
       "kind": "mini",
       "boss": "Aptrgangr",
       "pos": [
-        1810,
-        -2090
+        4535,
+        -5406
       ],
       "terrain": "surface",
       "pad_radius": 40
@@ -641,8 +643,8 @@
       "kind": "mini",
       "boss": "Aptrgangr",
       "pos": [
-        690,
-        -1562
+        2855,
+        -4614
       ],
       "terrain": "surface",
       "pad_radius": 40
@@ -652,8 +654,8 @@
       "region": "giants",
       "kind": "dungeon",
       "pos": [
-        1218,
-        -1034
+        3647,
+        -3822
       ],
       "terrain": "surface",
       "pad_radius": 37
@@ -663,8 +665,8 @@
       "region": "giants",
       "kind": "dungeon",
       "pos": [
-        610,
-        -1946
+        2735,
+        -5190
       ],
       "terrain": "surface",
       "pad_radius": 31
@@ -674,8 +676,8 @@
       "region": "giants",
       "kind": "dungeon",
       "pos": [
-        1042,
-        -2202
+        3383,
+        -5574
       ],
       "terrain": "sky"
     },
@@ -684,8 +686,8 @@
       "region": "giants",
       "kind": "dungeon",
       "pos": [
-        1906,
-        -2426
+        4679,
+        -5910
       ],
       "terrain": "sky"
     },
@@ -694,8 +696,8 @@
       "region": "giants",
       "kind": "dungeon",
       "pos": [
-        2130,
-        -2170
+        5015,
+        -5526
       ],
       "terrain": "sky"
     },
@@ -704,8 +706,8 @@
       "region": "giants",
       "kind": "dungeon",
       "pos": [
-        1554,
-        -1018
+        4151,
+        -3798
       ],
       "terrain": "underground"
     },
@@ -714,8 +716,8 @@
       "region": "giants",
       "kind": "dungeon",
       "pos": [
-        1842,
-        -1354
+        4583,
+        -4302
       ],
       "terrain": "underground"
     },
@@ -725,8 +727,8 @@
       "kind": "boss",
       "boss": "Void Blossom",
       "pos": [
-        -408,
-        -2550
+        -612,
+        -7014
       ],
       "terrain": "underground"
     },
@@ -736,8 +738,8 @@
       "kind": "boss",
       "boss": "Lich",
       "pos": [
-        -8,
-        -2870
+        -12,
+        -7494
       ],
       "terrain": "sky"
     },
@@ -747,8 +749,8 @@
       "kind": "mini",
       "boss": "Amethyst Crab",
       "pos": [
-        408,
-        -2550
+        612,
+        -7014
       ],
       "terrain": "underground"
     },
@@ -757,8 +759,8 @@
       "region": "haligtree",
       "kind": "dungeon",
       "pos": [
-        -280,
-        -2134
+        -420,
+        -6390
       ],
       "terrain": "surface",
       "pad_radius": 18
@@ -769,8 +771,8 @@
       "kind": "dungeon",
       "terrain": "surface",
       "pos": [
-        248,
-        -2198
+        372,
+        -6486
       ]
     },
     {
@@ -778,8 +780,8 @@
       "region": "haligtree",
       "kind": "dungeon",
       "pos": [
-        360,
-        -2934
+        540,
+        -7590
       ],
       "terrain": "surface",
       "pad_radius": 59
@@ -789,8 +791,8 @@
       "region": "haligtree",
       "kind": "dungeon",
       "pos": [
-        584,
-        -2294
+        876,
+        -6630
       ],
       "terrain": "underground"
     },
@@ -801,8 +803,8 @@
       "boss": "Azazel",
       "terrain": "underground",
       "pos": [
-        -1136,
-        -1880
+        -3386,
+        -4900
       ]
     },
     {
@@ -812,8 +814,8 @@
       "boss": "True Azazel",
       "terrain": "underground",
       "pos": [
-        -2048,
-        -1592
+        -4754,
+        -4468
       ]
     },
     {
@@ -823,8 +825,8 @@
       "boss": "Hadean Enforcer",
       "terrain": "underground",
       "pos": [
-        1464,
-        1686
+        3687,
+        3760
       ]
     },
     {
@@ -834,8 +836,8 @@
       "boss": "Kenji the Blade Master",
       "terrain": "surface",
       "pos": [
-        -24,
-        -2182
+        -36,
+        -6462
       ]
     },
     {
@@ -845,8 +847,8 @@
       "boss": "Bosses'Rise Dragon",
       "terrain": "surface",
       "pos": [
-        -1642,
-        -928
+        -4145,
+        -1721
       ]
     },
     {
@@ -857,8 +859,8 @@
       "terrain": "water",
       "near": "limgrave",
       "pos": [
-        -1752,
-        1200
+        -3286,
+        3360
       ]
     },
     {
@@ -868,8 +870,8 @@
       "boss": "Yeti",
       "terrain": "surface",
       "pos": [
-        1570,
-        -1962
+        4175,
+        -5214
       ]
     },
     {
@@ -879,8 +881,8 @@
       "boss": "Sandworm",
       "terrain": "surface",
       "pos": [
-        888,
-        438
+        2823,
+        1888
       ]
     },
     {
@@ -890,8 +892,8 @@
       "boss": "Underworld Knight",
       "terrain": "underground",
       "pos": [
-        -1056,
-        -920
+        -3266,
+        -3460
       ]
     },
     {
@@ -901,8 +903,8 @@
       "boss": "Cryos",
       "terrain": "surface",
       "pos": [
-        946,
-        -1178
+        3239,
+        -4038
       ]
     },
     {
@@ -912,8 +914,8 @@
       "boss": "Emberbound",
       "terrain": "surface",
       "pos": [
-        -1088,
-        -1432
+        -3314,
+        -4228
       ]
     },
     {
@@ -923,8 +925,8 @@
       "boss": "Nightfall Invade",
       "terrain": "surface",
       "pos": [
-        -1358,
-        942
+        -2695,
+        2973
       ],
       "pad_radius": 220
     },
@@ -935,8 +937,8 @@
       "boss": "Nightfall Invade",
       "terrain": "surface",
       "pos": [
-        -1214,
-        1342
+        -2479,
+        3573
       ]
     }
   ],
@@ -1865,22 +1867,22 @@
   "landmarks": [
     {
       "region": "limgrave",
-      "structure": "eldenring_core:landmark/mega_castle",
+      "structure": "dungeons_arise:keep_kayra",
       "boss": "eldenring_core:godrick",
       "arena": [
-        -500,
-        1524
+        -1408,
+        3520
       ],
       "floor": "minecraft:mossy_stone_bricks",
       "trim": "minecraft:stone_brick_wall"
     },
     {
       "region": "liurnia",
-      "structure": "eldenring_core:landmark/dark_goth_castle",
+      "structure": "dungeons_arise:thornborn_towers",
       "boss": "eldenring_core:rennala",
       "arena": [
-        -1300,
-        -78
+        -3632,
+        -539
       ],
       "floor": "minecraft:dark_prismarine",
       "trim": "minecraft:blue_stained_glass"
@@ -1890,19 +1892,19 @@
       "structure": "eldenring_core:landmark/dragon_kings_fort",
       "boss": "eldenring_core:radahn",
       "arena": [
-        1150,
-        1170
+        3216,
+        2876
       ],
       "floor": "minecraft:red_sandstone",
       "trim": "minecraft:red_nether_bricks"
     },
     {
       "region": "altus",
-      "structure": "eldenring_core:landmark/prismatic_city",
+      "structure": "eldenring_core:landmark/leyndell_cathedral",
       "boss": "eldenring_core:morgott",
       "arena": [
-        100,
-        -898
+        288,
+        -3050
       ],
       "floor": "minecraft:smooth_sandstone",
       "trim": "minecraft:gold_block"
@@ -1912,8 +1914,8 @@
       "structure": "eldenring_core:landmark/volcano_manor",
       "boss": "eldenring_core:rykard",
       "arena": [
-        -1300,
-        -1488
+        -3632,
+        -4368
       ],
       "floor": "minecraft:magma_block",
       "trim": "minecraft:blackstone"
@@ -1923,8 +1925,8 @@
       "structure": "eldenring_core:landmark/giants_forge",
       "boss": "eldenring_core:fire_giant",
       "arena": [
-        1400,
-        -1641
+        3920,
+        -4787
       ],
       "floor": "minecraft:packed_ice",
       "trim": "minecraft:blue_ice"
@@ -1935,21 +1937,23 @@
       "boss": "eldenring_core:malenia",
       "arena": [
         0,
-        -2326
+        -6740
       ],
       "floor": "minecraft:calcite",
       "trim": "minecraft:cherry_leaves"
     },
     {
       "region": "endgame",
-      "structure": "eldenring_core:landmark/end_hub",
+      "structure": "eldenring_core:landmark/leyndell_cathedral",
       "boss": "eldenring_core:radagon",
       "arena": [
-        0,
-        -3210
+        288,
+        -3388
       ],
       "floor": "minecraft:end_stone_bricks",
-      "trim": "minecraft:obsidian"
+      "trim": "minecraft:obsidian",
+      "pad_region": "altus",
+      "end_portal": true
     }
   ],
   "biome_overrides": {
@@ -2091,30 +2095,8 @@
       "minecraft:grass_block": "minecraft:coarse_dirt"
     }
   },
-  "_readme_custom_landmarks": "custom_landmarks: công trình boss chính/phụ dựng từ schematic (scripts/landmark_tiles.py cắt thành ô 16x16). main=true thay công trình mod ở tâm vùng.",
+  "_readme_custom_landmarks": "custom_landmarks: công trình boss chính/phụ dựng từ schematic (scripts/landmark_tiles.py cắt thành ô 16x16). main=true thay công trình mod ở tâm vùng. stair=true: đảo bay, dựng cầu thang xoắn từ mặt đất lên mép đảo.",
   "custom_landmarks": [
-    {
-      "id": "mega_castle",
-      "file": "reference/schematics/Mega_castle-bloxelizer.litematic",
-      "region": "limgrave",
-      "main": true,
-      "source": "https://bloxelizer.com/schematics/mega-castle",
-      "pos": [
-        -500,
-        1200
-      ]
-    },
-    {
-      "id": "dark_goth_castle",
-      "file": "reference/schematics/DarkGothCastle-bloxelizer.litematic",
-      "region": "liurnia",
-      "main": true,
-      "source": "https://bloxelizer.com/schematics/castle-29",
-      "pos": [
-        -1300,
-        -250
-      ]
-    },
     {
       "id": "dragon_kings_fort",
       "file": "reference/schematics/Dragon_King's_Fort-bloxelizer.litematic",
@@ -2122,30 +2104,20 @@
       "main": true,
       "source": "https://bloxelizer.com/schematics/dragon-king-s-fort",
       "pos": [
-        1150,
-        950
-      ]
-    },
-    {
-      "id": "prismatic_city",
-      "file": "reference/schematics/Prismatic_City-bloxelizer.litematic",
-      "region": "altus",
-      "main": true,
-      "source": "https://bloxelizer.com/schematics/prismatic-city",
-      "pos": [
-        100,
-        -1150
-      ]
+        3216,
+        2656
+      ],
+      "stair": true
     },
     {
       "id": "leyndell_cathedral",
       "file": "modpack/overrides/config/worldedit/schematics/leyndell_cathedral.schem",
       "region": "altus",
-      "main": false,
+      "main": true,
       "source": "team (abfielder Cologne Cathedral)",
       "pos": [
-        510,
-        -1246
+        288,
+        -3216
       ]
     },
     {
@@ -2155,8 +2127,8 @@
       "main": true,
       "source": "team (abfielder Dark Fortress)",
       "pos": [
-        -1300,
-        -1600
+        -3632,
+        -4480
       ]
     },
     {
@@ -2167,29 +2139,7 @@
       "source": "team (abfielder Erdtree)",
       "pos": [
         0,
-        -2450
-      ]
-    },
-    {
-      "id": "stone_castle",
-      "file": "reference/schematics/Castle-bloxelizer.litematic",
-      "region": "limgrave",
-      "main": false,
-      "source": "https://bloxelizer.com/schematics/castle-37",
-      "pos": [
-        402,
-        1230
-      ]
-    },
-    {
-      "id": "deepslate_cathedral",
-      "file": "reference/schematics/Deepslate_Dark_Oak_Cathedral-bloxelizer.litematic",
-      "region": "liurnia",
-      "main": false,
-      "source": "https://bloxelizer.com/schematics/deepslate-dark-oak-catedral",
-      "pos": [
-        -634,
-        -160
+        -6864
       ]
     },
     {
@@ -2199,8 +2149,8 @@
       "main": false,
       "source": "bloxelizer.com God Tree (lá rừng/sồi tự nhuộm vàng theo biome Altus)",
       "pos": [
-        -274,
-        -1342
+        -273,
+        -3504
       ]
     },
     {
@@ -2210,8 +2160,8 @@
       "main": true,
       "source": "abfielder.com id=10310 (Curse Hawkwind In-Ground Forge)",
       "pos": [
-        1400,
-        -1750
+        3920,
+        -4896
       ]
     },
     {
@@ -2222,20 +2172,21 @@
       "lift": 90,
       "source": "bloxelizer.com Mythical Floating Island",
       "pos": [
-        -168,
-        -2662
-      ]
+        -252,
+        -7182
+      ],
+      "stair": true
     },
     {
       "id": "end_hub",
       "file": "reference/schematics/End_hub-bloxelizer.litematic",
-      "region": "ocean",
+      "region": "the_end",
       "main": false,
       "pos": [
-        0,
-        -3250
+        -40,
+        0
       ],
-      "y": 90,
+      "y": 40,
       "source": "https://bloxelizer.com/schematics/end-hub"
     }
   ],
@@ -2300,6 +2251,23 @@
     "ocean": {
       "common": "cataclysm:chests/abandoned",
       "rare": "cataclysm:chests/acropolis_treasure"
+    },
+    "the_end": {
+      "common": "cataclysm:chests/abandoned_treasure",
+      "rare": "cataclysm:chests/acropolis_treasure"
     }
-  }
+  },
+  "_readme_disabled_loot_modifiers": "disabled_loot_modifiers: loot modifier của mod bị tắt (ghi đè chance 0). endrem: mắt End chỉ lấy từ nhiệm vụ boss.",
+  "disabled_loot_modifiers": [
+    "endrem"
+  ],
+  "layout_tile": 65536,
+  "layout_scale_applied": {
+    "radius": 1.5,
+    "centre": 2.8
+  },
+  "_readme_disabled_placed_features": "disabled_placed_features: placed feature tắt hẳn (count 0). minecraft:end_spike: bỏ 10 cột obsidian để End Hub thay đảo chính.",
+  "disabled_placed_features": [
+    "minecraft:end_spike"
+  ]
 }

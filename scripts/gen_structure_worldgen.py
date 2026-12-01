@@ -45,12 +45,20 @@ VANILLA = {
 
 # --------------------------------------------------------------------------- biome layout
 # Python port of LandsBetweenBiomeSource#getNoiseBiome (surface part) used to pick positions.
-ELLIPSES = [("limgrave", -500, 1200, 1050, 850), ("caelid", 1150, 950, 950, 800), ("liurnia", -1300, -250, 950, 950),
-            ("altus", 100, -1150, 950, 800), ("gelmir", -1300, -1600, 780, 680), ("giants", 1400, -1750, 950, 820),
-            ("haligtree", 0, -2450, 680, 580)]
+def _layout():
+    """Region ellipses from scripts/structure_plan.json (the single source; Java reads them from the
+    dimension JSON "layout"), plus the wrap tile size ("layout_tile")."""
+    plan = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "structure_plan.json"), encoding="utf-8"))
+    ells = [(name, r["center"][0], r["center"][1], r["radius"][0], r["radius"][1])
+            for name, r in plan["regions"].items() if r.get("center")]
+    return ells, float(plan.get("layout_tile", 8192)), plan.get("wild", True)
 
 
-def wrap_tile(c, size=8192.0):
+ELLIPSES, TILE, WILD = _layout()
+
+
+def wrap_tile(c, size=None):
+    size = size or TILE
     half = size * 0.5
     s = math.fmod(c + half, size)
     if s < 0:
@@ -70,7 +78,7 @@ def region_at(x, z):
         s = 1.0 - math.sqrt(dx * dx + dz * dz)
         if s > best:
             best, chosen = s, name
-    coast = chosen in ("limgrave", "liurnia") and best < 0.065
+    coast = not WILD and chosen in ("limgrave", "liurnia") and best < 0.065   # no coast rim next to wild land
     return chosen, best, coast
 
 
@@ -162,6 +170,11 @@ def load_jars():
         for n in z.namelist():
             if n == "data/minecraft/worldgen/noise_settings/overworld.json":
                 TERRALITH_NOISE = sj(z.read(n))
+            if n == "data/minecraft/dimension/overworld.json" and m["slug"] == "terralith":
+                TERRALITH_BIOMES[:] = [sj(z.read(n))["generator"]["biome_source"]]
+            lm_ = re.match(r"data/([^/]+)/loot_modifiers/(.+)\.json$", n)
+            if lm_:
+                MOD_LOOT_MODIFIERS[f"{lm_.group(1)}:{lm_.group(2)}"] = sj(z.read(n))
             bm = re.match(r"data/([^/]+)/worldgen/biome/(.+)\.json$", n)
             if bm:
                 MOD_BIOMES[f"{bm.group(1)}:{bm.group(2)}"] = sj(z.read(n))
@@ -174,7 +187,9 @@ def load_jars():
 
 
 TERRALITH_NOISE = None
+TERRALITH_BIOMES = []  # Terralith's overworld multi_noise biome source (its ~95 biomes on its own climate)
 MOD_BIOMES = {}  # every biome JSON found in the pinned jars
+MOD_LOOT_MODIFIERS = {}  # every Forge global loot modifier JSON found in the pinned jars
 
 
 def data_path(kind, rid):
@@ -280,12 +295,13 @@ def main():
     for lm in plan.get("landmarks", []):
         ax, az = lm["arena"]
         cust = custom.get(lm["structure"].split("/", 1)[-1]) if lm["structure"].startswith("eldenring_core:landmark/") else None
-        if lm["region"] in regions and not (cust and ("y" in cust or cust.get("lift"))):
+        pad_reg = lm["region"] if lm["region"] in regions else lm.get("pad_region")   # endgame arena stands in Altus
+        if pad_reg in regions and not (cust and ("y" in cust or cust.get("lift"))):
             # arenas on a floating build stand on the build itself (heightmap), no ground pad
-            pads.append({"x": ax, "z": az, "y": max(66, regions[lm["region"]].get("lava_level", 0) + 3), "radius": 22})
+            pads.append({"x": ax, "z": az, "y": max(66, regions[pad_reg].get("lava_level", 0) + 3), "radius": 22})
         out[data_path("landmark_arenas", "eldenring_core:" + lm["region"])] = {
             "boss": lm["boss"], "x": ax, "z": az, "floor": lm["floor"], "trim": lm["trim"],
-            "landmark": lm["structure"]}
+            "landmark": lm["structure"], **({"end_portal": True} if lm.get("end_portal") else {})}
     noise = json.loads(json.dumps(TERRALITH_NOISE))
     router = noise["noise_router"]
     router["final_density"] = {"type": "eldenring_core:terrain_pads",
@@ -333,7 +349,8 @@ def main():
     patches = []
     for u in plan["unique"]:
         reg = regions.get(u["region"], {})
-        if not reg.get("biomes") or u.get("terrain", "surface") not in ("surface", "underground"):
+        sea = u["region"] == "ocean"   # with "wild" biomes the open sea is no longer ocean-biome everywhere
+        if not reg.get("biomes") or (u.get("terrain", "surface") not in ("surface", "underground") and not sea):
             continue
         biome = u.get("biome", reg["biomes"][0])
         if biome not in reg["biomes"]:
@@ -341,12 +358,22 @@ def main():
         radius = (u.get("pad_radius", 48) if u.get("terrain", "surface") == "surface" else 24) + 48 + 24
         patches.append({"x": u["pos"][0], "z": u["pos"][1], "radius": radius, "biome": biome})
     for cid, c in custom.items():
-        if c["region"] not in regions or not regions[c["region"]].get("biomes") or c["region"] == "ocean":
+        if c["region"] not in regions or not regions[c["region"]].get("biomes"):
             continue
         sx, _, sz = custom_index[cid]["size"]
         patches.append({"x": c["pos"][0], "z": c["pos"][1], "radius": max(sx, sz) // 2 + 60,
                         "biome": c.get("biome", regions[c["region"]]["biomes"][0])})
     dim["generator"]["biome_source"]["patches"] = patches
+    dim["generator"]["biome_source"]["layout"] = [{"name": n, "x": x, "z": z, "rx": rx, "rz": rz} for n, x, z, rx, rz in ELLIPSES]
+    dim["generator"]["biome_source"]["tile"] = TILE
+    # Land outside the seven regions follows the climate noise (Terralith's overworld parameter list)
+    # instead of carrying the "ocean" biome over dry hills. Plan "wild": false turns it off.
+    if plan.get("wild", True):
+        # Terralith's own biome list: the terrain here IS Terralith's noise, so its biomes fit the land.
+        dim["generator"]["biome_source"]["wild"] = (TERRALITH_BIOMES[0] if TERRALITH_BIOMES else
+                                                    {"type": "minecraft:multi_noise", "preset": "minecraft:overworld"})
+    else:
+        dim["generator"]["biome_source"].pop("wild", None)
     # Region biome layout (main / sub1 / sub2 / cave) comes from the plan too.
     for name, reg in regions.items():
         for b in list(reg.get("biomes", [])) + ([reg["cave"]] if reg.get("cave") else []):
@@ -374,6 +401,22 @@ def main():
                 steps.append([])
             steps[int(step)] = list(steps[int(step)]) + [i for i in ids if i not in steps[int(step)]]
         out[data_path("worldgen/biome", biome)] = b
+    # Plan "disabled_placed_features": the placed feature is kept but never placed (count 0).
+    for fid in plan.get("disabled_placed_features", []):
+        out[data_path("worldgen/placed_feature", fid)] = {"feature": fid, "placement": [{"type": "minecraft:count", "count": 0}]}
+    # Plan "disabled_loot_modifiers" (namespace prefixes or ids): a copy with a 0% chance condition, so
+    # e.g. End Remastered eyes no longer drop from vanilla chests/mobs and only come from the boss quests.
+    off = plan.get("disabled_loot_modifiers", [])
+    n_off = 0
+    for mid, mod in sorted(MOD_LOOT_MODIFIERS.items()):
+        if mod is None or not any(mid == o or mid.startswith(o.rstrip(":") + ":") for o in off):
+            continue
+        copy = dict(mod)
+        copy["conditions"] = [{"condition": "minecraft:random_chance", "chance": 0.0}]
+        out[data_path("loot_modifiers", mid)] = copy
+        n_off += 1
+    if off:
+        log.append(f"  {n_off} loot modifier bị tắt ({', '.join(off)})")
     for region, palette in plan.get("region_palettes", {}).items():
         out[data_path("region_palettes", "eldenring_core:" + region)] = {"replace": palette}
     for fid, f in plan.get("features", {}).items():
@@ -454,7 +497,8 @@ def main():
     for cid, c in custom.items():
         sx, _, sz = custom_index[cid]["size"]
         st = {"type": "eldenring_core:landmark", "landmark": cid,
-              "biomes": "#minecraft:is_ocean" if c["region"] == "ocean" else "#eldenring_core:region/" + c["region"],
+              "biomes": {"ocean": "#minecraft:is_ocean", "the_end": "#minecraft:is_end"}.get(
+                  c["region"], "#eldenring_core:region/" + c["region"]),
               "step": "surface_structures", "spawn_overrides": {}, "terrain_adaptation": "none"}
         st.update({k: c[k] for k in ("y", "lift") if k in c})
         out[data_path("worldgen/structure", "eldenring_core:landmark/" + cid)] = st
@@ -462,7 +506,8 @@ def main():
             "structures": [{"structure": "eldenring_core:landmark/" + cid, "weight": 1}],
             "placement": {"type": "eldenring_core:fixed", "positions": [c["pos"]],
                           "salt": int(hashlib.md5(cid.encode()).hexdigest()[:7], 16),
-                          "exclusion_chunks": int(math.hypot(sx, sz) / 2 + 15) // 16 + 4}}  # half-diagonal: corners too
+                          "exclusion_chunks": int(math.hypot(sx, sz) / 2 + 15) // 16 + 4,  # half-diagonal: corners too
+                          **({"any_dimension": True} if c["region"] == "the_end" else {})}}
     log.append(f"  {len(custom)} công trình schematic: " + ", ".join(f"{k}@{v['pos']}" for k, v in custom.items()))
 
     # Old repo overrides of shared tags that every user now bypasses.

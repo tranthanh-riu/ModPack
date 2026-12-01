@@ -40,11 +40,11 @@
 		}
 		{
 			id: "15A01D4D46448FDF"
-			title: "Khám phá Học viện Raya Lucaria"
+			title: "Khám phá Học viện Raya Lucaria (Thornborn Towers)"
 			x: 2.5d
 			y: 0.0d
 			description: [
-				"Công trình chính của vùng, tọa độ khoảng X -1300, Z -250."
+				"Công trình chính của vùng, tọa độ khoảng X -3632, Z -704."
 				"Bên trong có nhiều rương loot."
 			]
 			dependencies: [
@@ -54,7 +54,7 @@
 				{
 					id: "3361D793C6C3A64F"
 					type: "structure"
-					structure: "eldenring_core:landmark/dark_goth_castle"
+					structure: "dungeons_arise:thornborn_towers"
 				}
 			]
 			rewards: [
@@ -80,8 +80,8 @@
 			x: 5.0d
 			y: 0.0d
 			description: [
-				"Boss chính của Liurnia of the Lakes. Đấu trường ở X -1300, Z -78."
-				"Hạ boss này để mở vùng tiếp theo."
+				"Boss chính của Liurnia of the Lakes. Đấu trường ở X -3632, Z -539."
+				"Phần thưởng có 1 Great Rune (mắt End). Hạ boss này để mở vùng tiếp theo."
 			]
 			dependencies: [
 				"15A01D4D46448FDF"
@@ -100,6 +100,15 @@
 					type: "item"
 					item: {
 						id: "eldenring_core:dark_moon_greatsword"
+						Count: 1
+					}
+					count: 1
+				}
+				{
+					id: "1696D7602FF02263"
+					type: "item"
+					item: {
+						id: "endrem:magical_eye"
 						Count: 1
 					}
 					count: 1
@@ -128,7 +137,7 @@
 			x: -1.0d
 			y: 2.5d
 			description: [
-				"Boss phụ (không bắt buộc), trên mặt đất, khoảng X -1514, Z 112."
+				"Boss phụ (không bắt buộc), trên mặt đất, khoảng X -3953, Z -161."
 			]
 			dependencies: [
 				"645AC21CB73842BC"
@@ -166,7 +175,7 @@
 			x: 0.5d
 			y: 2.5d
 			description: [
-				"Boss phụ (không bắt buộc), trên mặt đất, khoảng X -938, Z -464."
+				"Boss phụ (không bắt buộc), trên mặt đất, khoảng X -3089, Z -1025."
 			]
 			dependencies: [
 				"645AC21CB73842BC"
@@ -204,7 +213,7 @@
 			x: 2.0d
 			y: 2.5d
 			description: [
-				"Boss phụ (không bắt buộc), trên mặt đất, khoảng X -2408, Z -250."
+				"Boss phụ (không bắt buộc), trên mặt đất, khoảng X -5294, Z -704. Phần thưởng có 1 Great Rune (mắt End)."
 			]
 			dependencies: [
 				"645AC21CB73842BC"
@@ -218,6 +227,15 @@
 				}
 			]
 			rewards: [
+				{
+					id: "46C0C476EDD36489"
+					type: "item"
+					item: {
+						id: "endrem:exotic_eye"
+						Count: 1
+					}
+					count: 1
+				}
 				{
 					id: "4E956C40BE785860"
 					type: "item"
@@ -242,7 +260,7 @@
 			x: 3.5d
 			y: 2.5d
 			description: [
-				"Boss phụ (không bắt buộc), trên mặt đất, khoảng X -1642, Z -928."
+				"Boss phụ (không bắt buộc), trên mặt đất, khoảng X -4145, Z -1721."
 			]
 			dependencies: [
 				"645AC21CB73842BC"

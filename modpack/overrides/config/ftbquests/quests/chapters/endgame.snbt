@@ -9,82 +9,148 @@
 	default_hide_dependency_lines: false
 	quests: [
 		{
-			id: "4F66CC4461740C28"
-			title: "Đặt chân tới The Elden Throne"
+			id: "3097CC1B64D08405"
+			title: "Thu thập 12 Great Rune"
 			x: 0.0d
 			y: 0.0d
 			description: [
-				"Trận cuối: Radagon of the Golden Order."
-				""
-				"Mục tiêu: đi tới vùng này."
+				"12 con mắt của End Remastered là Great Rune của Lands Between: mỗi boss chính một mắt,"
+				"thêm Ignis, The Harbinger, The Leviathan, Maledictus và Scylla."
+				"Đặt đủ 12 mắt vào khung cổng trong đấu trường Elden Throne (phía bắc Leyndell) để mở The End."
 			]
 			dependencies: [
 				"24C8BF8F96376DB6"
 			]
 			tasks: [
 				{
-					id: "591E78DED749B832"
-					type: "structure"
-					structure: "eldenring_core:landmark/end_hub"
+					id: "768A729822535018"
+					type: "item"
+					item: {
+						id: "endrem:rogue_eye"
+						Count: 1
+					}
+					count: 1
+				}
+				{
+					id: "5664D6ED2FA355FF"
+					type: "item"
+					item: {
+						id: "endrem:magical_eye"
+						Count: 1
+					}
+					count: 1
+				}
+				{
+					id: "2272D13B3D950D71"
+					type: "item"
+					item: {
+						id: "endrem:old_eye"
+						Count: 1
+					}
+					count: 1
+				}
+				{
+					id: "7EDC6E18884F50D4"
+					type: "item"
+					item: {
+						id: "endrem:corrupted_eye"
+						Count: 1
+					}
+					count: 1
+				}
+				{
+					id: "2CDA35F3AB94B7D3"
+					type: "item"
+					item: {
+						id: "endrem:nether_eye"
+						Count: 1
+					}
+					count: 1
+				}
+				{
+					id: "075BAFE7AF4CF638"
+					type: "item"
+					item: {
+						id: "endrem:cold_eye"
+						Count: 1
+					}
+					count: 1
+				}
+				{
+					id: "09B71B83E89BEC1C"
+					type: "item"
+					item: {
+						id: "endrem:evil_eye"
+						Count: 1
+					}
+					count: 1
+				}
+				{
+					id: "650DCA8B6D9AC57A"
+					type: "item"
+					item: {
+						id: "endrem:cursed_eye"
+						Count: 1
+					}
+					count: 1
+				}
+				{
+					id: "08C683E8CB063F5D"
+					type: "item"
+					item: {
+						id: "endrem:lost_eye"
+						Count: 1
+					}
+					count: 1
+				}
+				{
+					id: "1880A70318E7092B"
+					type: "item"
+					item: {
+						id: "endrem:exotic_eye"
+						Count: 1
+					}
+					count: 1
+				}
+				{
+					id: "7C9CBEF7C958A536"
+					type: "item"
+					item: {
+						id: "endrem:undead_eye"
+						Count: 1
+					}
+					count: 1
+				}
+				{
+					id: "623CD436E54165DD"
+					type: "item"
+					item: {
+						id: "endrem:guardian_eye"
+						Count: 1
+					}
+					count: 1
 				}
 			]
 			rewards: [
 				{
-					id: "367BB890F37964B3"
+					id: "499C8577AB8F6C15"
 					type: "xp_levels"
-					xp_levels: 9
+					xp_levels: 20
 				}
 			]
 			shape: "hexagon"
 			size: 1.5d
 		}
 		{
-			id: "6E6B3B5339AE6A8F"
-			title: "Khám phá Điện thờ cuối cùng"
+			id: "62A152DECD2EA293"
+			title: "Hạ Radagon of the Golden Order"
 			x: 2.5d
 			y: 0.0d
 			description: [
-				"Công trình chính của vùng, tọa độ khoảng X 0, Z -3250."
-				"Bên trong có nhiều rương loot."
+				"Elden Throne, X 288, Z -3388 (phía bắc Leyndell, Altus)."
 			]
 			dependencies: [
-				"4F66CC4461740C28"
-			]
-			tasks: [
-				{
-					id: "0B201F745339842A"
-					type: "structure"
-					structure: "eldenring_core:landmark/end_hub"
-				}
-			]
-			rewards: [
-				{
-					id: "2F43649A7F9CAC5C"
-					type: "item"
-					item: {
-						id: "eldenring_core:smithing_stone"
-						Count: 1
-					}
-					count: 18
-				}
-				{
-					id: "2FB1A7F2340E583B"
-					type: "xp_levels"
-					xp_levels: 10
-				}
-			]
-		}
-		{
-			id: "62A152DECD2EA293"
-			title: "Hạ Radagon of the Golden Order"
-			x: 5.0d
-			y: 0.0d
-			description: [
-				"Boss chính của The Elden Throne. Đấu trường ở X 0, Z -3210."
-				"Hạ boss này để mở vùng tiếp theo."
-			]
-			dependencies: [
-				"6E6B3B5339AE6A8F"
+				"3097CC1B64D08405"
 			]
 			tasks: [
 				{
@@ -105,18 +171,99 @@
 					count: 1
 				}
 				{
-					id: "4ADB21E649792933"
+					id: "345E07E9048F11B0"
+					type: "xp_levels"
+					xp_levels: 30
+				}
+			]
+			shape: "gear"
+			size: 2.0d
+		}
+		{
+			id: "4A64B476E737F087"
+			title: "Bước qua cổng The End"
+			x: 5.0d
+			y: 0.0d
+			description: [
+				"Cổng mở khi cả 12 khung đều có mắt."
+			]
+			dependencies: [
+				"3097CC1B64D08405"
+			]
+			tasks: [
+				{
+					id: "4A8C1A3AFFC22984"
+					type: "dimension"
+					dimension: "minecraft:the_end"
+				}
+			]
+			rewards: [
+				{
+					id: "29F1D791E0B88B06"
+					type: "xp_levels"
+					xp_levels: 10
+				}
+			]
+		}
+		{
+			id: "3C98557A5EAFFA9C"
+			title: "Khám phá End Hub"
+			x: 7.5d
+			y: 0.0d
+			description: [
+				"End Hub là đảo chính của The End: rồng xuất hiện và đậu trên cổng ra ở giữa thành phố."
+			]
+			dependencies: [
+				"4A64B476E737F087"
+			]
+			tasks: [
+				{
+					id: "0BF06592E4E762C1"
+					type: "structure"
+					structure: "eldenring_core:landmark/end_hub"
+				}
+			]
+			rewards: [
+				{
+					id: "12EE715B1975109A"
 					type: "item"
 					item: {
 						id: "eldenring_core:somber_smithing_stone"
 						Count: 1
 					}
-					count: 5
+					count: 6
 				}
 				{
-					id: "345E07E9048F11B0"
+					id: "43C48A8DB5941C4F"
 					type: "xp_levels"
-					xp_levels: 22
+					xp_levels: 10
+				}
+			]
+		}
+		{
+			id: "54E89F5129A52559"
+			title: "Hạ Ender Dragon"
+			x: 10.0d
+			y: 0.0d
+			description: [
+				"Kết thúc hành trình."
+			]
+			dependencies: [
+				"4A64B476E737F087"
+			]
+			tasks: [
+				{
+					id: "7193304A924EA326"
+					type: "kill"
+					entity: "minecraft:ender_dragon"
+					value: 1
+				}
+			]
+			rewards: [
+				{
+					id: "1028926AFF5DD59E"
+					type: "xp_levels"
+					xp_levels: 50
 				}
 			]
 			shape: "gear"

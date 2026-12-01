@@ -1,6 +1,8 @@
 {
   "variants": {
-    "open=false": { "model": "eldenring_core:block/fog_gate" },
-    "open=true": { "model": "eldenring_core:block/fog_gate_open" }
+    "axis=x,open=false": { "model": "eldenring_core:block/fog_gate" },
+    "axis=z,open=false": { "model": "eldenring_core:block/fog_gate_ew" },
+    "axis=x,open=true": { "model": "eldenring_core:block/fog_gate_open" },
+    "axis=z,open=true": { "model": "eldenring_core:block/fog_gate_open" }
   }
 }

@@ -44,7 +44,7 @@
 			x: 2.5d
 			y: 0.0d
 			description: [
-				"Công trình chính của vùng, tọa độ khoảng X 1150, Z 950."
+				"Công trình chính của vùng, tọa độ khoảng X 3216, Z 2656."
 				"Bên trong có nhiều rương loot."
 			]
 			dependencies: [
@@ -80,8 +80,8 @@
 			x: 5.0d
 			y: 0.0d
 			description: [
-				"Boss chính của Caelid. Đấu trường ở X 1150, Z 1170."
-				"Hạ boss này để mở vùng tiếp theo."
+				"Boss chính của Caelid. Đấu trường ở X 3216, Z 2876."
+				"Phần thưởng có 1 Great Rune (mắt End). Hạ boss này để mở vùng tiếp theo."
 			]
 			dependencies: [
 				"0D9C5825E5CAE0EF"
@@ -100,6 +100,15 @@
 					type: "item"
 					item: {
 						id: "eldenring_core:starscourge_greatsword"
+						Count: 1
+					}
+					count: 1
+				}
+				{
+					id: "71BB00C3000F5C59"
+					type: "item"
+					item: {
+						id: "endrem:old_eye"
 						Count: 1
 					}
 					count: 1
@@ -128,7 +137,7 @@
 			x: -1.0d
 			y: 2.5d
 			description: [
-				"Boss phụ (không bắt buộc), trên mặt đất, khoảng X 1208, Z 534."
+				"Boss phụ (không bắt buộc), trên mặt đất, khoảng X 3303, Z 2032."
 			]
 			dependencies: [
 				"4D8DED7474B430A5"
@@ -166,7 +175,7 @@
 			x: 0.5d
 			y: 2.5d
 			description: [
-				"Boss phụ (không bắt buộc), trên mặt đất, khoảng X 1208, Z 1366."
+				"Boss phụ (không bắt buộc), trên mặt đất, khoảng X 3303, Z 3280."
 			]
 			dependencies: [
 				"4D8DED7474B430A5"
@@ -204,7 +213,7 @@
 			x: 2.0d
 			y: 2.5d
 			description: [
-				"Boss phụ (không bắt buộc), trên mặt đất, khoảng X 776, Z 758."
+				"Boss phụ (không bắt buộc), trên mặt đất, khoảng X 2655, Z 2368."
 			]
 			dependencies: [
 				"4D8DED7474B430A5"
@@ -242,7 +251,7 @@
 			x: 3.5d
 			y: 2.5d
 			description: [
-				"Dungeon phụ (không bắt buộc), trên mặt đất, khoảng X 1560, Z 854."
+				"Dungeon phụ (không bắt buộc), trên mặt đất, khoảng X 3831, Z 2512."
 			]
 			dependencies: [
 				"4D8DED7474B430A5"
@@ -279,7 +288,7 @@
 			x: 5.0d
 			y: 2.5d
 			description: [
-				"Boss phụ (không bắt buộc), dưới lòng đất, khoảng X 1464, Z 1686."
+				"Boss phụ (không bắt buộc), dưới lòng đất, khoảng X 3687, Z 3760."
 			]
 			dependencies: [
 				"4D8DED7474B430A5"
@@ -317,7 +326,7 @@
 			x: 6.5d
 			y: 2.5d
 			description: [
-				"Boss phụ (không bắt buộc), trên mặt đất, khoảng X 888, Z 438."
+				"Boss phụ (không bắt buộc), trên mặt đất, khoảng X 2823, Z 1888."
 			]
 			dependencies: [
 				"4D8DED7474B430A5"
