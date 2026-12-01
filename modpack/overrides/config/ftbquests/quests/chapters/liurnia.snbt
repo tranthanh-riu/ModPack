@@ -1,0 +1,278 @@
+{
+	id: "3A25B949571DA901"
+	group: ""
+	order_index: 1
+	filename: "liurnia"
+	title: "Liurnia of the Lakes"
+	icon: "eldenring_core:moonveil"
+	default_quest_shape: ""
+	default_hide_dependency_lines: false
+	quests: [
+		{
+			id: "645AC21CB73842BC"
+			title: "Đặt chân tới Liurnia of the Lakes"
+			x: 0.0d
+			y: 0.0d
+			description: [
+				"Hồ nước dưới ánh trăng, học viện Raya Lucaria và Rennala."
+				""
+				"Mục tiêu: đi tới vùng này."
+			]
+			dependencies: [
+				"47B14F54C1932678"
+			]
+			tasks: [
+				{
+					id: "704F806E6791AA15"
+					type: "biome"
+					biome: "#eldenring_core:region/liurnia"
+				}
+			]
+			rewards: [
+				{
+					id: "6545DE0C136E4FF3"
+					type: "xp_levels"
+					xp_levels: 3
+				}
+			]
+			shape: "hexagon"
+			size: 1.5d
+		}
+		{
+			id: "15A01D4D46448FDF"
+			title: "Khám phá Học viện Raya Lucaria"
+			x: 2.5d
+			y: 0.0d
+			description: [
+				"Công trình chính của vùng, tọa độ khoảng X -1300, Z -250."
+				"Bên trong có nhiều rương loot."
+			]
+			dependencies: [
+				"645AC21CB73842BC"
+			]
+			tasks: [
+				{
+					id: "3361D793C6C3A64F"
+					type: "structure"
+					structure: "eldenring_core:landmark/dark_goth_castle"
+				}
+			]
+			rewards: [
+				{
+					id: "41BF52500A82D2BB"
+					type: "item"
+					item: {
+						id: "eldenring_core:smithing_stone"
+						Count: 1
+					}
+					count: 6
+				}
+				{
+					id: "628CBEF0A7320420"
+					type: "xp_levels"
+					xp_levels: 4
+				}
+			]
+		}
+		{
+			id: "60C233C2A73DA477"
+			title: "Hạ Rennala, Queen of the Full Moon"
+			x: 5.0d
+			y: 0.0d
+			description: [
+				"Boss chính của Liurnia of the Lakes. Đấu trường ở X -1300, Z -78."
+				"Hạ boss này để mở vùng tiếp theo."
+			]
+			dependencies: [
+				"15A01D4D46448FDF"
+			]
+			tasks: [
+				{
+					id: "72366147DC8F59DE"
+					type: "kill"
+					entity: "eldenring_core:rennala"
+					value: 1
+				}
+			]
+			rewards: [
+				{
+					id: "77988F43ED7EF952"
+					type: "item"
+					item: {
+						id: "eldenring_core:dark_moon_greatsword"
+						Count: 1
+					}
+					count: 1
+				}
+				{
+					id: "00BA88124BCC3D98"
+					type: "item"
+					item: {
+						id: "eldenring_core:somber_smithing_stone"
+						Count: 1
+					}
+					count: 2
+				}
+				{
+					id: "17E278A61C884BC8"
+					type: "xp_levels"
+					xp_levels: 10
+				}
+			]
+			shape: "gear"
+			size: 2.0d
+		}
+		{
+			id: "5A486D552EB4CBA1"
+			title: "Hạ Night Lich"
+			x: -1.0d
+			y: 2.5d
+			description: [
+				"Boss phụ (không bắt buộc), trên mặt đất, khoảng X -1514, Z 112."
+			]
+			dependencies: [
+				"645AC21CB73842BC"
+			]
+			tasks: [
+				{
+					id: "2C4C2982C5B13456"
+					type: "kill"
+					entity: "bosses_of_mass_destruction:lich"
+					value: 1
+				}
+			]
+			rewards: [
+				{
+					id: "4E3C60B7DA674A5C"
+					type: "item"
+					item: {
+						id: "eldenring_core:smithing_stone"
+						Count: 1
+					}
+					count: 3
+				}
+				{
+					id: "656B5A3D7C2FDB94"
+					type: "xp_levels"
+					xp_levels: 4
+				}
+			]
+			shape: "diamond"
+			optional: true
+		}
+		{
+			id: "3733E1615BBFC280"
+			title: "Hạ Ender Guardian"
+			x: 0.5d
+			y: 2.5d
+			description: [
+				"Boss phụ (không bắt buộc), trên mặt đất, khoảng X -938, Z -464."
+			]
+			dependencies: [
+				"645AC21CB73842BC"
+			]
+			tasks: [
+				{
+					id: "5D00E527E5806BA4"
+					type: "kill"
+					entity: "cataclysm:ender_guardian"
+					value: 1
+				}
+			]
+			rewards: [
+				{
+					id: "5040A910C102FF45"
+					type: "item"
+					item: {
+						id: "eldenring_core:smithing_stone"
+						Count: 1
+					}
+					count: 3
+				}
+				{
+					id: "67C62FD1803334FA"
+					type: "xp_levels"
+					xp_levels: 4
+				}
+			]
+			shape: "diamond"
+			optional: true
+		}
+		{
+			id: "6214730971165F52"
+			title: "Hạ The Leviathan"
+			x: 2.0d
+			y: 2.5d
+			description: [
+				"Boss phụ (không bắt buộc), trên mặt đất, khoảng X -2408, Z -250."
+			]
+			dependencies: [
+				"645AC21CB73842BC"
+			]
+			tasks: [
+				{
+					id: "3530BE9A510379CA"
+					type: "kill"
+					entity: "cataclysm:the_leviathan"
+					value: 1
+				}
+			]
+			rewards: [
+				{
+					id: "4E956C40BE785860"
+					type: "item"
+					item: {
+						id: "eldenring_core:smithing_stone"
+						Count: 1
+					}
+					count: 3
+				}
+				{
+					id: "0E2CE325610AC057"
+					type: "xp_levels"
+					xp_levels: 4
+				}
+			]
+			shape: "diamond"
+			optional: true
+		}
+		{
+			id: "49AF7A602E5F476A"
+			title: "Hạ Ashlord, the Infernal Dragon"
+			x: 3.5d
+			y: 2.5d
+			description: [
+				"Boss phụ (không bắt buộc), trên mặt đất, khoảng X -1642, Z -928."
+			]
+			dependencies: [
+				"645AC21CB73842BC"
+			]
+			tasks: [
+				{
+					id: "7A680E7733AF5CE2"
+					type: "kill"
+					entity: "block_factorys_bosses:infernal_dragon"
+					value: 1
+				}
+			]
+			rewards: [
+				{
+					id: "4B290EDB31A3ED62"
+					type: "item"
+					item: {
+						id: "eldenring_core:smithing_stone"
+						Count: 1
+					}
+					count: 3
+				}
+				{
+					id: "45BA74C4CEB88D37"
+					type: "xp_levels"
+					xp_levels: 4
+				}
+			]
+			shape: "diamond"
+			optional: true
+		}
+	]
+}

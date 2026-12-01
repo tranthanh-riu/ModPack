@@ -8,30 +8,35 @@
   },
   "downfall": 0.3,
   "effects": {
-    "fog_color": 4009769,
+    "fog_color": 5904908,
     "foliage_color": 4075044,
     "grass_color": 4864558,
     "mood_sound": {
+      "sound": "minecraft:ambient.basalt_deltas.mood",
+      "tick_delay": 6000,
       "block_search_extent": 8,
-      "offset": 2,
-      "sound": "minecraft:ambient.cave",
-      "tick_delay": 6000
+      "offset": 2.0
     },
     "music": {
-      "max_delay": 24000,
+      "sound": "minecraft:music.nether.basalt_deltas",
       "min_delay": 12000,
-      "replace_current_music": false,
-      "sound": "minecraft:music.overworld.stony_peaks"
+      "max_delay": 24000,
+      "replace_current_music": false
     },
     "particle": {
       "options": {
         "type": "minecraft:white_ash"
       },
-      "probability": 0.06
+      "probability": 0.1
     },
-    "sky_color": 2827555,
+    "sky_color": 3804680,
     "water_color": 3877408,
-    "water_fog_color": 1970700
+    "water_fog_color": 1970700,
+    "ambient_sound": "minecraft:ambient.basalt_deltas.loop",
+    "additions_sound": {
+      "sound": "minecraft:ambient.basalt_deltas.additions",
+      "tick_chance": 0.0111
+    }
   },
   "features": [
     [

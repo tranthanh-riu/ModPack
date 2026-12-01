@@ -1,0 +1,18 @@
+{
+  "structures": [
+    {
+      "structure": "ember_and_icicle:emberbound_cathedral",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "eldenring_core:fixed",
+    "positions": [
+      [
+        -1088,
+        -1432
+      ]
+    ],
+    "salt": 126064144
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "replace": {
+    "minecraft:snow_block": "minecraft:terracotta",
+    "minecraft:snow": "minecraft:air",
+    "minecraft:powder_snow": "minecraft:terracotta",
+    "minecraft:ice": "minecraft:red_terracotta",
+    "minecraft:packed_ice": "minecraft:red_terracotta",
+    "minecraft:blue_ice": "minecraft:red_terracotta",
+    "minecraft:gray_concrete": "minecraft:brown_terracotta",
+    "minecraft:cyan_terracotta": "minecraft:red_terracotta",
+    "minecraft:oak_leaves": "minecraft:nether_wart_block",
+    "minecraft:spruce_leaves": "minecraft:nether_wart_block",
+    "minecraft:grass_block": "minecraft:coarse_dirt"
+  }
+}

@@ -38,6 +38,9 @@ import java.util.concurrent.ConcurrentHashMap;
  */
 public class RegionDifficultyManager {
     private static final String TAG_SCALED = "eldenring_region_scaled";
+    /** Elden Ring serif for the big region title (assets/eldenring_core/font/elden_heading.json). */
+    private static final net.minecraft.resources.ResourceLocation HEADING_FONT =
+            new net.minecraft.resources.ResourceLocation(com.eldenringcore.EldenRingCore.MOD_ID, "elden_heading");
     private static final Map<UUID, String> LAST_REGION = new ConcurrentHashMap<>();
 
     public record RegionProfile(
@@ -191,9 +194,19 @@ public class RegionDifficultyManager {
         if (!regionKey.equals(prev)) {
             player.connection.send(new ClientboundSetTitlesAnimationPacket(10, 55, 20));
             player.connection.send(new ClientboundSetTitleTextPacket(
-                    Component.literal(profile.displayName()).withStyle(profile.color(), ChatFormatting.BOLD)));
+                    Component.literal(profile.displayName()).withStyle(profile.color())
+                            .withStyle(s -> s.withFont(HEADING_FONT))));
+            // Short subtitle under the big title ("Tier IV · Núi Lửa Dung Nham"); the multipliers in the
+            // brackets go to the action bar so the subtitle fits small screens.
+            String sub = profile.subtitle();
+            int cut = sub.indexOf(" (");
+            String shortSub = (cut > 0 ? sub.substring(0, cut) : sub).replace(" — ", " · ");
             player.connection.send(new ClientboundSetSubtitleTextPacket(
-                    Component.literal(profile.subtitle()).withStyle(ChatFormatting.GRAY)));
+                    Component.literal(shortSub).withStyle(ChatFormatting.GRAY)));
+            if (cut > 0 && sub.endsWith(")")) {
+                player.connection.send(new net.minecraft.network.protocol.game.ClientboundSetActionBarTextPacket(
+                        Component.literal(sub.substring(cut + 2, sub.length() - 1)).withStyle(profile.color())));
+            }
             player.playSound(SoundEvents.AMBIENT_CAVE.get(), 0.7f, 0.85f);
         }
 

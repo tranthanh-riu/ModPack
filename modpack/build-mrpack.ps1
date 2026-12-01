@@ -18,8 +18,11 @@ $ourJar = Get-ChildItem (Join-Path $root 'build\libs') -Filter 'eldenring_core-*
     Sort-Object LastWriteTime -Descending | Select-Object -First 1
 if (-not $ourJar) { throw 'build/libs/eldenring_core-*.jar not found. Run .\gradlew.bat build first.' }
 
-$files = foreach ($m in $spec.mods) {
-    [ordered]@{
+$files = @()
+$bundled = @()   # CurseForge-only mods: .mrpack may not link forgecdn, so the jar ships in overrides/mods
+foreach ($m in $spec.mods) {
+    if ($m.source -eq 'curseforge') { $bundled += $m; continue }
+    $files += [ordered]@{
         path      = "mods/$($m.file)"
         hashes    = [ordered]@{ sha1 = $m.sha1; sha512 = $m.sha512 }
         env       = [ordered]@{ client = $m.client; server = $m.server }
@@ -47,6 +50,11 @@ try {
     $modsOut = Join-Path $stage 'overrides\mods'
     New-Item -ItemType Directory -Force -Path $modsOut | Out-Null
     Copy-Item $ourJar.FullName -Destination $modsOut
+    foreach ($m in $bundled) {
+        $jar = Join-Path $modsOut $m.file
+        Invoke-WebRequest -Uri $m.url -OutFile $jar -UseBasicParsing
+        if ((Get-FileHash $jar -Algorithm SHA1).Hash.ToLower() -ne $m.sha1) { throw "sha1 sai: $($m.file)" }
+    }
 
     $dist = Join-Path $packDir 'dist'
     New-Item -ItemType Directory -Force -Path $dist | Out-Null

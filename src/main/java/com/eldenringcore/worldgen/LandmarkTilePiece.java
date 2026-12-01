@@ -19,6 +19,7 @@ import net.minecraft.world.level.StructureManager;
 import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.entity.RandomizableContainerBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.chunk.ChunkGenerator;
 import net.minecraft.world.level.levelgen.structure.BoundingBox;
@@ -104,6 +105,13 @@ public class LandmarkTilePiece extends StructurePiece {
             p.set(bx + (v & 15), this.origin.getY() + (v >>> 8), bz + ((v >>> 4) & 15));
             if (chunkBox.isInside(p)) {
                 level.setBlock(p, palette[state[i]], 2);
+            }
+        }
+        // The few chests scripts/landmark_tiles.py kept get a loot table (Lootr then makes them per player).
+        for (LandmarkStructure.Loot loot : LandmarkStructure.index(this.landmark).map(LandmarkStructure.Index::loot).orElse(java.util.List.of())) {
+            p.set(this.origin.getX() + loot.x(), this.origin.getY() + loot.y(), this.origin.getZ() + loot.z());
+            if (chunkBox.isInside(p) && level.getBlockEntity(p) instanceof RandomizableContainerBlockEntity container) {
+                container.setLootTable(loot.table(), random.nextLong());
             }
         }
     }

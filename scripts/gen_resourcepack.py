@@ -4,7 +4,7 @@
 
 Output: modpack/overrides/config/openloader/resources/eldenring_style/ (Open Loader turns it on for
 every player). Everything is generated, do not edit the output by hand:
-  - font      : EB Garamond SemiBold (OFL, full Vietnamese) as the default game font, unifont fallback
+  - font      : vanilla pixel font for body text (the Elden serif is in the mod: eldenring_core:elden_heading)
   - GUI       : dark charcoal + aged-gold buttons/hotbar (drawn), parchment containers (vanilla
                 textures recoloured so the hard-coded dark title text stays readable), dark menu tile
   - title     : "THE LANDS BETWEEN" logo, panorama from the team concept art (docs/images/regions)
@@ -265,12 +265,11 @@ def build_lava():
 
 # --------------------------------------------------------------------------- font + pack
 def build_font():
-    shutil.copyfile(BODY_FONT, out_path("assets", "eldenring_style", "font", "eb_garamond.ttf"))
-    write_json({"providers": [
-        {"type": "reference", "id": "minecraft:include/space"},
-        {"type": "ttf", "file": "eldenring_style:eb_garamond.ttf", "shift": [0.0, 1.0], "size": 10.0, "oversample": 6.0},
-        {"type": "reference", "id": "minecraft:include/unifont"},
-    ]}, "assets", "minecraft", "font", "default.json")
+    """Body text stays on Minecraft's own pixel font: a thin serif TTF at 8-10 px blurs and is hard to
+    read (players' feedback), and big modpacks keep the vanilla font for chat/tooltips/menus.
+    The Elden Ring serif lives in the mod itself (eldenring_core:elden_title / elden_heading, Cinzel ->
+    EB Garamond for Vietnamese -> unifont) and is used only for large text the mod draws scaled up:
+    region title on entering a region, boss names, YOU DIED. So this pack no longer touches fonts."""
 
 
 def main():
@@ -280,7 +279,7 @@ def main():
             shutil.rmtree(p) if os.path.isdir(p) else os.remove(p)
     jar = zipfile.ZipFile(CLIENT_JAR)
     write_json({"pack": {"pack_format": 15,
-                         "description": "§6Elden Ring Core§r — giao diện, font"}}, "pack.mcmeta")
+                         "description": "§6Elden Ring Core§r — giao diện"}}, "pack.mcmeta")
     build_font()
     build_widgets(jar)
     n = build_containers(jar)
@@ -290,7 +289,7 @@ def main():
     with open(out_path("LICENSES.txt"), "w", encoding="utf-8", newline="\n") as f:
         f.write("EB Garamond, Cinzel: SIL Open Font License 1.1.\n"
                 "Container textures are recoloured Minecraft textures (Mojang); panorama from the team's concept art.\n")
-    print(f"eldenring_style: font, widgets, {n} container textures, title -> {os.path.relpath(OUT, ROOT)}")
+    print(f"eldenring_style: widgets, {n} container textures, title -> {os.path.relpath(OUT, ROOT)}")
 
 
 if __name__ == "__main__":

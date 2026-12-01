@@ -1,0 +1,18 @@
+{
+  "structures": [
+    {
+      "structure": "ember_and_icicle:cryos_technomantic_vault",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "eldenring_core:fixed",
+    "positions": [
+      [
+        946,
+        -1178
+      ]
+    ],
+    "salt": 54066279
+  }
+}

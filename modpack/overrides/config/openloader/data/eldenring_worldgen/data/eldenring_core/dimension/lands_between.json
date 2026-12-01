@@ -369,6 +369,78 @@
           "biome": "terralith:sakura_grove"
         },
         {
+          "x": -1136,
+          "z": -1880,
+          "radius": 96,
+          "biome": "terralith:volcanic_crater"
+        },
+        {
+          "x": -2048,
+          "z": -1592,
+          "radius": 96,
+          "biome": "terralith:volcanic_crater"
+        },
+        {
+          "x": 1464,
+          "z": 1686,
+          "radius": 96,
+          "biome": "biomesoplenty:wasteland"
+        },
+        {
+          "x": -24,
+          "z": -2182,
+          "radius": 120,
+          "biome": "terralith:sakura_grove"
+        },
+        {
+          "x": -1642,
+          "z": -928,
+          "radius": 120,
+          "biome": "terralith:moonlight_valley"
+        },
+        {
+          "x": 1570,
+          "z": -1962,
+          "radius": 120,
+          "biome": "terralith:frozen_cliffs"
+        },
+        {
+          "x": 888,
+          "z": 438,
+          "radius": 120,
+          "biome": "biomesoplenty:wasteland"
+        },
+        {
+          "x": -1056,
+          "z": -920,
+          "radius": 96,
+          "biome": "terralith:volcanic_crater"
+        },
+        {
+          "x": 946,
+          "z": -1178,
+          "radius": 120,
+          "biome": "terralith:frozen_cliffs"
+        },
+        {
+          "x": -1088,
+          "z": -1432,
+          "radius": 120,
+          "biome": "terralith:volcanic_crater"
+        },
+        {
+          "x": -1358,
+          "z": 942,
+          "radius": 292,
+          "biome": "terralith:highlands"
+        },
+        {
+          "x": -1214,
+          "z": 1342,
+          "radius": 120,
+          "biome": "terralith:highlands"
+        },
+        {
           "x": -500,
           "z": 1200,
           "radius": 324,

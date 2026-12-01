@@ -147,7 +147,10 @@ def load_jars():
     global TERRALITH_NOISE
     missing = []
     for m in mods:
-        jars = glob.glob(os.path.join(CACHE, m["project_id"], m["version_id"], "*", "*.jar"))
+        if m.get("source") == "curseforge":
+            jars = glob.glob(os.path.join(os.path.dirname(CACHE), "curse.maven", f'{m["slug"]}-{m["project_id"]}', m["version_id"], "*", "*.jar"))
+        else:
+            jars = glob.glob(os.path.join(CACHE, m["project_id"], m["version_id"], "*", "*.jar"))
         jars = [j for j in jars if not j.endswith("-sources.jar")]
         if not jars:
             # Epic Fight / GeckoLib are fetched by slug, client-only mods are skipped on runServer;
@@ -294,6 +297,34 @@ def main():
         "type": "eldenring_core:terrain_pads",
         "base": TERRALITH_NOISE["noise_router"]["initial_density_without_jaggedness"],
         "pads": pads, "threshold": 0.390625, "lift": 5}
+    # Underground layers (plan "underground_layers"): the stone of a region between min_y and max_y
+    # becomes another rock (Gelmir: a Nether-like underworld of netherrack, basalt and blackstone).
+    # Surface rules visit every default-block (stone) position, so this runs right after the bedrock
+    # rule and before the surface/deepslate rules; air, water and lava are never touched.
+    layer_rules = []
+    for region, layer in plan.get("underground_layers", {}).items():
+        reg = regions[region]
+        biomes = list(reg["biomes"]) + ([reg["cave"]] if reg.get("cave") else [])
+        def block(name):
+            return {"type": "minecraft:block", "result_state": {"Name": name}}
+        def noise_band(noise, lo, hi, name):
+            return {"type": "minecraft:condition", "if_true": {"type": "minecraft:noise_threshold", "noise": noise,
+                    "min_threshold": lo, "max_threshold": hi}, "then_run": block(name)}
+        def y_above(y):
+            return {"type": "minecraft:y_above", "anchor": {"absolute": y}, "surface_depth_multiplier": 0,
+                    "add_stone_depth": False}
+        seq = [noise_band(n, lo, hi, b) for n, lo, hi, b in layer.get("veins", [])]
+        seq.append(block(layer["block"]))
+        layer_rules.append({"type": "minecraft:condition",
+                            "if_true": {"type": "minecraft:biome", "biome_is": biomes},
+                            "then_run": {"type": "minecraft:condition", "if_true": y_above(layer["min_y"]),
+                                         "then_run": {"type": "minecraft:condition",
+                                                      "if_true": {"type": "minecraft:not", "invert": y_above(layer["max_y"] + 1)},
+                                                      "then_run": {"type": "minecraft:sequence", "sequence": seq}}}})
+    if layer_rules:
+        rules = noise["surface_rule"]["sequence"]
+        noise["surface_rule"]["sequence"] = rules[:1] + layer_rules + rules[1:]
+        log.append(f"  tầng ngầm: {', '.join(plan['underground_layers'])}")
     out[data_path("worldgen/noise_settings", "eldenring_core:lands_between")] = noise
     # Biome patches: the land around each landmark gets one biome of its region (plan field
     # "biome", default = the region's first biome), so the structure sits in a matching scene.
@@ -406,7 +437,9 @@ def main():
         salt = int(hashlib.md5(sid.encode()).hexdigest()[:7], 16)
         out[data_path("worldgen/structure_set", "eldenring_core:unique/" + sid.replace(":", "/"))] = {
             "structures": [{"structure": sid, "weight": 1}],
-            "placement": {"type": "eldenring_core:fixed", "positions": [u["pos"]], "salt": salt}}
+            "placement": {"type": "eldenring_core:fixed", "positions": [u["pos"]], "salt": salt,
+                          # wide builds (big pad) keep ordinary structures further away than the default 7 chunks
+                          **({"exclusion_chunks": u["pad_radius"] // 16 + 3} if u.get("pad_radius", 0) > 64 else {})}}
         touched.update(member.get(sid, []))
     for set_id in sorted(touched):
         repo_file = data_path("worldgen/structure_set", set_id)
@@ -429,7 +462,7 @@ def main():
             "structures": [{"structure": "eldenring_core:landmark/" + cid, "weight": 1}],
             "placement": {"type": "eldenring_core:fixed", "positions": [c["pos"]],
                           "salt": int(hashlib.md5(cid.encode()).hexdigest()[:7], 16),
-                          "exclusion_chunks": (max(sx, sz) // 2 + 15) // 16 + 3}}
+                          "exclusion_chunks": int(math.hypot(sx, sz) / 2 + 15) // 16 + 4}}  # half-diagonal: corners too
     log.append(f"  {len(custom)} công trình schematic: " + ", ".join(f"{k}@{v['pos']}" for k, v in custom.items()))
 
     # Old repo overrides of shared tags that every user now bypasses.

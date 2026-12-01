@@ -51,7 +51,9 @@ public final class RegionPalettes {
                     json.getAsJsonObject().getAsJsonObject("replace").entrySet().forEach(e -> {
                         Block from = ForgeRegistries.BLOCKS.getValue(new ResourceLocation(e.getKey()));
                         Block to = ForgeRegistries.BLOCKS.getValue(new ResourceLocation(e.getValue().getAsString()));
-                        if (from != null && to != null && from != Blocks.AIR && to != Blocks.AIR) {
+                        // Unknown ids resolve to air, so air is only accepted when written out on purpose (e.g. snow layers).
+                        boolean toAir = "minecraft:air".equals(e.getValue().getAsString());
+                        if (from != null && to != null && from != Blocks.AIR && (to != Blocks.AIR || toAir)) {
                             map.put(from, to);
                         }
                     });

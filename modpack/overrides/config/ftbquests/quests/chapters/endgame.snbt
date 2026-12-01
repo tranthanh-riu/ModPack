@@ -1,0 +1,126 @@
+{
+	id: "01B29647535B406C"
+	group: ""
+	order_index: 7
+	filename: "endgame"
+	title: "The Elden Throne"
+	icon: "eldenring_core:malikeths_black_blade"
+	default_quest_shape: ""
+	default_hide_dependency_lines: false
+	quests: [
+		{
+			id: "4F66CC4461740C28"
+			title: "Đặt chân tới The Elden Throne"
+			x: 0.0d
+			y: 0.0d
+			description: [
+				"Trận cuối: Radagon of the Golden Order."
+				""
+				"Mục tiêu: đi tới vùng này."
+			]
+			dependencies: [
+				"24C8BF8F96376DB6"
+			]
+			tasks: [
+				{
+					id: "591E78DED749B832"
+					type: "structure"
+					structure: "eldenring_core:landmark/end_hub"
+				}
+			]
+			rewards: [
+				{
+					id: "367BB890F37964B3"
+					type: "xp_levels"
+					xp_levels: 9
+				}
+			]
+			shape: "hexagon"
+			size: 1.5d
+		}
+		{
+			id: "6E6B3B5339AE6A8F"
+			title: "Khám phá Điện thờ cuối cùng"
+			x: 2.5d
+			y: 0.0d
+			description: [
+				"Công trình chính của vùng, tọa độ khoảng X 0, Z -3250."
+				"Bên trong có nhiều rương loot."
+			]
+			dependencies: [
+				"4F66CC4461740C28"
+			]
+			tasks: [
+				{
+					id: "0B201F745339842A"
+					type: "structure"
+					structure: "eldenring_core:landmark/end_hub"
+				}
+			]
+			rewards: [
+				{
+					id: "2F43649A7F9CAC5C"
+					type: "item"
+					item: {
+						id: "eldenring_core:smithing_stone"
+						Count: 1
+					}
+					count: 18
+				}
+				{
+					id: "2FB1A7F2340E583B"
+					type: "xp_levels"
+					xp_levels: 10
+				}
+			]
+		}
+		{
+			id: "62A152DECD2EA293"
+			title: "Hạ Radagon of the Golden Order"
+			x: 5.0d
+			y: 0.0d
+			description: [
+				"Boss chính của The Elden Throne. Đấu trường ở X 0, Z -3210."
+				"Hạ boss này để mở vùng tiếp theo."
+			]
+			dependencies: [
+				"6E6B3B5339AE6A8F"
+			]
+			tasks: [
+				{
+					id: "361C35FE25981306"
+					type: "kill"
+					entity: "eldenring_core:radagon"
+					value: 1
+				}
+			]
+			rewards: [
+				{
+					id: "44CECBA9CC1E1243"
+					type: "item"
+					item: {
+						id: "eldenring_core:malikeths_black_blade"
+						Count: 1
+					}
+					count: 1
+				}
+				{
+					id: "4ADB21E649792933"
+					type: "item"
+					item: {
+						id: "eldenring_core:somber_smithing_stone"
+						Count: 1
+					}
+					count: 5
+				}
+				{
+					id: "345E07E9048F11B0"
+					type: "xp_levels"
+					xp_levels: 22
+				}
+			]
+			shape: "gear"
+			size: 2.0d
+		}
+	]
+}

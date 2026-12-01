@@ -1,0 +1,164 @@
+{
+	id: "5F5F1D65F423E21E"
+	group: ""
+	order_index: 3
+	filename: "altus"
+	title: "Altus Plateau"
+	icon: "eldenring_core:sword_of_night_and_flame"
+	default_quest_shape: ""
+	default_hide_dependency_lines: false
+	quests: [
+		{
+			id: "0F1C73C625DBBBC3"
+			title: "Đặt chân tới Altus Plateau"
+			x: 0.0d
+			y: 0.0d
+			description: [
+				"Cao nguyên hoàng kim và kinh đô Leyndell của Morgott."
+				""
+				"Mục tiêu: đi tới vùng này."
+			]
+			dependencies: [
+				"2DFD84CFB415049C"
+			]
+			tasks: [
+				{
+					id: "204D6A02B1DBCDFD"
+					type: "biome"
+					biome: "#eldenring_core:region/altus"
+				}
+			]
+			rewards: [
+				{
+					id: "7CAB35AD37340FEC"
+					type: "xp_levels"
+					xp_levels: 5
+				}
+			]
+			shape: "hexagon"
+			size: 1.5d
+		}
+		{
+			id: "2FCA6AD0600EE61B"
+			title: "Khám phá Kinh đô Leyndell"
+			x: 2.5d
+			y: 0.0d
+			description: [
+				"Công trình chính của vùng, tọa độ khoảng X 100, Z -1150."
+				"Bên trong có nhiều rương loot."
+			]
+			dependencies: [
+				"0F1C73C625DBBBC3"
+			]
+			tasks: [
+				{
+					id: "007B0B02AEE1C10C"
+					type: "structure"
+					structure: "eldenring_core:landmark/prismatic_city"
+				}
+			]
+			rewards: [
+				{
+					id: "53A1B440A832564C"
+					type: "item"
+					item: {
+						id: "eldenring_core:smithing_stone"
+						Count: 1
+					}
+					count: 10
+				}
+				{
+					id: "0922EC872B870A10"
+					type: "xp_levels"
+					xp_levels: 6
+				}
+			]
+		}
+		{
+			id: "5D8E34D50A534AA8"
+			title: "Hạ Morgott, the Omen King"
+			x: 5.0d
+			y: 0.0d
+			description: [
+				"Boss chính của Altus Plateau. Đấu trường ở X 100, Z -898."
+				"Hạ boss này để mở vùng tiếp theo."
+			]
+			dependencies: [
+				"2FCA6AD0600EE61B"
+			]
+			tasks: [
+				{
+					id: "51679910BB7B7F30"
+					type: "kill"
+					entity: "eldenring_core:morgott"
+					value: 1
+				}
+			]
+			rewards: [
+				{
+					id: "775F2D47852FEAE4"
+					type: "item"
+					item: {
+						id: "eldenring_core:sword_of_night_and_flame"
+						Count: 1
+					}
+					count: 1
+				}
+				{
+					id: "700D5BCD00ADEB70"
+					type: "item"
+					item: {
+						id: "eldenring_core:somber_smithing_stone"
+						Count: 1
+					}
+					count: 3
+				}
+				{
+					id: "03FC1FBE3E5FA71F"
+					type: "xp_levels"
+					xp_levels: 14
+				}
+			]
+			shape: "gear"
+			size: 2.0d
+		}
+		{
+			id: "2F911DBB9D489311"
+			title: "Hạ The Harbinger"
+			x: -1.0d
+			y: 2.5d
+			description: [
+				"Boss phụ (không bắt buộc), dưới lòng đất, khoảng X 158, Z -1566."
+			]
+			dependencies: [
+				"0F1C73C625DBBBC3"
+			]
+			tasks: [
+				{
+					id: "12C58CD2FA23DD26"
+					type: "kill"
+					entity: "cataclysm:the_harbinger"
+					value: 1
+				}
+			]
+			rewards: [
+				{
+					id: "23C141481233AC54"
+					type: "item"
+					item: {
+						id: "eldenring_core:smithing_stone"
+						Count: 1
+					}
+					count: 5
+				}
+				{
+					id: "4F52975B44A6B45D"
+					type: "xp_levels"
+					xp_levels: 6
+				}
+			]
+			shape: "diamond"
+			optional: true
+		}
+	]
+}

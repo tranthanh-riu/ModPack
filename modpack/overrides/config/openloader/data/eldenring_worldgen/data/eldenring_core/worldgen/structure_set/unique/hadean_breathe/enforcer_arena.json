@@ -1,0 +1,18 @@
+{
+  "structures": [
+    {
+      "structure": "hadean_breathe:enforcer_arena",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "eldenring_core:fixed",
+    "positions": [
+      [
+        1464,
+        1686
+      ]
+    ],
+    "salt": 91679747
+  }
+}

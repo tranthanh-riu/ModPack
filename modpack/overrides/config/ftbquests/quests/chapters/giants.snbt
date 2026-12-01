@@ -1,0 +1,466 @@
+{
+	id: "4601BF616FE837E6"
+	group: ""
+	order_index: 5
+	filename: "giants"
+	title: "Mountaintops of the Giants"
+	icon: "eldenring_core:bolt_of_gransax"
+	default_quest_shape: ""
+	default_hide_dependency_lines: false
+	quests: [
+		{
+			id: "56909BA3B6B824C8"
+			title: "Đặt chân tới Mountaintops of the Giants"
+			x: 0.0d
+			y: 0.0d
+			description: [
+				"Đỉnh núi băng giá, bão tuyết và lò rèn của Fire Giant."
+				""
+				"Mục tiêu: đi tới vùng này."
+			]
+			dependencies: [
+				"175E831D04661438"
+			]
+			tasks: [
+				{
+					id: "62FB217689E0D550"
+					type: "biome"
+					biome: "#eldenring_core:region/giants"
+				}
+			]
+			rewards: [
+				{
+					id: "2CDD858265C286C9"
+					type: "xp_levels"
+					xp_levels: 7
+				}
+			]
+			shape: "hexagon"
+			size: 1.5d
+		}
+		{
+			id: "401051ED8CAA8217"
+			title: "Khám phá Lò rèn của Người khổng lồ"
+			x: 2.5d
+			y: 0.0d
+			description: [
+				"Công trình chính của vùng, tọa độ khoảng X 1400, Z -1750."
+				"Bên trong có nhiều rương loot."
+			]
+			dependencies: [
+				"56909BA3B6B824C8"
+			]
+			tasks: [
+				{
+					id: "1A75B5497515486C"
+					type: "structure"
+					structure: "eldenring_core:landmark/giants_forge"
+				}
+			]
+			rewards: [
+				{
+					id: "47E858E10C6D2D21"
+					type: "item"
+					item: {
+						id: "eldenring_core:smithing_stone"
+						Count: 1
+					}
+					count: 14
+				}
+				{
+					id: "697CF37BE5A17242"
+					type: "xp_levels"
+					xp_levels: 8
+				}
+			]
+		}
+		{
+			id: "4B447DEB1C860B3D"
+			title: "Hạ Fire Giant"
+			x: 5.0d
+			y: 0.0d
+			description: [
+				"Boss chính của Mountaintops of the Giants. Đấu trường ở X 1400, Z -1641."
+				"Hạ boss này để mở vùng tiếp theo."
+			]
+			dependencies: [
+				"401051ED8CAA8217"
+			]
+			tasks: [
+				{
+					id: "0D3E533F67296291"
+					type: "kill"
+					entity: "eldenring_core:fire_giant"
+					value: 1
+				}
+			]
+			rewards: [
+				{
+					id: "31F36DA2848D3422"
+					type: "item"
+					item: {
+						id: "eldenring_core:bolt_of_gransax"
+						Count: 1
+					}
+					count: 1
+				}
+				{
+					id: "5BBE2966F844DAC0"
+					type: "item"
+					item: {
+						id: "eldenring_core:somber_smithing_stone"
+						Count: 1
+					}
+					count: 4
+				}
+				{
+					id: "5B1DB8C6F02328D0"
+					type: "xp_levels"
+					xp_levels: 18
+				}
+			]
+			shape: "gear"
+			size: 2.0d
+		}
+		{
+			id: "60FD6FCBFFBC1926"
+			title: "Hạ Maledictus"
+			x: -1.0d
+			y: 2.5d
+			description: [
+				"Boss phụ (không bắt buộc), trên mặt đất, khoảng X 1106, Z -1450."
+			]
+			dependencies: [
+				"56909BA3B6B824C8"
+			]
+			tasks: [
+				{
+					id: "481D1430761FFBB6"
+					type: "kill"
+					entity: "cataclysm:maledictus"
+					value: 1
+				}
+			]
+			rewards: [
+				{
+					id: "3ECE47C912B66943"
+					type: "item"
+					item: {
+						id: "eldenring_core:smithing_stone"
+						Count: 1
+					}
+					count: 7
+				}
+				{
+					id: "51918E347949CF68"
+					type: "xp_levels"
+					xp_levels: 8
+				}
+			]
+			shape: "diamond"
+			optional: true
+		}
+		{
+			id: "28859E8B32BF71D8"
+			title: "Hạ Frostmaw"
+			x: 0.5d
+			y: 2.5d
+			description: [
+				"Boss phụ (không bắt buộc), trên mặt đất, khoảng X 1394, Z -2170."
+			]
+			dependencies: [
+				"56909BA3B6B824C8"
+			]
+			tasks: [
+				{
+					id: "571ADF7F5A6CBDD2"
+					type: "kill"
+					entity: "mowziesmobs:frostmaw"
+					value: 1
+				}
+			]
+			rewards: [
+				{
+					id: "416304F2784933B9"
+					type: "item"
+					item: {
+						id: "eldenring_core:smithing_stone"
+						Count: 1
+					}
+					count: 7
+				}
+				{
+					id: "0C826FBD70C559CE"
+					type: "xp_levels"
+					xp_levels: 8
+				}
+			]
+			shape: "diamond"
+			optional: true
+		}
+		{
+			id: "6534759547A73711"
+			title: "Hạ Tongbi, the Sculptor"
+			x: 2.0d
+			y: 2.5d
+			description: [
+				"Boss phụ (không bắt buộc), trên mặt đất, khoảng X 1810, Z -1658."
+			]
+			dependencies: [
+				"56909BA3B6B824C8"
+			]
+			tasks: [
+				{
+					id: "0EF4F02E5098EB5A"
+					type: "kill"
+					entity: "mowziesmobs:sculptor"
+					value: 1
+				}
+			]
+			rewards: [
+				{
+					id: "77E5774E992950DF"
+					type: "item"
+					item: {
+						id: "eldenring_core:smithing_stone"
+						Count: 1
+					}
+					count: 7
+				}
+				{
+					id: "233CF0750FA7AC17"
+					type: "xp_levels"
+					xp_levels: 8
+				}
+			]
+			shape: "diamond"
+			optional: true
+		}
+		{
+			id: "4E0F6A6016506B75"
+			title: "Hạ Scylla"
+			x: 3.5d
+			y: 2.5d
+			description: [
+				"Boss phụ (không bắt buộc), trên mặt đất, khoảng X 994, Z -1866."
+			]
+			dependencies: [
+				"56909BA3B6B824C8"
+			]
+			tasks: [
+				{
+					id: "653F4222CA8BDA88"
+					type: "kill"
+					entity: "cataclysm:scylla"
+					value: 1
+				}
+			]
+			rewards: [
+				{
+					id: "013E87033CC1D14E"
+					type: "item"
+					item: {
+						id: "eldenring_core:smithing_stone"
+						Count: 1
+					}
+					count: 7
+				}
+				{
+					id: "303088CFB1107671"
+					type: "xp_levels"
+					xp_levels: 8
+				}
+			]
+			shape: "diamond"
+			optional: true
+		}
+		{
+			id: "0A5813A40A4C80F6"
+			title: "Hạ Aptrgangr"
+			x: 5.0d
+			y: 2.5d
+			description: [
+				"Boss phụ (không bắt buộc), trên mặt đất, khoảng X 1522, Z -1338."
+			]
+			dependencies: [
+				"56909BA3B6B824C8"
+			]
+			tasks: [
+				{
+					id: "23D9A9C171DB45EE"
+					type: "kill"
+					entity: "cataclysm:aptrgangr"
+					value: 1
+				}
+			]
+			rewards: [
+				{
+					id: "257717553FD1032A"
+					type: "item"
+					item: {
+						id: "eldenring_core:smithing_stone"
+						Count: 1
+					}
+					count: 7
+				}
+				{
+					id: "5ABFEF2CDDA1A63C"
+					type: "xp_levels"
+					xp_levels: 8
+				}
+			]
+			shape: "diamond"
+			optional: true
+		}
+		{
+			id: "3A49B81C429D8909"
+			title: "Khám phá Abandoned Temple"
+			x: 6.5d
+			y: 2.5d
+			description: [
+				"Dungeon phụ (không bắt buộc), trên mặt đất, khoảng X 1810, Z -2090."
+			]
+			dependencies: [
+				"56909BA3B6B824C8"
+			]
+			tasks: [
+				{
+					id: "2E2420F125B7B597"
+					type: "structure"
+					structure: "cataclysm:abandoned_temple"
+				}
+			]
+			rewards: [
+				{
+					id: "0A94CC05FC24FD23"
+					type: "item"
+					item: {
+						id: "eldenring_core:smithing_stone"
+						Count: 1
+					}
+					count: 7
+				}
+				{
+					id: "4D692CF2D039AC14"
+					type: "xp_levels"
+					xp_levels: 8
+				}
+			]
+			shape: "diamond"
+			optional: true
+		}
+		{
+			id: "7E4BD5DBD00B8E0D"
+			title: "Khám phá Abandoned Village"
+			x: -1.0d
+			y: 4.0d
+			description: [
+				"Dungeon phụ (không bắt buộc), trên mặt đất, khoảng X 690, Z -1562."
+			]
+			dependencies: [
+				"56909BA3B6B824C8"
+			]
+			tasks: [
+				{
+					id: "02E34242A7A08D62"
+					type: "structure"
+					structure: "cataclysm:abandoned_village"
+				}
+			]
+			rewards: [
+				{
+					id: "113C5774C6BF06A0"
+					type: "item"
+					item: {
+						id: "eldenring_core:smithing_stone"
+						Count: 1
+					}
+					count: 7
+				}
+				{
+					id: "3BF650121040604D"
+					type: "xp_levels"
+					xp_levels: 8
+				}
+			]
+			shape: "diamond"
+			optional: true
+		}
+		{
+			id: "04E66A6553DBCFAF"
+			title: "Hạ Skor, the Yeti"
+			x: 0.5d
+			y: 4.0d
+			description: [
+				"Boss phụ (không bắt buộc), trên mặt đất, khoảng X 1570, Z -1962."
+			]
+			dependencies: [
+				"56909BA3B6B824C8"
+			]
+			tasks: [
+				{
+					id: "630D31EFC22F94C6"
+					type: "kill"
+					entity: "block_factorys_bosses:yeti"
+					value: 1
+				}
+			]
+			rewards: [
+				{
+					id: "4F1B6CF48A50770B"
+					type: "item"
+					item: {
+						id: "eldenring_core:smithing_stone"
+						Count: 1
+					}
+					count: 7
+				}
+				{
+					id: "6FF0D13005C30A37"
+					type: "xp_levels"
+					xp_levels: 8
+				}
+			]
+			shape: "diamond"
+			optional: true
+		}
+		{
+			id: "7675048D629F711D"
+			title: "Hạ Ice Sentinel"
+			x: 2.0d
+			y: 4.0d
+			description: [
+				"Boss phụ (không bắt buộc), trên mặt đất, khoảng X 946, Z -1178."
+			]
+			dependencies: [
+				"56909BA3B6B824C8"
+			]
+			tasks: [
+				{
+					id: "0F404C9435F6F6DD"
+					type: "kill"
+					entity: "ember_and_icicle:ice_sentinel"
+					value: 1
+				}
+			]
+			rewards: [
+				{
+					id: "656499EF1D230627"
+					type: "item"
+					item: {
+						id: "eldenring_core:smithing_stone"
+						Count: 1
+					}
+					count: 7
+				}
+				{
+					id: "39207F7E356F2418"
+					type: "xp_levels"
+					xp_levels: 8
+				}
+			]
+			shape: "diamond"
+			optional: true
+		}
+	]
+}

@@ -201,7 +201,7 @@ class World:
             if not hm or not secs:
                 continue
             miny = min(secs) * 16
-            heights = unpack(hm, 9, 256)
+            heights = unpack(hm, 64 // -(-256 // len(hm)), 256)  # 9 bits at height 384, 10 at 512
             cache = {}
             for i, h in enumerate(heights):
                 y = h + miny - 1
@@ -397,7 +397,11 @@ def render(world, row, path, half=80, scale=3):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--analyze", action="store_true", help="skip generation, analyse the existing world")
+    ap.add_argument("--only", help="comma-separated id fragments: check only matching structures (quick re-test)")
     args = ap.parse_args()
+    if args.only:
+        keep = [t for t in TARGETS if any(f in t["id"] for f in args.only.split(","))]
+        TARGETS[:] = keep
     sys.stdout.reconfigure(line_buffering=True)
     if not args.analyze:
         generate()

@@ -1,0 +1,353 @@
+{
+	id: "24217B65C669B439"
+	group: ""
+	order_index: 2
+	filename: "caelid"
+	title: "Caelid"
+	icon: "eldenring_core:starscourge_greatsword"
+	default_quest_shape: ""
+	default_hide_dependency_lines: false
+	quests: [
+		{
+			id: "4D8DED7474B430A5"
+			title: "Đặt chân tới Caelid"
+			x: 0.0d
+			y: 0.0d
+			description: [
+				"Vùng đất đỏ thối rữa vì Scarlet Rot. Radahn chờ ở pháo đài rồng."
+				""
+				"Mục tiêu: đi tới vùng này."
+			]
+			dependencies: [
+				"60C233C2A73DA477"
+			]
+			tasks: [
+				{
+					id: "6D1F4427D5EFE52C"
+					type: "biome"
+					biome: "#eldenring_core:region/caelid"
+				}
+			]
+			rewards: [
+				{
+					id: "2B548A30353270AF"
+					type: "xp_levels"
+					xp_levels: 4
+				}
+			]
+			shape: "hexagon"
+			size: 1.5d
+		}
+		{
+			id: "0D9C5825E5CAE0EF"
+			title: "Khám phá Pháo đài Radahn"
+			x: 2.5d
+			y: 0.0d
+			description: [
+				"Công trình chính của vùng, tọa độ khoảng X 1150, Z 950."
+				"Bên trong có nhiều rương loot."
+			]
+			dependencies: [
+				"4D8DED7474B430A5"
+			]
+			tasks: [
+				{
+					id: "274D09B52F27323C"
+					type: "structure"
+					structure: "eldenring_core:landmark/dragon_kings_fort"
+				}
+			]
+			rewards: [
+				{
+					id: "402D816BC096EC07"
+					type: "item"
+					item: {
+						id: "eldenring_core:smithing_stone"
+						Count: 1
+					}
+					count: 8
+				}
+				{
+					id: "2A160AFF62ECD027"
+					type: "xp_levels"
+					xp_levels: 5
+				}
+			]
+		}
+		{
+			id: "2DFD84CFB415049C"
+			title: "Hạ Starscourge Radahn"
+			x: 5.0d
+			y: 0.0d
+			description: [
+				"Boss chính của Caelid. Đấu trường ở X 1150, Z 1170."
+				"Hạ boss này để mở vùng tiếp theo."
+			]
+			dependencies: [
+				"0D9C5825E5CAE0EF"
+			]
+			tasks: [
+				{
+					id: "0CF2DDEC41F73DAF"
+					type: "kill"
+					entity: "eldenring_core:radahn"
+					value: 1
+				}
+			]
+			rewards: [
+				{
+					id: "7AE6E98F8799FBB6"
+					type: "item"
+					item: {
+						id: "eldenring_core:starscourge_greatsword"
+						Count: 1
+					}
+					count: 1
+				}
+				{
+					id: "00D779220B9C6E33"
+					type: "item"
+					item: {
+						id: "eldenring_core:somber_smithing_stone"
+						Count: 1
+					}
+					count: 3
+				}
+				{
+					id: "16CC0A1CB89394B2"
+					type: "xp_levels"
+					xp_levels: 12
+				}
+			]
+			shape: "gear"
+			size: 2.0d
+		}
+		{
+			id: "3B704201273052C2"
+			title: "Hạ Ancient Remnant"
+			x: -1.0d
+			y: 2.5d
+			description: [
+				"Boss phụ (không bắt buộc), trên mặt đất, khoảng X 1208, Z 534."
+			]
+			dependencies: [
+				"4D8DED7474B430A5"
+			]
+			tasks: [
+				{
+					id: "1FEE87A9F9658B36"
+					type: "kill"
+					entity: "cataclysm:ancient_remnant"
+					value: 1
+				}
+			]
+			rewards: [
+				{
+					id: "136B368FA6CAB69C"
+					type: "item"
+					item: {
+						id: "eldenring_core:smithing_stone"
+						Count: 1
+					}
+					count: 4
+				}
+				{
+					id: "5173A60C31C25DD3"
+					type: "xp_levels"
+					xp_levels: 5
+				}
+			]
+			shape: "diamond"
+			optional: true
+		}
+		{
+			id: "499D056712211BFC"
+			title: "Hạ Umvuthi, the Sunbird"
+			x: 0.5d
+			y: 2.5d
+			description: [
+				"Boss phụ (không bắt buộc), trên mặt đất, khoảng X 1208, Z 1366."
+			]
+			dependencies: [
+				"4D8DED7474B430A5"
+			]
+			tasks: [
+				{
+					id: "21E767D8D4EC1A00"
+					type: "kill"
+					entity: "mowziesmobs:umvuthi"
+					value: 1
+				}
+			]
+			rewards: [
+				{
+					id: "5A682EFB69A71DA0"
+					type: "item"
+					item: {
+						id: "eldenring_core:smithing_stone"
+						Count: 1
+					}
+					count: 4
+				}
+				{
+					id: "7EC3862E1ACA766F"
+					type: "xp_levels"
+					xp_levels: 5
+				}
+			]
+			shape: "diamond"
+			optional: true
+		}
+		{
+			id: "07593D95A7C994E2"
+			title: "Hạ Wadjet"
+			x: 2.0d
+			y: 2.5d
+			description: [
+				"Boss phụ (không bắt buộc), trên mặt đất, khoảng X 776, Z 758."
+			]
+			dependencies: [
+				"4D8DED7474B430A5"
+			]
+			tasks: [
+				{
+					id: "645399B2D5ACEC16"
+					type: "kill"
+					entity: "cataclysm:wadjet"
+					value: 1
+				}
+			]
+			rewards: [
+				{
+					id: "3B0C1FDA2C3FBA2C"
+					type: "item"
+					item: {
+						id: "eldenring_core:smithing_stone"
+						Count: 1
+					}
+					count: 4
+				}
+				{
+					id: "3ACC570E249119FC"
+					type: "xp_levels"
+					xp_levels: 5
+				}
+			]
+			shape: "diamond"
+			optional: true
+		}
+		{
+			id: "5B0E0A48D9AD1562"
+			title: "Khám phá Desert Occupied Village"
+			x: 3.5d
+			y: 2.5d
+			description: [
+				"Dungeon phụ (không bắt buộc), trên mặt đất, khoảng X 1560, Z 854."
+			]
+			dependencies: [
+				"4D8DED7474B430A5"
+			]
+			tasks: [
+				{
+					id: "58EA934061DD208C"
+					type: "structure"
+					structure: "cataclysm:desert_occupied_village"
+				}
+			]
+			rewards: [
+				{
+					id: "597AB080D96443E9"
+					type: "item"
+					item: {
+						id: "eldenring_core:smithing_stone"
+						Count: 1
+					}
+					count: 4
+				}
+				{
+					id: "241B82CB6D32A8AD"
+					type: "xp_levels"
+					xp_levels: 5
+				}
+			]
+			shape: "diamond"
+			optional: true
+		}
+		{
+			id: "65B95DA50E1F9525"
+			title: "Hạ Hadean Enforcer"
+			x: 5.0d
+			y: 2.5d
+			description: [
+				"Boss phụ (không bắt buộc), dưới lòng đất, khoảng X 1464, Z 1686."
+			]
+			dependencies: [
+				"4D8DED7474B430A5"
+			]
+			tasks: [
+				{
+					id: "2157AE75D92F7D04"
+					type: "kill"
+					entity: "hadean_breathe:hadean_enforcer"
+					value: 1
+				}
+			]
+			rewards: [
+				{
+					id: "62467311F830CC0B"
+					type: "item"
+					item: {
+						id: "eldenring_core:smithing_stone"
+						Count: 1
+					}
+					count: 4
+				}
+				{
+					id: "5BE90D4A63F30647"
+					type: "xp_levels"
+					xp_levels: 5
+				}
+			]
+			shape: "diamond"
+			optional: true
+		}
+		{
+			id: "37BB5030DEEA4F2A"
+			title: "Hạ Sirok, the Sandworm"
+			x: 6.5d
+			y: 2.5d
+			description: [
+				"Boss phụ (không bắt buộc), trên mặt đất, khoảng X 888, Z 438."
+			]
+			dependencies: [
+				"4D8DED7474B430A5"
+			]
+			tasks: [
+				{
+					id: "2BB7A1420D7B228B"
+					type: "kill"
+					entity: "block_factorys_bosses:sandworm"
+					value: 1
+				}
+			]
+			rewards: [
+				{
+					id: "37E13135EDB2A88F"
+					type: "item"
+					item: {
+						id: "eldenring_core:smithing_stone"
+						Count: 1
+					}
+					count: 4
+				}
+				{
+					id: "0B3FBAAFC5A187A9"
+					type: "xp_levels"
+					xp_levels: 5
+				}
+			]
+			shape: "diamond"
+			optional: true
+		}
+	]
+}

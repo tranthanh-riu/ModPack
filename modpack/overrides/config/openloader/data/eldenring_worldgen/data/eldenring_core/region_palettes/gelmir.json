@@ -103,6 +103,12 @@
     "minecraft:wall_torch": "minecraft:soul_wall_torch",
     "minecraft:lantern": "minecraft:soul_lantern",
     "minecraft:white_wool": "minecraft:red_wool",
-    "minecraft:bricks": "minecraft:red_nether_bricks"
+    "minecraft:bricks": "minecraft:red_nether_bricks",
+    "minecraft:snow_block": "minecraft:smooth_basalt",
+    "minecraft:snow": "minecraft:air",
+    "minecraft:powder_snow": "minecraft:smooth_basalt",
+    "minecraft:ice": "minecraft:magma_block",
+    "minecraft:packed_ice": "minecraft:magma_block",
+    "minecraft:blue_ice": "minecraft:magma_block"
   }
 }

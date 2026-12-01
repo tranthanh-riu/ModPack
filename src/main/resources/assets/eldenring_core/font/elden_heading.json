@@ -1,0 +1,26 @@
+{
+  "providers": [
+    {
+      "type": "reference",
+      "id": "minecraft:include/space"
+    },
+    {
+      "type": "ttf",
+      "file": "eldenring_core:cinzel.ttf",
+      "shift": [0.0, 1.0],
+      "size": 9.5,
+      "oversample": 8.0
+    },
+    {
+      "type": "ttf",
+      "file": "eldenring_core:eb_garamond.ttf",
+      "shift": [0.0, 1.0],
+      "size": 10.5,
+      "oversample": 8.0
+    },
+    {
+      "type": "reference",
+      "id": "minecraft:include/unifont"
+    }
+  ]
+}

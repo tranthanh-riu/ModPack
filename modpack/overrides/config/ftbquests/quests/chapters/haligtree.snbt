@@ -1,0 +1,278 @@
+{
+	id: "3B1DC107939FBACB"
+	group: ""
+	order_index: 6
+	filename: "haligtree"
+	title: "Miquella's Haligtree"
+	icon: "eldenring_core:hand_of_malenia"
+	default_quest_shape: ""
+	default_hide_dependency_lines: false
+	quests: [
+		{
+			id: "5E57316FDC0B4C8D"
+			title: "Đặt chân tới Miquella's Haligtree"
+			x: 0.0d
+			y: 0.0d
+			description: [
+				"Cây thánh hồng giữa trời, vùng khó nhất. Malenia, Blade of Miquella."
+				""
+				"Mục tiêu: đi tới vùng này."
+			]
+			dependencies: [
+				"4B447DEB1C860B3D"
+			]
+			tasks: [
+				{
+					id: "643926AB9E290387"
+					type: "biome"
+					biome: "#eldenring_core:region/haligtree"
+				}
+			]
+			rewards: [
+				{
+					id: "01E77DF4BD2228A0"
+					type: "xp_levels"
+					xp_levels: 8
+				}
+			]
+			shape: "hexagon"
+			size: 1.5d
+		}
+		{
+			id: "6CF3D4BF31782C86"
+			title: "Khám phá Cây thánh Haligtree"
+			x: 2.5d
+			y: 0.0d
+			description: [
+				"Công trình chính của vùng, tọa độ khoảng X 0, Z -2450."
+				"Bên trong có nhiều rương loot."
+			]
+			dependencies: [
+				"5E57316FDC0B4C8D"
+			]
+			tasks: [
+				{
+					id: "55193582D0456B29"
+					type: "structure"
+					structure: "eldenring_core:landmark/haligtree_sacred"
+				}
+			]
+			rewards: [
+				{
+					id: "038E4EBEFA4AA846"
+					type: "item"
+					item: {
+						id: "eldenring_core:smithing_stone"
+						Count: 1
+					}
+					count: 16
+				}
+				{
+					id: "4FD23A4AA5953A12"
+					type: "xp_levels"
+					xp_levels: 9
+				}
+			]
+		}
+		{
+			id: "24C8BF8F96376DB6"
+			title: "Hạ Malenia, Blade of Miquella"
+			x: 5.0d
+			y: 0.0d
+			description: [
+				"Boss chính của Miquella's Haligtree. Đấu trường ở X 0, Z -2326."
+				"Hạ boss này để mở vùng tiếp theo."
+			]
+			dependencies: [
+				"6CF3D4BF31782C86"
+			]
+			tasks: [
+				{
+					id: "21292F5FD6362F2A"
+					type: "kill"
+					entity: "eldenring_core:malenia"
+					value: 1
+				}
+			]
+			rewards: [
+				{
+					id: "03AF895E4A0907C3"
+					type: "item"
+					item: {
+						id: "eldenring_core:hand_of_malenia"
+						Count: 1
+					}
+					count: 1
+				}
+				{
+					id: "6CF11110CB56BD4C"
+					type: "item"
+					item: {
+						id: "eldenring_core:somber_smithing_stone"
+						Count: 1
+					}
+					count: 5
+				}
+				{
+					id: "0B1858B8126ABE61"
+					type: "xp_levels"
+					xp_levels: 20
+				}
+			]
+			shape: "gear"
+			size: 2.0d
+		}
+		{
+			id: "6BDE7C176F30AC8A"
+			title: "Hạ Void Blossom"
+			x: -1.0d
+			y: 2.5d
+			description: [
+				"Boss phụ (không bắt buộc), dưới lòng đất, khoảng X -408, Z -2550."
+			]
+			dependencies: [
+				"5E57316FDC0B4C8D"
+			]
+			tasks: [
+				{
+					id: "695CA1C776ABB009"
+					type: "kill"
+					entity: "bosses_of_mass_destruction:void_blossom"
+					value: 1
+				}
+			]
+			rewards: [
+				{
+					id: "0DFD5C6B002BAEB2"
+					type: "item"
+					item: {
+						id: "eldenring_core:smithing_stone"
+						Count: 1
+					}
+					count: 8
+				}
+				{
+					id: "32523ABD419D967F"
+					type: "xp_levels"
+					xp_levels: 9
+				}
+			]
+			shape: "diamond"
+			optional: true
+		}
+		{
+			id: "7C64FD87EA29DE5E"
+			title: "Hạ Corrupted Champion"
+			x: 0.5d
+			y: 2.5d
+			description: [
+				"Boss phụ (không bắt buộc), trên mặt đất, khoảng X -8, Z -2870."
+			]
+			dependencies: [
+				"5E57316FDC0B4C8D"
+			]
+			tasks: [
+				{
+					id: "5845112DF0D6254E"
+					type: "kill"
+					entity: "graveyard:lich"
+					value: 1
+				}
+			]
+			rewards: [
+				{
+					id: "21D578CB586A0FED"
+					type: "item"
+					item: {
+						id: "eldenring_core:smithing_stone"
+						Count: 1
+					}
+					count: 8
+				}
+				{
+					id: "74DA9D715B27A8E5"
+					type: "xp_levels"
+					xp_levels: 9
+				}
+			]
+			shape: "diamond"
+			optional: true
+		}
+		{
+			id: "6E7827B7F55568E9"
+			title: "Hạ Amethyst Crab"
+			x: 2.0d
+			y: 2.5d
+			description: [
+				"Boss phụ (không bắt buộc), dưới lòng đất, khoảng X 408, Z -2550."
+			]
+			dependencies: [
+				"5E57316FDC0B4C8D"
+			]
+			tasks: [
+				{
+					id: "16F9F7105D0D3CF5"
+					type: "kill"
+					entity: "cataclysm:amethyst_crab"
+					value: 1
+				}
+			]
+			rewards: [
+				{
+					id: "46360F3AB6E433D2"
+					type: "item"
+					item: {
+						id: "eldenring_core:smithing_stone"
+						Count: 1
+					}
+					count: 8
+				}
+				{
+					id: "5B9BF0064E13B0A5"
+					type: "xp_levels"
+					xp_levels: 9
+				}
+			]
+			shape: "diamond"
+			optional: true
+		}
+		{
+			id: "398DBF1F420C8AAF"
+			title: "Hạ Kenji the Blade Master"
+			x: 3.5d
+			y: 2.5d
+			description: [
+				"Boss phụ (không bắt buộc), trên mặt đất, khoảng X -24, Z -2182."
+			]
+			dependencies: [
+				"5E57316FDC0B4C8D"
+			]
+			tasks: [
+				{
+					id: "4AF272E6653F3CC0"
+					type: "kill"
+					entity: "bosses_of_miracle:kenji_the_blade_master"
+					value: 1
+				}
+			]
+			rewards: [
+				{
+					id: "1680DAE287735812"
+					type: "item"
+					item: {
+						id: "eldenring_core:smithing_stone"
+						Count: 1
+					}
+					count: 8
+				}
+				{
+					id: "333FF0AE57E33F68"
+					type: "xp_levels"
+					xp_levels: 9
+				}
+			]
+			shape: "diamond"
+			optional: true
+		}
+	]
+}

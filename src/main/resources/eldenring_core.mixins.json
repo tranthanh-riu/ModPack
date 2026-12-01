@@ -9,6 +9,7 @@
     "ChunkGeneratorStructureStateAccessor",
     "ChunkMapSeedMixin",
     "StructurePlacementExclusionMixin",
+    "ChunkGeneratorExclusionMixin",
     "NoiseChunkGeneratorFluidMixin",
     "StructureStartPaletteMixin"
   ],

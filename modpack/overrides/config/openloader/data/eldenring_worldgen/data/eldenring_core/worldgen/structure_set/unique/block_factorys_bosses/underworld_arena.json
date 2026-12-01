@@ -1,0 +1,18 @@
+{
+  "structures": [
+    {
+      "structure": "block_factorys_bosses:underworld_arena",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "eldenring_core:fixed",
+    "positions": [
+      [
+        -1056,
+        -920
+      ]
+    ],
+    "salt": 173475420
+  }
+}

@@ -1,0 +1,352 @@
+{
+	id: "60B05ED150A68F37"
+	group: ""
+	order_index: 0
+	filename: "limgrave"
+	title: "Limgrave"
+	icon: "eldenring_core:site_of_grace"
+	default_quest_shape: ""
+	default_hide_dependency_lines: false
+	quests: [
+		{
+			id: "0BC95D3717421AF8"
+			title: "Đặt chân tới Limgrave"
+			x: 0.0d
+			y: 0.0d
+			description: [
+				"Vùng khởi đầu. Đồng cỏ xanh, lâu đài Stormveil và Godrick the Grafted."
+				""
+				"Mục tiêu: đi tới vùng này."
+			]
+			dependencies: [ ]
+			tasks: [
+				{
+					id: "178CEE17EE4E19F2"
+					type: "biome"
+					biome: "#eldenring_core:region/limgrave"
+				}
+			]
+			rewards: [
+				{
+					id: "1B7FD1A4413E365B"
+					type: "xp_levels"
+					xp_levels: 2
+				}
+			]
+			shape: "hexagon"
+			size: 1.5d
+		}
+		{
+			id: "1AB1A1CA3B6EEE7D"
+			title: "Khám phá Lâu đài Stormveil"
+			x: 2.5d
+			y: 0.0d
+			description: [
+				"Công trình chính của vùng, tọa độ khoảng X -500, Z 1200."
+				"Bên trong có nhiều rương loot."
+			]
+			dependencies: [
+				"0BC95D3717421AF8"
+			]
+			tasks: [
+				{
+					id: "05DB48EFEDCA7937"
+					type: "structure"
+					structure: "eldenring_core:landmark/mega_castle"
+				}
+			]
+			rewards: [
+				{
+					id: "38E8A1B8AA7D1D31"
+					type: "item"
+					item: {
+						id: "eldenring_core:smithing_stone"
+						Count: 1
+					}
+					count: 4
+				}
+				{
+					id: "06B43CCE7AF5F5DD"
+					type: "xp_levels"
+					xp_levels: 3
+				}
+			]
+		}
+		{
+			id: "47B14F54C1932678"
+			title: "Hạ Godrick the Grafted"
+			x: 5.0d
+			y: 0.0d
+			description: [
+				"Boss chính của Limgrave. Đấu trường ở X -500, Z 1524."
+				"Hạ boss này để mở vùng tiếp theo."
+			]
+			dependencies: [
+				"1AB1A1CA3B6EEE7D"
+			]
+			tasks: [
+				{
+					id: "4CC8C92084994038"
+					type: "kill"
+					entity: "eldenring_core:godrick"
+					value: 1
+				}
+			]
+			rewards: [
+				{
+					id: "001077ACD3784427"
+					type: "item"
+					item: {
+						id: "eldenring_core:golden_halberd"
+						Count: 1
+					}
+					count: 1
+				}
+				{
+					id: "758A218301D41876"
+					type: "item"
+					item: {
+						id: "eldenring_core:somber_smithing_stone"
+						Count: 1
+					}
+					count: 2
+				}
+				{
+					id: "0543D5347BD620BC"
+					type: "xp_levels"
+					xp_levels: 8
+				}
+			]
+			shape: "gear"
+			size: 2.0d
+		}
+		{
+			id: "5FE77806877BABAC"
+			title: "Hạ Ferrous Wroughtnaut"
+			x: -1.0d
+			y: 2.5d
+			description: [
+				"Boss phụ (không bắt buộc), dưới lòng đất, khoảng X -622, Z 798."
+			]
+			dependencies: [
+				"0BC95D3717421AF8"
+			]
+			tasks: [
+				{
+					id: "52A8046D6F59F03F"
+					type: "kill"
+					entity: "mowziesmobs:ferrous_wroughtnaut"
+					value: 1
+				}
+			]
+			rewards: [
+				{
+					id: "246E177DD3A9EA9E"
+					type: "item"
+					item: {
+						id: "eldenring_core:smithing_stone"
+						Count: 1
+					}
+					count: 2
+				}
+				{
+					id: "797F398B583F6D03"
+					type: "xp_levels"
+					xp_levels: 3
+				}
+			]
+			shape: "diamond"
+			optional: true
+		}
+		{
+			id: "62A70D6A535322F4"
+			title: "Hạ Supreme Bonescaller"
+			x: 0.5d
+			y: 2.5d
+			description: [
+				"Boss phụ (không bắt buộc), trên mặt đất, khoảng X -846, Z 1438."
+			]
+			dependencies: [
+				"0BC95D3717421AF8"
+			]
+			tasks: [
+				{
+					id: "0B5836CF16056B91"
+					type: "kill"
+					entity: "born_in_chaos_v1:supreme_bonescaller"
+					value: 1
+				}
+			]
+			rewards: [
+				{
+					id: "1444238821387C87"
+					type: "item"
+					item: {
+						id: "eldenring_core:smithing_stone"
+						Count: 1
+					}
+					count: 2
+				}
+				{
+					id: "039056D024FF7BEB"
+					type: "xp_levels"
+					xp_levels: 3
+				}
+			]
+			shape: "diamond"
+			optional: true
+		}
+		{
+			id: "2D0B7E1D3BC94353"
+			title: "Hạ Door Knight"
+			x: 2.0d
+			y: 2.5d
+			description: [
+				"Boss phụ (không bắt buộc), trên mặt đất, khoảng X -366, Z 1598."
+			]
+			dependencies: [
+				"0BC95D3717421AF8"
+			]
+			tasks: [
+				{
+					id: "75D7BEA518D48C7A"
+					type: "kill"
+					entity: "born_in_chaos_v1:door_knight"
+					value: 1
+				}
+			]
+			rewards: [
+				{
+					id: "1743FA86C7708A59"
+					type: "item"
+					item: {
+						id: "eldenring_core:smithing_stone"
+						Count: 1
+					}
+					count: 2
+				}
+				{
+					id: "79DE1BA454C2718A"
+					type: "xp_levels"
+					xp_levels: 3
+				}
+			]
+			shape: "diamond"
+			optional: true
+		}
+		{
+			id: "7A57F10AF26B0055"
+			title: "Hạ Nerakyss, the Kraken"
+			x: 3.5d
+			y: 2.5d
+			description: [
+				"Boss phụ (không bắt buộc), trên mặt đất, khoảng X -1752, Z 1200."
+			]
+			dependencies: [
+				"0BC95D3717421AF8"
+			]
+			tasks: [
+				{
+					id: "668FB9C79C104795"
+					type: "kill"
+					entity: "block_factorys_bosses:kraken"
+					value: 1
+				}
+			]
+			rewards: [
+				{
+					id: "01E0241465290D3B"
+					type: "item"
+					item: {
+						id: "eldenring_core:smithing_stone"
+						Count: 1
+					}
+					count: 2
+				}
+				{
+					id: "4D27200FB3F62379"
+					type: "xp_levels"
+					xp_levels: 3
+				}
+			]
+			shape: "diamond"
+			optional: true
+		}
+		{
+			id: "1874B33B72C82065"
+			title: "Hạ Arterius, the Last Watcher"
+			x: 5.0d
+			y: 2.5d
+			description: [
+				"Boss phụ (không bắt buộc), trên mặt đất, khoảng X -1358, Z 942."
+			]
+			dependencies: [
+				"0BC95D3717421AF8"
+			]
+			tasks: [
+				{
+					id: "08B52A1C7CD6E0B2"
+					type: "kill"
+					entity: "nightfall_invade:arterius"
+					value: 1
+				}
+			]
+			rewards: [
+				{
+					id: "1AE8A266D3FB5D4C"
+					type: "item"
+					item: {
+						id: "eldenring_core:smithing_stone"
+						Count: 1
+					}
+					count: 2
+				}
+				{
+					id: "16161EB4F870B88F"
+					type: "xp_levels"
+					xp_levels: 3
+				}
+			]
+			shape: "diamond"
+			optional: true
+		}
+		{
+			id: "79503F08A50C8F7D"
+			title: "Hạ Brad, the Scarlet Hunter"
+			x: 6.5d
+			y: 2.5d
+			description: [
+				"Boss phụ (không bắt buộc), trên mặt đất, khoảng X -1214, Z 1342."
+			]
+			dependencies: [
+				"0BC95D3717421AF8"
+			]
+			tasks: [
+				{
+					id: "14C245BEB6B5553B"
+					type: "kill"
+					entity: "nightfall_invade:scarlet_hunter"
+					value: 1
+				}
+			]
+			rewards: [
+				{
+					id: "2BB5C2A73B7C8702"
+					type: "item"
+					item: {
+						id: "eldenring_core:smithing_stone"
+						Count: 1
+					}
+					count: 2
+				}
+				{
+					id: "798B79AFE4CCFF5A"
+					type: "xp_levels"
+					xp_levels: 3
+				}
+			]
+			shape: "diamond"
+			optional: true
+		}
+	]
+}

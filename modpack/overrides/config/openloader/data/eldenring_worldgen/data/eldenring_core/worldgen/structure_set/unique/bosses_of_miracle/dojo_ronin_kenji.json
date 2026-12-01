@@ -1,0 +1,18 @@
+{
+  "structures": [
+    {
+      "structure": "bosses_of_miracle:dojo_ronin_kenji",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "eldenring_core:fixed",
+    "positions": [
+      [
+        -24,
+        -2182
+      ]
+    ],
+    "salt": 70233306
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "structures": [
+    {
+      "structure": "nightfall_invade:ancient_church",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "eldenring_core:fixed",
+    "positions": [
+      [
+        -1358,
+        942
+      ]
+    ],
+    "salt": 166790505,
+    "exclusion_chunks": 16
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "structures": [
+    {
+      "structure": "block_factorys_bosses:dragon_tower",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "eldenring_core:fixed",
+    "positions": [
+      [
+        -1642,
+        -928
+      ]
+    ],
+    "salt": 129813279
+  }
+}

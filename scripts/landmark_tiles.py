@@ -11,7 +11,8 @@ Output (generated, do not edit): <datapack>/data/eldenring_core/landmark_tiles/<
     <tx>_<tz>.nbt       gzip NBT {palette: [{Name, Properties}], pos: int[] (y<<8 | z<<4 | x), state: int[]}
 "ground" = how many bottom layers are solid foundation; the structure is sunk by that much.
 Blocks newer than 1.20.1 are remapped (litematic_to_schem.REMAP_1201, then unknown -> stone bricks).
-Block entity contents are dropped (1.21 item data does not load in 1.20.1). Needs numpy.
+Block entity contents are dropped (1.21 item data does not load in 1.20.1); surplus containers are
+thinned out and the kept chests get a loot table per region (plan "landmark_loot"). Needs numpy.
 """
 import gzip
 import json
@@ -200,7 +201,102 @@ def write_nbt(path, root):
 
 
 # --------------------------------------------------------------------------- convert
-def convert(lid, src, known):
+LOOTABLE = {"minecraft:chest", "minecraft:trapped_chest", "minecraft:barrel"}
+# Containers whose surplus copies are deleted (a storage room keeps its shelves, barrels-as-logs...).
+def _removable(name):
+    return name in ("minecraft:chest", "minecraft:trapped_chest", "minecraft:ender_chest") or name.endswith("shulker_box")
+
+
+def _palette_index(fixed, name, props):
+    entry = (name, props)
+    for i, e in enumerate(fixed):
+        if e == entry:
+            return i
+    fixed.append(entry)
+    return len(fixed) - 1
+
+
+def new_floor_chests(grid, fixed, count):
+    """A build with no chests at all gets `count` new ones: on a floor inside the build (air with a
+    solid block below, air above and a roof somewhere overhead), spread out. Returns (y, z, x) rows."""
+    is_air = np.array([n in AIR for n, _ in fixed], dtype=bool)
+    solid = ~is_air[grid]
+    sy = grid.shape[0]
+    roofed = np.flip(np.logical_or.accumulate(np.flip(solid, axis=0), axis=0), axis=0)  # solid at or above
+    ok = np.zeros_like(solid)
+    ok[1:sy - 2] = (~solid[1:sy - 2]) & solid[0:sy - 3] & (~solid[2:sy - 1]) & roofed[3:sy]
+    spots = np.argwhere(ok)
+    if len(spots) == 0:
+        return np.zeros((0, 3), dtype=np.int64)
+    rng = np.random.default_rng(len(spots))
+    spots = spots[rng.choice(len(spots), size=min(4000, len(spots)), replace=False)]
+    pts = spots.astype(np.float64)
+    picked = [int(np.argmin(pts[:, 0]))]                               # lowest floor first (main hall)
+    dist = ((pts - pts[picked[0]]) ** 2).sum(axis=1)
+    while len(picked) < min(count, len(spots)):
+        nxt = int(np.argmax(dist))
+        picked.append(nxt)
+        dist = np.minimum(dist, ((pts - pts[nxt]) ** 2).sum(axis=1))
+    chest = _palette_index(fixed, "minecraft:chest", {"facing": "north", "type": "single", "waterlogged": "false"})
+    out = spots[picked]
+    for (y, z, x) in out:
+        grid[y, z, x] = chest
+    return out
+
+
+def thin_containers(grid, fixed, sx, sz, tables):
+    """Schematics come without container contents, and big builds hold thousands of chests (Mega
+    Castle: ~4000). Keep real loot chests spread over the build (4-50 by footprint, farthest-point
+    sampling so they sit in different wings/floors; the highest quarter gets the rare table), delete
+    the other chests/ender chests/shulker boxes and turn surplus barrels into stripped logs (same look,
+    not openable). Returns [[x, y, z, loot_table], ...] in schematic coordinates."""
+    names = [n for n, _ in fixed]
+    lootable_ids = [i for i, n in enumerate(names) if n in LOOTABLE]
+    container_ids = [i for i, n in enumerate(names) if n in LOOTABLE or _removable(n)]
+    if not container_ids and not tables:
+        return []
+    cand = np.argwhere(np.isin(grid, lootable_ids))                    # rows of (y, z, x)
+    # Big builds are meant to be explored: about one loot chest per 4000 m2 of footprint (4..50).
+    want = max(4, min(50, (sx * sz) // 4000 + 4)) if tables else 0
+    if tables and len(cand) < want:                                    # too few chests in the schematic
+        extra = new_floor_chests(grid, fixed, want - len(cand))
+        cand = np.concatenate([cand, extra]) if len(cand) else extra
+    want = min(want, len(cand))
+    chosen = []
+    if want:
+        pts = cand.astype(np.float64)
+        centre = np.array([0, sz / 2, sx / 2])
+        first = int(np.argmin(((pts[:, 1:] - centre[1:]) ** 2).sum(axis=1)))   # nearest the middle
+        chosen = [first]
+        dist = ((pts - pts[first]) ** 2).sum(axis=1)
+        while len(chosen) < want:
+            nxt = int(np.argmax(dist))
+            chosen.append(nxt)
+            dist = np.minimum(dist, ((pts - pts[nxt]) ** 2).sum(axis=1))
+    keep = {tuple(cand[i]) for i in chosen}
+    # Loot chests become single chests (their double-chest partner may be removed).
+    for (y, z, x) in keep:
+        name, props = fixed[grid[y, z, x]]
+        if name != "minecraft:barrel" and props.get("type", "single") != "single":
+            grid[y, z, x] = _palette_index(fixed, name, dict(props, type="single"))
+    air = _palette_index(fixed, "minecraft:air", {})
+    axis = {"up": "y", "down": "y", "north": "z", "south": "z", "east": "x", "west": "x"}
+    for i in container_ids:
+        name, props = fixed[i]
+        mask = grid == i
+        for (y, z, x) in keep:
+            mask[y, z, x] = False
+        if name == "minecraft:barrel":
+            grid[mask] = _palette_index(fixed, "minecraft:stripped_spruce_log", {"axis": axis.get(props.get("facing"), "y")})
+        else:
+            grid[mask] = air
+    ordered = sorted(keep, key=lambda p: -p[0])
+    rare = max(1, len(ordered) // 4)
+    return [[int(x), int(y), int(z), tables["rare"] if n < rare else tables["common"]]
+            for n, (y, z, x) in enumerate(ordered)]
+
+
+def convert(lid, src, known, tables=None):
     (sx, sy, sz), palette, grid = (read_litematic if src.endswith(".litematic") else read_schem)(src)
     fixed, remapped = [], set()
     for name, props in palette:
@@ -212,6 +308,7 @@ def convert(lid, src, known):
         elif new != name:
             remapped.add(name)
         fixed.append((new, props))
+    loot = thin_containers(grid, fixed, sx, sz, tables or {})
     is_air = np.array([n in AIR for n, _ in fixed], dtype=bool)
     solid = ~is_air[grid]
 
@@ -248,9 +345,10 @@ def convert(lid, src, known):
             tiles.append([tx, tz])
             total += len(ys)
     with open(os.path.join(out_dir, "index.json"), "w", encoding="utf-8", newline="\n") as f:
-        json.dump({"size": [sx, sy, sz], "ground": ground, "tiles": tiles, "source": os.path.basename(src)}, f)
+        json.dump({"size": [sx, sy, sz], "ground": ground, "tiles": tiles, "loot": loot,
+                   "source": os.path.basename(src)}, f)
     mb = sum(os.path.getsize(os.path.join(out_dir, n)) for n in os.listdir(out_dir)) / 1e6
-    print(f"  {lid:24s} {sx}x{sy}x{sz}  {total:>9,} khối  nền {ground}  {len(tiles)} ô  {mb:5.1f} MB"
+    print(f"  {lid:24s} {sx}x{sy}x{sz}  {total:>9,} khối  nền {ground}  {len(tiles)} ô  {mb:5.1f} MB  {len(loot)} rương loot"
           + (f"  (đổi {len(remapped)} loại khối mới)" if remapped else ""))
     return {"size": [sx, sy, sz], "ground": ground}
 
@@ -262,7 +360,7 @@ def main():
     for lm in plan.get("custom_landmarks", []):
         if only and lm["id"] not in only:
             continue
-        convert(lm["id"], os.path.join(ROOT, lm["file"]), known)
+        convert(lm["id"], os.path.join(ROOT, lm["file"]), known, plan.get("landmark_loot", {}).get(lm["region"]))
 
 
 if __name__ == "__main__":

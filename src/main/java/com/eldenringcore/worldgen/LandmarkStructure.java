@@ -42,7 +42,11 @@ public class LandmarkStructure extends Structure {
     ).apply(i, LandmarkStructure::new));
 
     /** Size, foundation depth and tile list of a landmark, from its index.json. */
-    public record Index(int sx, int sy, int sz, int ground, java.util.Set<Long> tiles) {
+    public record Index(int sx, int sy, int sz, int ground, java.util.Set<Long> tiles, java.util.List<Loot> loot) {
+    }
+
+    /** A kept loot chest/barrel, in landmark coordinates (index.json "loot": [[x, y, z, table], ...]). */
+    public record Loot(int x, int y, int z, ResourceLocation table) {
     }
 
     private static final Map<String, Optional<Index>> INDEX = new ConcurrentHashMap<>();
@@ -80,8 +84,16 @@ public class LandmarkStructure extends Structure {
             JsonArray size = o.getAsJsonArray("size");
             java.util.Set<Long> tiles = new java.util.HashSet<>();
             o.getAsJsonArray("tiles").forEach(t -> tiles.add(ChunkPos.asLong(t.getAsJsonArray().get(0).getAsInt(), t.getAsJsonArray().get(1).getAsInt())));
+            java.util.List<Loot> loot = new java.util.ArrayList<>();
+            if (o.has("loot")) {
+                o.getAsJsonArray("loot").forEach(e -> {
+                    JsonArray a = e.getAsJsonArray();
+                    loot.add(new Loot(a.get(0).getAsInt(), a.get(1).getAsInt(), a.get(2).getAsInt(),
+                            new ResourceLocation(a.get(3).getAsString())));
+                });
+            }
             return Optional.of(new Index(size.get(0).getAsInt(), size.get(1).getAsInt(), size.get(2).getAsInt(),
-                    o.get("ground").getAsInt(), tiles));
+                    o.get("ground").getAsInt(), tiles, java.util.List.copyOf(loot)));
         } catch (Exception e) {
             EldenRingCore.LOGGER.error("Bad landmark index {}", loc, e);
             return Optional.empty();

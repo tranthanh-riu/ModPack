@@ -365,6 +365,82 @@
           "depth": 24
         },
         {
+          "x": -1136,
+          "z": -1880,
+          "y": 93,
+          "radius": 24,
+          "depth": 24
+        },
+        {
+          "x": -2048,
+          "z": -1592,
+          "y": 93,
+          "radius": 24,
+          "depth": 24
+        },
+        {
+          "x": 1464,
+          "z": 1686,
+          "y": 66,
+          "radius": 24,
+          "depth": 24
+        },
+        {
+          "x": -24,
+          "z": -2182,
+          "y": 66,
+          "radius": 48
+        },
+        {
+          "x": -1642,
+          "z": -928,
+          "y": 66,
+          "radius": 48
+        },
+        {
+          "x": 1570,
+          "z": -1962,
+          "y": 66,
+          "radius": 48
+        },
+        {
+          "x": 888,
+          "z": 438,
+          "y": 66,
+          "radius": 48
+        },
+        {
+          "x": -1056,
+          "z": -920,
+          "y": 93,
+          "radius": 24,
+          "depth": 24
+        },
+        {
+          "x": 946,
+          "z": -1178,
+          "y": 66,
+          "radius": 48
+        },
+        {
+          "x": -1088,
+          "z": -1432,
+          "y": 93,
+          "radius": 48
+        },
+        {
+          "x": -1358,
+          "z": 942,
+          "y": 66,
+          "radius": 220
+        },
+        {
+          "x": -1214,
+          "z": 1342,
+          "y": 66,
+          "radius": 48
+        },
+        {
           "x": -500,
           "z": 1200,
           "y": 66,
@@ -819,6 +895,82 @@
           "depth": 24
         },
         {
+          "x": -1136,
+          "z": -1880,
+          "y": 93,
+          "radius": 24,
+          "depth": 24
+        },
+        {
+          "x": -2048,
+          "z": -1592,
+          "y": 93,
+          "radius": 24,
+          "depth": 24
+        },
+        {
+          "x": 1464,
+          "z": 1686,
+          "y": 66,
+          "radius": 24,
+          "depth": 24
+        },
+        {
+          "x": -24,
+          "z": -2182,
+          "y": 66,
+          "radius": 48
+        },
+        {
+          "x": -1642,
+          "z": -928,
+          "y": 66,
+          "radius": 48
+        },
+        {
+          "x": 1570,
+          "z": -1962,
+          "y": 66,
+          "radius": 48
+        },
+        {
+          "x": 888,
+          "z": 438,
+          "y": 66,
+          "radius": 48
+        },
+        {
+          "x": -1056,
+          "z": -920,
+          "y": 93,
+          "radius": 24,
+          "depth": 24
+        },
+        {
+          "x": 946,
+          "z": -1178,
+          "y": 66,
+          "radius": 48
+        },
+        {
+          "x": -1088,
+          "z": -1432,
+          "y": 93,
+          "radius": 48
+        },
+        {
+          "x": -1358,
+          "z": 942,
+          "y": 66,
+          "radius": 220
+        },
+        {
+          "x": -1214,
+          "z": 1342,
+          "y": 66,
+          "radius": 48
+        },
+        {
           "x": -500,
           "z": 1200,
           "y": 66,
@@ -1009,6 +1161,99 @@
           "type": "minecraft:block",
           "result_state": {
             "Name": "minecraft:bedrock"
+          }
+        }
+      },
+      {
+        "type": "minecraft:condition",
+        "if_true": {
+          "type": "minecraft:biome",
+          "biome_is": [
+            "terralith:volcanic_crater",
+            "biomesoplenty:volcano",
+            "biomesoplenty:volcanic_plains",
+            "regions_unexplored:scorching_caves"
+          ]
+        },
+        "then_run": {
+          "type": "minecraft:condition",
+          "if_true": {
+            "type": "minecraft:y_above",
+            "anchor": {
+              "absolute": 0
+            },
+            "surface_depth_multiplier": 0,
+            "add_stone_depth": false
+          },
+          "then_run": {
+            "type": "minecraft:condition",
+            "if_true": {
+              "type": "minecraft:not",
+              "invert": {
+                "type": "minecraft:y_above",
+                "anchor": {
+                  "absolute": 61
+                },
+                "surface_depth_multiplier": 0,
+                "add_stone_depth": false
+              }
+            },
+            "then_run": {
+              "type": "minecraft:sequence",
+              "sequence": [
+                {
+                  "type": "minecraft:condition",
+                  "if_true": {
+                    "type": "minecraft:noise_threshold",
+                    "noise": "minecraft:nether_state_selector",
+                    "min_threshold": 0.35,
+                    "max_threshold": 10.0
+                  },
+                  "then_run": {
+                    "type": "minecraft:block",
+                    "result_state": {
+                      "Name": "minecraft:basalt"
+                    }
+                  }
+                },
+                {
+                  "type": "minecraft:condition",
+                  "if_true": {
+                    "type": "minecraft:noise_threshold",
+                    "noise": "minecraft:netherrack",
+                    "min_threshold": 0.6,
+                    "max_threshold": 10.0
+                  },
+                  "then_run": {
+                    "type": "minecraft:block",
+                    "result_state": {
+                      "Name": "minecraft:blackstone"
+                    }
+                  }
+                },
+                {
+                  "type": "minecraft:condition",
+                  "if_true": {
+                    "type": "minecraft:noise_threshold",
+                    "noise": "minecraft:patch",
+                    "min_threshold": 0.75,
+                    "max_threshold": 10.0
+                  },
+                  "then_run": {
+                    "type": "minecraft:block",
+                    "result_state": {
+                      "Name": "minecraft:magma_block"
+                    }
+                  }
+                },
+                {
+                  "type": "minecraft:block",
+                  "result_state": {
+                    "Name": "minecraft:netherrack"
+                  }
+                }
+              ]
+            }
           }
         }
       },

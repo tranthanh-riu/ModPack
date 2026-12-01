@@ -109,7 +109,10 @@ dependencies {
         modpackSpec.mods.findAll { m ->
             !(m.slug in ['epic-fight', 'geckolib']) && !(isServerOnlyRun && m.server == 'unsupported')
         }.each { m ->
-            runtimeOnly fg.deobf("maven.modrinth:${m.project_id}:${m.version_id}")
+            // "source": "curseforge" entries (mods not on Modrinth) come from Curse Maven.
+            runtimeOnly fg.deobf(m.source == 'curseforge'
+                    ? "curse.maven:${m.slug}-${m.project_id}:${m.version_id}"
+                    : "maven.modrinth:${m.project_id}:${m.version_id}")
         }
     }
 

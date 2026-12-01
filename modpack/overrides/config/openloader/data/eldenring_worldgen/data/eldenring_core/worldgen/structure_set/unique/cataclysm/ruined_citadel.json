@@ -13,6 +13,7 @@
         -464
       ]
     ],
-    "salt": 1197788
+    "salt": 1197788,
+    "exclusion_chunks": 7
   }
 }

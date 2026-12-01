@@ -793,6 +793,151 @@
         -2294
       ],
       "terrain": "underground"
+    },
+    {
+      "id": "netherman:mansion_nether",
+      "region": "gelmir",
+      "kind": "boss",
+      "boss": "Azazel",
+      "terrain": "underground",
+      "pos": [
+        -1136,
+        -1880
+      ]
+    },
+    {
+      "id": "netherman:maze",
+      "region": "gelmir",
+      "kind": "boss",
+      "boss": "True Azazel",
+      "terrain": "underground",
+      "pos": [
+        -2048,
+        -1592
+      ]
+    },
+    {
+      "id": "hadean_breathe:enforcer_arena",
+      "region": "caelid",
+      "kind": "boss",
+      "boss": "Hadean Enforcer",
+      "terrain": "underground",
+      "pos": [
+        1464,
+        1686
+      ]
+    },
+    {
+      "id": "bosses_of_miracle:dojo_ronin_kenji",
+      "region": "haligtree",
+      "kind": "boss",
+      "boss": "Kenji the Blade Master",
+      "terrain": "surface",
+      "pos": [
+        -24,
+        -2182
+      ]
+    },
+    {
+      "id": "block_factorys_bosses:dragon_tower",
+      "region": "liurnia",
+      "kind": "boss",
+      "boss": "Bosses'Rise Dragon",
+      "terrain": "surface",
+      "pos": [
+        -1642,
+        -928
+      ]
+    },
+    {
+      "id": "block_factorys_bosses:kraken_ship",
+      "region": "ocean",
+      "kind": "boss",
+      "boss": "Kraken",
+      "terrain": "water",
+      "near": "limgrave",
+      "pos": [
+        -1752,
+        1200
+      ]
+    },
+    {
+      "id": "block_factorys_bosses:yeti_hideout",
+      "region": "giants",
+      "kind": "boss",
+      "boss": "Yeti",
+      "terrain": "surface",
+      "pos": [
+        1570,
+        -1962
+      ]
+    },
+    {
+      "id": "block_factorys_bosses:sandworm_nest",
+      "region": "caelid",
+      "kind": "boss",
+      "boss": "Sandworm",
+      "terrain": "surface",
+      "pos": [
+        888,
+        438
+      ]
+    },
+    {
+      "id": "block_factorys_bosses:underworld_arena",
+      "region": "gelmir",
+      "kind": "boss",
+      "boss": "Underworld Knight",
+      "terrain": "underground",
+      "pos": [
+        -1056,
+        -920
+      ]
+    },
+    {
+      "id": "ember_and_icicle:cryos_technomantic_vault",
+      "region": "giants",
+      "kind": "boss",
+      "boss": "Cryos",
+      "terrain": "surface",
+      "pos": [
+        946,
+        -1178
+      ]
+    },
+    {
+      "id": "ember_and_icicle:emberbound_cathedral",
+      "region": "gelmir",
+      "kind": "boss",
+      "boss": "Emberbound",
+      "terrain": "surface",
+      "pos": [
+        -1088,
+        -1432
+      ]
+    },
+    {
+      "id": "nightfall_invade:ancient_church",
+      "region": "limgrave",
+      "kind": "boss",
+      "boss": "Nightfall Invade",
+      "terrain": "surface",
+      "pos": [
+        -1358,
+        942
+      ],
+      "pad_radius": 220
+    },
+    {
+      "id": "nightfall_invade:gate_of_disaster",
+      "region": "limgrave",
+      "kind": "boss",
+      "boss": "Nightfall Invade",
+      "terrain": "surface",
+      "pos": [
+        -1214,
+        1342
+      ]
     }
   ],
   "minor": {
@@ -1190,6 +1335,39 @@
     ],
     "valhelsia_structures:spawner_dungeon": [
       "altus"
+    ],
+    "netherman:believer_house": [
+      "gelmir"
+    ],
+    "netherman:eye_columns": [
+      "gelmir"
+    ],
+    "netherman:gast_chamber": [
+      "gelmir"
+    ],
+    "netherman:gehen_statue": [
+      "gelmir"
+    ],
+    "netherman:head_altar": [
+      "gelmir"
+    ],
+    "netherman:monument": [
+      "gelmir"
+    ],
+    "netherman:nether_geyser": [
+      "gelmir"
+    ],
+    "netherman:pipes": [
+      "gelmir"
+    ],
+    "netherman:trap": [
+      "gelmir"
+    ],
+    "hadean_breathe:blackstone_temple": [
+      "caelid"
+    ],
+    "hadean_breathe:abandoned_campsite": [
+      "caelid"
     ]
   },
   "disabled": [
@@ -1225,8 +1403,8 @@
   "_readme_biome_effects": "biome_effects: ghi đè màu trời/sương/nước/cỏ/lá và hạt bay của biome Terralith (chỉ ảnh hưởng hiển thị).",
   "biome_effects": {
     "terralith:volcanic_crater": {
-      "sky_color": 2827555,
-      "fog_color": 4009769,
+      "sky_color": 3804680,
+      "fog_color": 5904908,
       "water_color": 3877408,
       "water_fog_color": 1970700,
       "grass_color": 4864558,
@@ -1235,12 +1413,29 @@
         "options": {
           "type": "minecraft:white_ash"
         },
-        "probability": 0.06
+        "probability": 0.1
+      },
+      "ambient_sound": "minecraft:ambient.basalt_deltas.loop",
+      "mood_sound": {
+        "sound": "minecraft:ambient.basalt_deltas.mood",
+        "tick_delay": 6000,
+        "block_search_extent": 8,
+        "offset": 2.0
+      },
+      "additions_sound": {
+        "sound": "minecraft:ambient.basalt_deltas.additions",
+        "tick_chance": 0.0111
+      },
+      "music": {
+        "sound": "minecraft:music.nether.basalt_deltas",
+        "min_delay": 12000,
+        "max_delay": 24000,
+        "replace_current_music": false
       }
     },
     "biomesoplenty:volcano": {
-      "sky_color": 2827555,
-      "fog_color": 4009769,
+      "sky_color": 3804680,
+      "fog_color": 5904908,
       "water_color": 3877408,
       "water_fog_color": 1970700,
       "grass_color": 4864558,
@@ -1249,12 +1444,29 @@
         "options": {
           "type": "minecraft:white_ash"
         },
-        "probability": 0.06
+        "probability": 0.1
+      },
+      "ambient_sound": "minecraft:ambient.basalt_deltas.loop",
+      "mood_sound": {
+        "sound": "minecraft:ambient.basalt_deltas.mood",
+        "tick_delay": 6000,
+        "block_search_extent": 8,
+        "offset": 2.0
+      },
+      "additions_sound": {
+        "sound": "minecraft:ambient.basalt_deltas.additions",
+        "tick_chance": 0.0111
+      },
+      "music": {
+        "sound": "minecraft:music.nether.basalt_deltas",
+        "min_delay": 12000,
+        "max_delay": 24000,
+        "replace_current_music": false
       }
     },
     "biomesoplenty:volcanic_plains": {
-      "sky_color": 2827555,
-      "fog_color": 4009769,
+      "sky_color": 3804680,
+      "fog_color": 5904908,
       "water_color": 3877408,
       "water_fog_color": 1970700,
       "grass_color": 4864558,
@@ -1263,7 +1475,24 @@
         "options": {
           "type": "minecraft:white_ash"
         },
-        "probability": 0.06
+        "probability": 0.1
+      },
+      "ambient_sound": "minecraft:ambient.basalt_deltas.loop",
+      "mood_sound": {
+        "sound": "minecraft:ambient.basalt_deltas.mood",
+        "tick_delay": 6000,
+        "block_search_extent": 8,
+        "offset": 2.0
+      },
+      "additions_sound": {
+        "sound": "minecraft:ambient.basalt_deltas.additions",
+        "tick_chance": 0.0111
+      },
+      "music": {
+        "sound": "minecraft:music.nether.basalt_deltas",
+        "min_delay": 12000,
+        "max_delay": 24000,
+        "replace_current_music": false
       }
     },
     "terralith:moonlight_valley": {
@@ -1372,6 +1601,32 @@
           "type": "minecraft:crimson_spore"
         },
         "probability": 0.012
+      }
+    },
+    "regions_unexplored:scorching_caves": {
+      "fog_color": 5904908,
+      "particle": {
+        "options": {
+          "type": "minecraft:ash"
+        },
+        "probability": 0.06
+      },
+      "ambient_sound": "minecraft:ambient.nether_wastes.loop",
+      "mood_sound": {
+        "sound": "minecraft:ambient.nether_wastes.mood",
+        "tick_delay": 6000,
+        "block_search_extent": 8,
+        "offset": 2.0
+      },
+      "additions_sound": {
+        "sound": "minecraft:ambient.nether_wastes.additions",
+        "tick_chance": 0.0111
+      },
+      "music": {
+        "sound": "minecraft:music.nether.nether_wastes",
+        "min_delay": 12000,
+        "max_delay": 24000,
+        "replace_current_music": false
       }
     }
   },
@@ -1814,7 +2069,26 @@
       "minecraft:wall_torch": "minecraft:soul_wall_torch",
       "minecraft:lantern": "minecraft:soul_lantern",
       "minecraft:white_wool": "minecraft:red_wool",
-      "minecraft:bricks": "minecraft:red_nether_bricks"
+      "minecraft:bricks": "minecraft:red_nether_bricks",
+      "minecraft:snow_block": "minecraft:smooth_basalt",
+      "minecraft:snow": "minecraft:air",
+      "minecraft:powder_snow": "minecraft:smooth_basalt",
+      "minecraft:ice": "minecraft:magma_block",
+      "minecraft:packed_ice": "minecraft:magma_block",
+      "minecraft:blue_ice": "minecraft:magma_block"
+    },
+    "caelid": {
+      "minecraft:snow_block": "minecraft:terracotta",
+      "minecraft:snow": "minecraft:air",
+      "minecraft:powder_snow": "minecraft:terracotta",
+      "minecraft:ice": "minecraft:red_terracotta",
+      "minecraft:packed_ice": "minecraft:red_terracotta",
+      "minecraft:blue_ice": "minecraft:red_terracotta",
+      "minecraft:gray_concrete": "minecraft:brown_terracotta",
+      "minecraft:cyan_terracotta": "minecraft:red_terracotta",
+      "minecraft:oak_leaves": "minecraft:nether_wart_block",
+      "minecraft:spruce_leaves": "minecraft:nether_wart_block",
+      "minecraft:grass_block": "minecraft:coarse_dirt"
     }
   },
   "_readme_custom_landmarks": "custom_landmarks: công trình boss chính/phụ dựng từ schematic (scripts/landmark_tiles.py cắt thành ô 16x16). main=true thay công trình mod ở tâm vùng.",
@@ -1964,5 +2238,68 @@
       "y": 90,
       "source": "https://bloxelizer.com/schematics/end-hub"
     }
-  ]
+  ],
+  "_readme_underground_layers": "underground_layers: <vùng>: đá giữa min_y..max_y đổi thành block (kèm vân đá theo noise [noise, min, max, block]); áp dụng cho biome mặt đất + biome hang của vùng.",
+  "underground_layers": {
+    "gelmir": {
+      "min_y": 0,
+      "max_y": 60,
+      "block": "minecraft:netherrack",
+      "veins": [
+        [
+          "minecraft:nether_state_selector",
+          0.35,
+          10.0,
+          "minecraft:basalt"
+        ],
+        [
+          "minecraft:netherrack",
+          0.6,
+          10.0,
+          "minecraft:blackstone"
+        ],
+        [
+          "minecraft:patch",
+          0.75,
+          10.0,
+          "minecraft:magma_block"
+        ]
+      ]
+    }
+  },
+  "_readme_landmark_loot": "landmark_loot: bảng loot cho rương giữ lại trong công trình schematic, theo vùng. scripts/landmark_tiles.py giữ 3-20 rương rải đều (theo diện tích), 1/4 rương cao nhất dùng 'rare'; rương/shulker/ender chest dư bị xóa, barrel dư thành khúc gỗ.",
+  "landmark_loot": {
+    "limgrave": {
+      "common": "dungeons_enhanced:chests/castle/armory",
+      "rare": "dungeons_enhanced:chests/castle/throne"
+    },
+    "liurnia": {
+      "common": "dungeons_enhanced:chests/monster_maze/church",
+      "rare": "dungeons_enhanced:chests/monster_maze/treasure"
+    },
+    "caelid": {
+      "common": "graveyard:chests/large_graveyard_loot",
+      "rare": "graveyard:chests/great_crypt_loot"
+    },
+    "altus": {
+      "common": "dungeons_arise:chests/heavenly_challenger/heavenly_challenger_normal",
+      "rare": "dungeons_arise:chests/heavenly_challenger/heavenly_challenger_treasure"
+    },
+    "gelmir": {
+      "common": "dungeons_arise:chests/foundry/foundry_normal",
+      "rare": "dungeons_arise:chests/foundry/foundry_treasure"
+    },
+    "giants": {
+      "common": "dungeons_enhanced:chests/ice_pit/armory",
+      "rare": "cataclysm:chests/frosted_prison_treasure"
+    },
+    "haligtree": {
+      "common": "dungeons_arise:chests/aviary/aviary_normal",
+      "rare": "dungeons_arise:chests/aviary/aviary_treasure"
+    },
+    "ocean": {
+      "common": "cataclysm:chests/abandoned",
+      "rare": "cataclysm:chests/acropolis_treasure"
+    }
+  }
 }

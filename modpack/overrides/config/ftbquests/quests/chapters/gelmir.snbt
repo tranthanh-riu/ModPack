@@ -1,0 +1,430 @@
+{
+	id: "6B5D9B218BF34750"
+	group: ""
+	order_index: 4
+	filename: "gelmir"
+	title: "Mt. Gelmir"
+	icon: "eldenring_core:blasphemous_blade"
+	default_quest_shape: ""
+	default_hide_dependency_lines: false
+	quests: [
+		{
+			id: "3127A1E4B0D70F31"
+			title: "Đặt chân tới Mt. Gelmir"
+			x: 0.0d
+			y: 0.0d
+			description: [
+				"Núi lửa, biển dung nham và lòng đất như địa ngục. Volcano Manor của Rykard."
+				""
+				"Mục tiêu: đi tới vùng này."
+			]
+			dependencies: [
+				"5D8E34D50A534AA8"
+			]
+			tasks: [
+				{
+					id: "0892CA3B8FE6E1CE"
+					type: "biome"
+					biome: "#eldenring_core:region/gelmir"
+				}
+			]
+			rewards: [
+				{
+					id: "3254EF735D02F96F"
+					type: "xp_levels"
+					xp_levels: 6
+				}
+			]
+			shape: "hexagon"
+			size: 1.5d
+		}
+		{
+			id: "5DCDC5DF5CE8685A"
+			title: "Khám phá Volcano Manor"
+			x: 2.5d
+			y: 0.0d
+			description: [
+				"Công trình chính của vùng, tọa độ khoảng X -1300, Z -1600."
+				"Bên trong có nhiều rương loot."
+			]
+			dependencies: [
+				"3127A1E4B0D70F31"
+			]
+			tasks: [
+				{
+					id: "18BD112641940365"
+					type: "structure"
+					structure: "eldenring_core:landmark/volcano_manor"
+				}
+			]
+			rewards: [
+				{
+					id: "604422939B578F36"
+					type: "item"
+					item: {
+						id: "eldenring_core:smithing_stone"
+						Count: 1
+					}
+					count: 12
+				}
+				{
+					id: "782BFF2406650A83"
+					type: "xp_levels"
+					xp_levels: 7
+				}
+			]
+		}
+		{
+			id: "175E831D04661438"
+			title: "Hạ Rykard, Lord of Blasphemy"
+			x: 5.0d
+			y: 0.0d
+			description: [
+				"Boss chính của Mt. Gelmir. Đấu trường ở X -1300, Z -1488."
+				"Hạ boss này để mở vùng tiếp theo."
+			]
+			dependencies: [
+				"5DCDC5DF5CE8685A"
+			]
+			tasks: [
+				{
+					id: "4315C8BA83E73A83"
+					type: "kill"
+					entity: "eldenring_core:rykard"
+					value: 1
+				}
+			]
+			rewards: [
+				{
+					id: "144A1179FC941234"
+					type: "item"
+					item: {
+						id: "eldenring_core:blasphemous_blade"
+						Count: 1
+					}
+					count: 1
+				}
+				{
+					id: "4B36F29675600006"
+					type: "item"
+					item: {
+						id: "eldenring_core:somber_smithing_stone"
+						Count: 1
+					}
+					count: 4
+				}
+				{
+					id: "7F784F92E5F0735F"
+					type: "xp_levels"
+					xp_levels: 16
+				}
+			]
+			shape: "gear"
+			size: 2.0d
+		}
+		{
+			id: "04A98C2C88B29E59"
+			title: "Hạ Ignis"
+			x: -1.0d
+			y: 2.5d
+			description: [
+				"Boss phụ (không bắt buộc), dưới lòng đất, khoảng X -1200, Z -1192."
+			]
+			dependencies: [
+				"3127A1E4B0D70F31"
+			]
+			tasks: [
+				{
+					id: "155C71364F3BC7B6"
+					type: "kill"
+					entity: "cataclysm:ignis"
+					value: 1
+				}
+			]
+			rewards: [
+				{
+					id: "2A1F4800305EDCCE"
+					type: "item"
+					item: {
+						id: "eldenring_core:smithing_stone"
+						Count: 1
+					}
+					count: 6
+				}
+				{
+					id: "1A7D42E6E6B7FB27"
+					type: "xp_levels"
+					xp_levels: 7
+				}
+			]
+			shape: "diamond"
+			optional: true
+		}
+		{
+			id: "47C8E0C17500C79A"
+			title: "Hạ Netherite Monstrosity"
+			x: 0.5d
+			y: 2.5d
+			description: [
+				"Boss phụ (không bắt buộc), trên mặt đất, khoảng X -880, Z -1608."
+			]
+			dependencies: [
+				"3127A1E4B0D70F31"
+			]
+			tasks: [
+				{
+					id: "52E283BDB8E92A99"
+					type: "kill"
+					entity: "cataclysm:netherite_monstrosity"
+					value: 1
+				}
+			]
+			rewards: [
+				{
+					id: "1F8AFF1F9E0CCBE8"
+					type: "item"
+					item: {
+						id: "eldenring_core:smithing_stone"
+						Count: 1
+					}
+					count: 6
+				}
+				{
+					id: "6EA5DC6B0A21E0E8"
+					type: "xp_levels"
+					xp_levels: 7
+				}
+			]
+			shape: "diamond"
+			optional: true
+		}
+		{
+			id: "6876024EFCC2B1EF"
+			title: "Hạ Nether Gauntlet"
+			x: 2.0d
+			y: 2.5d
+			description: [
+				"Boss phụ (không bắt buộc), dưới lòng đất, khoảng X -1488, Z -1976."
+			]
+			dependencies: [
+				"3127A1E4B0D70F31"
+			]
+			tasks: [
+				{
+					id: "2F7B7400CFEABC51"
+					type: "kill"
+					entity: "bosses_of_mass_destruction:gauntlet"
+					value: 1
+				}
+			]
+			rewards: [
+				{
+					id: "4A2CBC05680A3176"
+					type: "item"
+					item: {
+						id: "eldenring_core:smithing_stone"
+						Count: 1
+					}
+					count: 6
+				}
+				{
+					id: "6BDD4BBC6A5DFF49"
+					type: "xp_levels"
+					xp_levels: 7
+				}
+			]
+			shape: "diamond"
+			optional: true
+		}
+		{
+			id: "5A10129026F4DFCD"
+			title: "Hạ Obsidilith"
+			x: 3.5d
+			y: 2.5d
+			description: [
+				"Boss phụ (không bắt buộc), trên mặt đất, khoảng X -1712, Z -1512."
+			]
+			dependencies: [
+				"3127A1E4B0D70F31"
+			]
+			tasks: [
+				{
+					id: "7EC28037A175174F"
+					type: "kill"
+					entity: "bosses_of_mass_destruction:obsidilith"
+					value: 1
+				}
+			]
+			rewards: [
+				{
+					id: "7BF0456246CA15F1"
+					type: "item"
+					item: {
+						id: "eldenring_core:smithing_stone"
+						Count: 1
+					}
+					count: 6
+				}
+				{
+					id: "1E66CE22BFC5DB43"
+					type: "xp_levels"
+					xp_levels: 7
+				}
+			]
+			shape: "diamond"
+			optional: true
+		}
+		{
+			id: "016E910D95759AA0"
+			title: "Hạ The Divine Chariot Azazel"
+			x: 5.0d
+			y: 2.5d
+			description: [
+				"Boss phụ (không bắt buộc), dưới lòng đất, khoảng X -1136, Z -1880."
+			]
+			dependencies: [
+				"3127A1E4B0D70F31"
+			]
+			tasks: [
+				{
+					id: "390C8779B22F20DF"
+					type: "kill"
+					entity: "netherman:azazel"
+					value: 1
+				}
+			]
+			rewards: [
+				{
+					id: "283952B996527AB3"
+					type: "item"
+					item: {
+						id: "eldenring_core:smithing_stone"
+						Count: 1
+					}
+					count: 6
+				}
+				{
+					id: "7D73D21B1B71233F"
+					type: "xp_levels"
+					xp_levels: 7
+				}
+			]
+			shape: "diamond"
+			optional: true
+		}
+		{
+			id: "2C312E713883271D"
+			title: "Hạ The True Azazel"
+			x: 6.5d
+			y: 2.5d
+			description: [
+				"Boss phụ (không bắt buộc), dưới lòng đất, khoảng X -2048, Z -1592."
+			]
+			dependencies: [
+				"3127A1E4B0D70F31"
+			]
+			tasks: [
+				{
+					id: "0B0C6A9B0B76E49E"
+					type: "kill"
+					entity: "netherman:azazel_human"
+					value: 1
+				}
+			]
+			rewards: [
+				{
+					id: "46C4B5994453B7E9"
+					type: "item"
+					item: {
+						id: "eldenring_core:smithing_stone"
+						Count: 1
+					}
+					count: 6
+				}
+				{
+					id: "63A8D29F82DD67CF"
+					type: "xp_levels"
+					xp_levels: 7
+				}
+			]
+			shape: "diamond"
+			optional: true
+		}
+		{
+			id: "6AFBD72A9AB2A393"
+			title: "Hạ Helvar, the Underworld Knight"
+			x: -1.0d
+			y: 4.0d
+			description: [
+				"Boss phụ (không bắt buộc), dưới lòng đất, khoảng X -1056, Z -920."
+			]
+			dependencies: [
+				"3127A1E4B0D70F31"
+			]
+			tasks: [
+				{
+					id: "0EF2A2ACD776ED04"
+					type: "kill"
+					entity: "block_factorys_bosses:underworld_knight"
+					value: 1
+				}
+			]
+			rewards: [
+				{
+					id: "252943C54E9D1075"
+					type: "item"
+					item: {
+						id: "eldenring_core:smithing_stone"
+						Count: 1
+					}
+					count: 6
+				}
+				{
+					id: "5704D868C2EB1A7D"
+					type: "xp_levels"
+					xp_levels: 7
+				}
+			]
+			shape: "diamond"
+			optional: true
+		}
+		{
+			id: "617277324BE22A88"
+			title: "Hạ Fire Gargoyle"
+			x: 0.5d
+			y: 4.0d
+			description: [
+				"Boss phụ (không bắt buộc), trên mặt đất, khoảng X -1088, Z -1432."
+			]
+			dependencies: [
+				"3127A1E4B0D70F31"
+			]
+			tasks: [
+				{
+					id: "1EA13766D5E94FDE"
+					type: "kill"
+					entity: "ember_and_icicle:fire_gargoyle"
+					value: 1
+				}
+			]
+			rewards: [
+				{
+					id: "1A50D99FE16A2389"
+					type: "item"
+					item: {
+						id: "eldenring_core:smithing_stone"
+						Count: 1
+					}
+					count: 6
+				}
+				{
+					id: "21B37FA5C5FB6072"
+					type: "xp_levels"
+					xp_levels: 7
+				}
+			]
+			shape: "diamond"
+			optional: true
+		}
+	]
+}
